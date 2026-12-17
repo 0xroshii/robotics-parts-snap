@@ -86,7 +86,16 @@
     "roundScenario": "シナリオ",
     "roundSpotter": "基板スポッター",
     "showPinyin": "ピンイン表示",
-    "pinyinShort": "拼音"
+    "pinyinShort": "拼音",
+    "bilingualMode": "バイリンガル学習モード (英語解説 + 日本語用語)",
+    "bilingualShort": "日英",
+    "immersionShort": "日本語UI",
+    "bilingualDesc": "説明や設定を英語のまま、部品名・ローマ字・日本語音声を同時に学べます。",
+    "showPhonetic": "ローマ字表示 (Romaji)",
+    "showNativeScript": "日本語表記を表示",
+    "hideEnglishQuiz": "クイズ選択肢で英語名を隠す",
+    "speakEnglish": "英語音声",
+    "speakTarget": "日本語音声"
   },
   "levels": {
     "l1_passives": {
@@ -98,7 +107,9 @@
         "すべてのICの電源ピンに100 nFのセラミックコンデンサを、できるだけ近くに配置する (デカップリングコンデンサ)。",
         "ダイオードの帯はカソード。誘導性負荷に入れるフライバックダイオードは、帯をプラス側に向けて並列に付ける。",
         "ボタンは数ミリ秒チャタリングする。ファームウェアかRCフィルタでチャタリング除去を行う。"
-      ]
+      ],
+      "phonetic": "PCB judō buhin no kiso",
+      "romaji": "PCB judō buhin no kiso"
     },
     "l2_power": {
       "title": "半導体と電源",
@@ -109,7 +120,9 @@
         "降圧・昇圧モジュールは、負荷をつなぐ前にテスターで出力電圧を調整しておく。",
         "LiPoは1セルあたり約3.0 V未満まで放電させない。BMSはセルを、ヒューズは配線を守る。",
         "スイッチやリレーは、モーターの突入電流に耐えるDC定格のものを選ぶ。"
-      ]
+      ],
+      "phonetic": "handōtai to dengen",
+      "romaji": "handōtai to dengen"
     },
     "l3_brains": {
       "title": "頭脳・チップ・モジュール",
@@ -120,7 +133,9 @@
         "1番ピンはドットか切り欠きで示される。通電前に向きを必ず確認する。",
         "モータードライバはGNDを共通にし、電流制限を正しく設定する。",
         "無線モジュールは電流がスパイク状に流れる。大容量コンデンサで支えた強い電源を与える。"
-      ]
+      ],
+      "phonetic": "zunō · chippu · mojūru",
+      "romaji": "zunō · chippu · mojūru"
     },
     "l4_connectors": {
       "title": "ポート・コネクタ・配線",
@@ -131,7 +146,9 @@
         "USB-Cで給電を受ける側は、CCピンに5.1 kΩのプルダウン抵抗が必要。",
         "熱収縮チューブははんだ付けの前に通しておく。",
         "ブレッドボード → ユニバーサル基板 → プリント基板。荒れた地面を走る前にばね接点から卒業する。"
-      ]
+      ],
+      "phonetic": "pōto · konekuta · haisen",
+      "romaji": "pōto · konekuta · haisen"
     },
     "l5_sensors": {
       "title": "ロボット用センサ",
@@ -142,7 +159,9 @@
         "エンコーダはポーリングではなく、割り込みかハードウェアタイマで読む。",
         "リミットスイッチはノーマルクローズで配線し、フェイルセーフな原点復帰にする。",
         "5 Vセンサの出力は、3.3 Vピンに届く前にレベルを下げる。"
-      ]
+      ],
+      "phonetic": "robotto-yō sensa",
+      "romaji": "robotto-yō sensa"
     },
     "l6_actuators": {
       "title": "アクチュエータと駆動",
@@ -153,7 +172,9 @@
         "サーボモータには専用電源を用意し、マイコンの5 Vピンからは絶対に給電しない。",
         "BLDCモータにはESCが、ステッピングモータにはステッピングドライバが必要。",
         "ステッピングモータは黙って脱調する。加速度を控えめにするか、クローズドループ制御を使う。"
-      ]
+      ],
+      "phonetic": "akuchuēta to kudō",
+      "romaji": "akuchuēta to kudō"
     },
     "l7_mechanical": {
       "title": "機構部品とシャーシ",
@@ -164,7 +185,9 @@
         "ベアリングは圧入する側の輪だけを押す。ボールを介して力をかけてはいけない。",
         "金属スペーサやTO-220の通電タブは電源ネットから絶縁する。",
         "発熱部品とヒートシンクの間には必ず熱伝導材 (TIM) を挟む。"
-      ]
+      ],
+      "phonetic": "kikō buhin to shāshi",
+      "romaji": "kikō buhin to shāshi"
     },
     "l8_boss": {
       "title": "ロボット全体ボスラッシュ",
@@ -174,7 +197,9 @@
         "基板上で部品を見つけたら、その故障モードも思い出す。",
         "システムで考える：バッテリー → 保護 → 電圧変換 → 頭脳 → ドライバ → 駆動。",
         "習得とは、2回連続正解かつ通算2回以上正解すること。"
-      ]
+      ],
+      "phonetic": "robotto zentai bosu rasshu",
+      "romaji": "robotto zentai bosu rasshu"
     }
   },
   "entries": {
@@ -186,7 +211,9 @@
       "scenario": "3.3 VのGPIOでLEDを直接駆動したら、一瞬まぶしく光って壊れた。電流を10 mA前後に抑えるため、直列に何かを入れる必要がある。",
       "spotItBy": "ベージュか青のピーナッツ形の本体に4〜5本の色帯があり、両端からリード線が出ている。",
       "gotcha": "電力定格が重要。1/4 W品で12 Vを50 mA (0.6 W) 落とすと焦げて値がずれる。選ぶ前に P = V × I を計算すること。",
-      "ttsText": "アキシャル抵抗"
+      "ttsText": "アキシャル抵抗",
+      "phonetic": "akisharu teikō (rīdo teikō)",
+      "romaji": "akisharu teikō (rīdo teikō)"
     },
     "smd_resistor": {
       "name": "チップ抵抗 (SMD)",
@@ -196,7 +223,9 @@
       "scenario": "リフローで実装するモーターコントローラに、0603フットプリントで10 kΩのI²Cプルアップが必要。リード付き部品を置く余地はまったくない。",
       "spotItBy": "黒い長方形 (0402〜1206サイズ) で両端が銀色の金属、上面に「103」や「4701」などの数字が印刷されている。",
       "gotcha": "「103」は 10 × 10³ = 10 kΩ であり、103 Ωではない。また0402の定格は約1/16 Wしかなく、電源経路ではすぐに焼ける。",
-      "ttsText": "チップ抵抗"
+      "ttsText": "チップ抵抗",
+      "phonetic": "chippu teikō (SMD)",
+      "romaji": "chippu teikō (SMD)"
     },
     "ceramic_capacitor": {
       "name": "積層セラミックコンデンサ (MLCC)",
@@ -206,7 +235,9 @@
       "scenario": "Wi-Fi無線が送信するたびにマイコンがリセットする。データシートには、各VDDピンから2 mm以内に100 nFを置くよう指示がある。",
       "spotItBy": "無印の小さな茶色・黄褐色のSMDブロック、または「104」と印字された黄色・オレンジのリード付き円板や塊。",
       "gotcha": "X5R/X7R品はDCバイアスで容量が減る。10 µF・6.3 V品に5 Vをかけると実効3〜4 µFしかないこともある。バイアス特性を確認すること。",
-      "ttsText": "セラミックコンデンサ"
+      "ttsText": "セラミックコンデンサ",
+      "phonetic": "sekisō seramikku kondensa (MLCC)",
+      "romaji": "sekisō seramikku kondensa (MLCC)"
     },
     "electrolytic_capacitor": {
       "name": "アルミ電解コンデンサ",
@@ -216,7 +247,9 @@
       "scenario": "駆動モーターが起動するたびに12 Vラインが2 V下がり、コントローラが再起動する。ドライバの近くに数百マイクロファラッドのバルク蓄電が必要だ。",
       "spotItBy": "色付きスリーブに包まれた円筒形のアルミ缶。マイナス側にマイナス記号の帯があり、上面に十字の防爆弁の刻みがある。",
       "gotcha": "逆接続や過電圧で発熱し、膨らんで弁が開く。帯の向きを守り、電圧定格は最低20%の余裕を持たせること。",
-      "ttsText": "電解コンデンサ"
+      "ttsText": "電解コンデンサ",
+      "phonetic": "arumi denkai kondensa",
+      "romaji": "arumi denkai kondensa"
     },
     "inductor": {
       "name": "パワーインダクタ",
@@ -226,7 +259,9 @@
       "scenario": "スイッチングレギュレータのレイアウトで、スイッチノードと出力コンデンサの間に、飽和電流3 A定格の22 µHのエネルギー蓄積素子が必要だ。",
       "spotItBy": "フェライトのドラムやトロイダルコアに銅線の巻線が見える。または「220」などの値が印字された黒い角形のシールドSMDブロック。",
       "gotcha": "飽和電流を超えると値が急落し、電流がスパイクしてコンバータが過熱する。RMS定格だけでなくIsatを確認すること。",
-      "ttsText": "パワーインダクタ"
+      "ttsText": "パワーインダクタ",
+      "phonetic": "pawā indakuta",
+      "romaji": "pawā indakuta"
     },
     "diode": {
       "name": "整流ダイオード",
@@ -236,7 +271,9 @@
       "scenario": "トランジスタで駆動しているリレーコイルが、オフの瞬間のスパイクで毎回トランジスタを壊す。帯のある側を+Vに向けてコイルに並列に入れ、逆起電力をクランプする部品が必要だ。",
       "spotItBy": "黒またはガラスの円筒に、カソードを示す銀色か白の帯が1本。「1N4007」などの型番が印字されている。",
       "gotcha": "逆に付けると回路を遮断するか電源をショートさせる。帯がカソード。1N4007は0.7〜1 V落ちるので、それが問題ならショットキー品を使う。",
-      "ttsText": "整流ダイオード"
+      "ttsText": "整流ダイオード",
+      "phonetic": "seiryū daiōdo",
+      "romaji": "seiryū daiōdo"
     },
     "led": {
       "name": "発光ダイオード (LED)",
@@ -246,7 +283,9 @@
       "scenario": "ファームウェアのループが動き続けていることを示すため、ロボットコントローラに目で見える低消費電力のハートビート点滅を付けたい。",
       "spotItBy": "2本足の透明または色付きのドーム型レンズ。長い足がアノードで、縁の平らな部分がカソードを示す。",
       "gotcha": "内部に電流制限がない。電源に直接つなぐと焼損するので、必ず直列抵抗を入れること。",
-      "ttsText": "発光ダイオード"
+      "ttsText": "発光ダイオード",
+      "phonetic": "hakkō daiōdo (LED)",
+      "romaji": "hakkō daiōdo (LED)"
     },
     "potentiometer": {
       "name": "ロータリーポテンショメータ (可変抵抗器)",
@@ -256,7 +295,9 @@
       "scenario": "ロボットの操作ボックスに、最高走行速度を設定するためADCピンへ0〜3.3 Vを出力する回転ノブが必要だ。",
       "spotItBy": "ローレットまたはスリット付きの軸を持つ丸い金属・樹脂の本体に、ピンが3本一列に並ぶ。半固定タイプは真鍮ネジ付きの小さな青い四角形。",
       "gotcha": "外側の2ピンを電源とGNDに、中央を読み取りにつなぐ。ワイパーを電源につなぐと、端まで回したときにほぼ0 Ωで電源がショートする。",
-      "ttsText": "ポテンショメータ"
+      "ttsText": "ポテンショメータ",
+      "phonetic": "rōtarī potenshomēta (kahen teikōki)",
+      "romaji": "rōtarī potenshomēta (kahen teikōki)"
     },
     "crystal_oscillator": {
       "name": "水晶振動子 (クリスタル)",
@@ -266,7 +307,9 @@
       "scenario": "自作基板がUSBで認識されず、シリアル出力も文字化けする。内蔵RC発振器が2%もずれているのが原因だ。",
       "spotItBy": "2本足の光沢ある楕円形HC-49金属ケース、または4パッドの小さなSMD長方形で、「16.000」のような周波数が刻印されている。",
       "gotcha": "負荷容量が間違っていたり配線が長いと、発振しないか周波数がずれる。指定の負荷容量とともにマイコンのすぐ近くに配置すること。",
-      "ttsText": "水晶振動子"
+      "ttsText": "水晶振動子",
+      "phonetic": "suishō shindōshi (kurisutaru)",
+      "romaji": "suishō shindōshi (kurisutaru)"
     },
     "fuse": {
       "name": "ヒューズ",
@@ -276,7 +319,9 @@
       "scenario": "挟まれたモーター線が3Sパックをショートさせ、配線の被覆が溶けた。バッテリーのリード線の直後に、一度きりの遮断部品が必要だ。",
       "spotItBy": "両端に金属キャップがあり細い線が見えるガラス管、色付きの自動車用ブレード型、またはアンペア定格が印字された小さなSMDブロック。",
       "gotcha": "通常のピーク電流より大きく、配線の許容電流より小さい値を選ぶ。切れたのは故障がある証拠。単に大きい定格に交換してはいけない。",
-      "ttsText": "ヒューズ"
+      "ttsText": "ヒューズ",
+      "phonetic": "hyūzu",
+      "romaji": "hyūzu"
     },
     "tactile_switch": {
       "name": "タクトスイッチ (押しボタン)",
@@ -286,7 +331,9 @@
       "scenario": "ESP32ボードで、電源投入時にGPIO0をLowに引いて書き込みモードに入るためのモーメンタリボタンが必要だ。",
       "spotItBy": "6 × 6 mmの黒または銀色の四角形で、丸いプランジャーと4本の足がある。",
       "gotcha": "4本の足は内部で2組ずつつながっているので、90°回して付けると常にオンになる。接点は数ミリ秒チャタリングするので除去処理が必要。",
-      "ttsText": "タクトスイッチ"
+      "ttsText": "タクトスイッチ",
+      "phonetic": "takuto suitchi (oshibotan)",
+      "romaji": "takuto suitchi (oshibotan)"
     },
     "dip_switch": {
       "name": "DIPスイッチ",
@@ -296,7 +343,9 @@
       "scenario": "同じモーターコントローラ4台が1本のCANバスを共有しており、それぞれに起動時にファームウェアが読み取る固有のノードIDをハードウェアで設定する必要がある。",
       "spotItBy": "赤か青の長方形ブロックに小さな白いスライダーが一列に並び、番号と「ON」表示がある。",
       "gotcha": "各ポジションにはプルアップかプルダウンが必要で、ないと入力が浮いてランダムな値を読む。多くのファームウェアは起動時にしか読まない。",
-      "ttsText": "ディップスイッチ"
+      "ttsText": "ディップスイッチ",
+      "phonetic": "DIP suitchi",
+      "romaji": "DIP suitchi"
     },
     "mosfet": {
       "name": "NチャネルパワーMOSFET",
@@ -306,7 +355,9 @@
       "scenario": "3.3 VのGPIOピンから、12 V・5 AのLEDテープを、発熱を抑えつつベース電流なしでスイッチングしたい。",
       "spotItBy": "金属タブと3本足 (ゲート、ドレイン、ソース) の黒いTO-220本体、またはTO-252/SO-8のSMDパッケージ。",
       "gotcha": "ロジックレベル品を使うこと。Vgs(th)はかろうじて導通し始める電圧なので、標準品を3.3 Vで駆動すると発熱する。起動中にオフを保つためゲートにプルダウンを付ける。",
-      "ttsText": "エヌチャネル パワーモスフェット"
+      "ttsText": "エヌチャネル パワーモスフェット",
+      "phonetic": "N-chaneru pawā MOSFET",
+      "romaji": "N-chaneru pawā MOSFET"
     },
     "bjt_transistor": {
       "name": "バイポーラトランジスタ (BJT)",
@@ -316,7 +367,9 @@
       "scenario": "GPIOピンは20 mAしか出せないが、5 Vリレーのコイルは70 mA必要。1 kΩのベース抵抗を付けた安価な3本足のTO-92スイッチで解決できる。",
       "spotItBy": "「2N2222」「2N3904」「BC547」などと印字された、3本足の黒い半円形TO-92本体。",
       "gotcha": "必ずベース抵抗を入れること。ピン配置は品種によって異なる (EBCかCBEか) ので、はんだ付け前にデータシートを確認する。",
-      "ttsText": "バイポーラトランジスタ"
+      "ttsText": "バイポーラトランジスタ",
+      "phonetic": "baipōra toranjisuta (BJT)",
+      "romaji": "baipōra toranjisuta (BJT)"
     },
     "voltage_regulator": {
       "name": "リニアレギュレータ (三端子レギュレータ)",
@@ -326,7 +379,9 @@
       "scenario": "センサ基板に、USBの5 Vから150 mAの静かな3.3 Vラインが必要。部品は3点だけで、スイッチングノイズはゼロにしたい。",
       "spotItBy": "「LM7805」「AMS1117」「LM1117」などと印字されたTO-220またはSOT-223パッケージで、入力・GND・出力の3ピン。",
       "gotcha": "損失は (Vin − Vout) × I。12 Vから5 Vに1 Aで落とすと7 Wを浪費し、大きなヒートシンクがなければ熱遮断する。",
-      "ttsText": "三端子レギュレータ"
+      "ttsText": "三端子レギュレータ",
+      "phonetic": "rinia regyurēta (santanshi regyurēta)",
+      "romaji": "rinia regyurēta (santanshi regyurēta)"
     },
     "buck_converter": {
       "name": "降圧DCDCコンバータ (Buck)",
@@ -336,7 +391,9 @@
       "scenario": "Raspberry Piに14.8 Vのパックから5 V・3 Aを供給したい。リニア部品では約29 Wが熱として無駄になる。",
       "spotItBy": "大きなコイル、LM2596やMP1584などのIC、青い半固定抵抗、IN/OUTパッドを持つ小さな青か紫のモジュール。",
       "gotcha": "負荷をつなぐ前に、必ずテスターで出力電圧を設定すること。安価なモジュールは入力電圧に近い出力で出荷されていることが多い。",
-      "ttsText": "降圧コンバータ"
+      "ttsText": "降圧コンバータ",
+      "phonetic": "kōatsu DCDC konbāta (Buck)",
+      "romaji": "kōatsu DCDC konbāta (Buck)"
     },
     "boost_converter": {
       "name": "昇圧DCDCコンバータ (Boost)",
@@ -346,7 +403,9 @@
       "scenario": "ウェアラブル機器は3.7 Vのリチウムセル1本で動くが、アドレス指定LEDとUSB周辺機器には安定した5 Vが必要だ。",
       "spotItBy": "コイル、ショットキーダイオード、MT3608やXL6009などのIC、半固定抵抗、VIN/VOUTパッドを持つ小さなモジュール。",
       "gotcha": "入力電流は出力電流より大きい (≈ Vout × Iout ÷ Vin ÷ 効率)。単純な回路はオフにできず、出力はVinからダイオード降下分を引いた電圧のまま残る。",
-      "ttsText": "昇圧コンバータ"
+      "ttsText": "昇圧コンバータ",
+      "phonetic": "shōatsu DCDC konbāta (Boost)",
+      "romaji": "shōatsu DCDC konbāta (Boost)"
     },
     "bridge_rectifier": {
       "name": "ブリッジ整流器 (ダイオードブリッジ)",
@@ -356,7 +415,9 @@
       "scenario": "ロボットのドックは24 VACのトランスから給電されており、配線がどちら向きにつながってもバッテリー充電用の直流を作り出す必要がある。",
       "spotItBy": "「~」「~」「+」「−」と記された4本足の正方形またはフラットなインラインブロック。例：「KBP307」「GBU808」。",
       "gotcha": "ダイオード2個分の降下 (約1.4 V) が常に失われ、大電流では発熱する。大型品はヒートシンクにネジ止めすること。",
-      "ttsText": "ブリッジ整流器"
+      "ttsText": "ブリッジ整流器",
+      "phonetic": "burijji seiryūki (daiōdo burijji)",
+      "romaji": "burijji seiryūki (daiōdo burijji)"
     },
     "op_amp": {
       "name": "オペアンプ (演算増幅器)",
@@ -366,7 +427,9 @@
       "scenario": "0.01 Ωの電流検出シャントは2 Aでも20 mVしか出ず、3.3 VのADCには小さすぎる。ゲイン100倍の増幅段が必要だ。",
       "spotItBy": "「LM358」「TL072」「MCP6002」「OPA…」などと印字された8ピンのDIPまたはSOIC IC。",
       "gotcha": "LM358はレールツーレールではない。3.3 V電源では、出力が上側レールの約1.5 V以内まで届かない。低電圧系にはレールツーレール品を選ぶこと。",
-      "ttsText": "オペアンプ"
+      "ttsText": "オペアンプ",
+      "phonetic": "opeanpu (enzan zōfukuki)",
+      "romaji": "opeanpu (enzan zōfukuki)"
     },
     "optocoupler": {
       "name": "フォトカプラ",
@@ -376,7 +439,9 @@
       "scenario": "48 Vモーター段のグランドスパイクで、マイコンが何度もリセットする。制御信号は、グランドを完全に分離したまま光で渡す必要がある。",
       "spotItBy": "「PC817」「6N137」「TLP…」と印字された4ピンまたは6ピンの白・黒のDIP/SOPチップで、1番ピンにドットがある。",
       "gotcha": "両側のグランドを共通にすると絶縁の意味がなくなる。PC817のような低速品は高速PWMのエッジを鈍らせる。",
-      "ttsText": "フォトカプラ"
+      "ttsText": "フォトカプラ",
+      "phonetic": "fotokapura",
+      "romaji": "fotokapura"
     },
     "lipo_battery": {
       "name": "リチウムポリマーバッテリー (LiPo)",
@@ -386,7 +451,9 @@
       "scenario": "3 kgのローバーに、駆動モーターへ40 Aのバースト電流を出し続けられる、軽量な11.1 V (3S) のエネルギー源が必要だ。",
       "spotItBy": "「3S 2200mAh 25C」などと表示された収縮フィルム包装の柔らかいアルミパウチで、太い電源リードと細い多芯のバランスコネクタがある。",
       "gotcha": "1セルあたり約3.0 V未満まで放電させず、バランス充電を必ず行う。膨らんだパックは損傷している。充電は耐火バッグの中で。",
-      "ttsText": "リポバッテリー"
+      "ttsText": "リポバッテリー",
+      "phonetic": "richiumu porimā batterī (LiPo)",
+      "romaji": "richiumu porimā batterī (LiPo)"
     },
     "battery_18650": {
       "name": "18650リチウムイオン電池",
@@ -396,7 +463,9 @@
       "scenario": "ノートPCのバッテリー内部と同じ、頑丈で規格化された円筒形セルをスポット溶接して4S2Pパックを組んでいる。",
       "spotItBy": "カラフルな外装の円筒で、一端に突き出たプラスのボタン、反対側は平らなマイナス端子。",
       "gotcha": "熱でセルが傷むので、直接はんだ付けしないこと。ニッケルストリップをスポット溶接する。外装が破れると缶 (マイナス) とプラスキャップがショートしうる。",
-      "ttsText": "いちはちろくごーまる リチウムイオン電池"
+      "ttsText": "いちはちろくごーまる リチウムイオン電池",
+      "phonetic": "18650 richiumu-ion denchi",
+      "romaji": "18650 richiumu-ion denchi"
     },
     "bms_board": {
       "name": "バッテリーマネジメントシステム (BMS)",
@@ -406,7 +475,9 @@
       "scenario": "4Sリチウムパックの1セルだけが他より0.2 V低く、モーターがそのセルを深放電に引きずり込むのを止めるものが何もない。",
       "spotItBy": "MOSFETが並ぶ細長い基板で、B−、B1、B2…、B+ のバランスタップパッドとP+/P−出力パッドがある。",
       "gotcha": "連続電流定格を確認すること。10 A品は30 Aのモーターストールで遮断するか焼ける。バランスタップは正確な順番で接続する。",
-      "ttsText": "バッテリーマネジメントシステム"
+      "ttsText": "バッテリーマネジメントシステム",
+      "phonetic": "batterī manejimento shisutemu (BMS)",
+      "romaji": "batterī manejimento shisutemu (BMS)"
     },
     "toggle_switch": {
       "name": "トグルスイッチ",
@@ -416,7 +487,9 @@
       "scenario": "競技規則で、車体に目立つラッチ式のレバーを付け、下に倒すとメインバッテリーの電源が切れるようにすることが求められている。",
       "spotItBy": "六角ナット付きのネジ切りブッシングにバット形の金属レバー、下側にはんだ付け端子がある。",
       "gotcha": "AC定格はDCには当てはまらない。250 VAC・15 A品でもDCでははるかに小さい電流しか扱えないことがあり、モーターの突入電流で接点が溶着することもある。",
-      "ttsText": "トグルスイッチ"
+      "ttsText": "トグルスイッチ",
+      "phonetic": "toguru suitchi",
+      "romaji": "toguru suitchi"
     },
     "microcontroller_board": {
       "name": "マイコン開発ボード",
@@ -426,7 +499,9 @@
       "scenario": "駆動モーター用に、決定論的な1 kHzのPWMとエンコーダ割り込みが必要。OSなしで即座に起動するファームウェアで実現したい。",
       "spotItBy": "USBポート、メインチップ1個、ピンヘッダ列、リセットボタンを備えた青か青緑の基板 (Arduino UnoやNanoのような形)。",
       "gotcha": "多くのボードは3.3 V動作で、ピンは5 Vトレラントではない。GPIOが出せるのは約10〜40 mAなので、モーターを直接駆動しないこと。",
-      "ttsText": "マイコンボード"
+      "ttsText": "マイコンボード",
+      "phonetic": "maikon kaihatsu bōdo",
+      "romaji": "maikon kaihatsu bōdo"
     },
     "microprocessor_sbc": {
       "name": "シングルボードコンピュータ (SBC)",
@@ -436,7 +511,9 @@
       "scenario": "ローバーでROS 2のナビゲーションとカメラ映像へのOpenCV処理を走らせる必要がある。RAMが数キロバイトしかないベアメタルのチップには重すぎる。",
       "spotItBy": "40ピンGPIOヘッダ、USB-Aの積層ポート、Ethernetジャック、micro-HDMI、microSDスロットを備えたクレジットカード大の基板 (Raspberry Piのような形)。",
       "gotcha": "GPIOは3.3 V専用で、5 Vをかけると壊れる。電源容量が足りないとスロットリングやクラッシュが起き、いきなり電源を抜くとSDカードが壊れることがある。",
-      "ttsText": "シングルボードコンピュータ"
+      "ttsText": "シングルボードコンピュータ",
+      "phonetic": "shinguru bōdo konpyūta (SBC)",
+      "romaji": "shinguru bōdo konpyūta (SBC)"
     },
     "ic_dip": {
       "name": "DIPパッケージIC",
@@ -446,7 +523,9 @@
       "scenario": "ブレッドボードで555タイマを試作しており、中央の溝をまたいで穴にそのまま挿せるチップが欲しい。",
       "spotItBy": "2列の足を持つ黒い長方形の本体で、1番ピンを示す半月形の切り欠きかドットがあり、上面に型番が印字されている。",
       "gotcha": "逆向きに挿すと通電時に焼けることがある。1番ピンは切り欠きの隣で、上から見て反時計回りに番号が振られる。",
-      "ttsText": "ディップ パッケージ アイシー"
+      "ttsText": "ディップ パッケージ アイシー",
+      "phonetic": "DIP pakkēji IC",
+      "romaji": "DIP pakkēji IC"
     },
     "ic_qfp": {
       "name": "QFPパッケージIC",
@@ -456,7 +535,9 @@
       "scenario": "フライトコントローラの64ピンSTM32に、引きはんだのこてでも目視検査や修正ができる表面実装パッケージが必要だ。",
       "spotItBy": "各辺に細い金属の足が何十本も並ぶ平たい正方形の黒いチップで、1番ピンに小さなドットがある。",
       "gotcha": "0.5 mmピッチではリード同士が簡単にブリッジする。フラックスをたっぷり使い、はんだ吸い取り線で処理し、拡大してショートを確認すること。",
-      "ttsText": "キューエフピー パッケージ アイシー"
+      "ttsText": "キューエフピー パッケージ アイシー",
+      "phonetic": "QFP pakkēji IC",
+      "romaji": "QFP pakkēji IC"
     },
     "flash_eeprom": {
       "name": "SPIフラッシュ / EEPROMチップ",
@@ -466,7 +547,9 @@
       "scenario": "バッテリーを外したあとも、ロボットがIMUのキャリブレーションオフセットと車輪オドメトリの定数を覚えていなければならない。",
       "spotItBy": "「W25Q128」や「24LC256」などと印字された8ピンSOICチップで、たいていプロセッサの近くにある。",
       "gotcha": "セルは約1万〜10万回の消去で劣化する。同じアドレスを高速ループで書き換えず、書き込みをバッファしてウェアレベリングを使うこと。",
-      "ttsText": "フラッシュメモリチップ"
+      "ttsText": "フラッシュメモリチップ",
+      "phonetic": "SPI furasshu / EEPROM chippu",
+      "romaji": "SPI furasshu / EEPROM chippu"
     },
     "motor_driver": {
       "name": "Hブリッジモータードライバ",
@@ -476,7 +559,9 @@
       "scenario": "3.3 Vのコントローラで、12 Vのギアモーター2個を各2 Aで、正転・逆転・可変速で回す必要がある。",
       "spotItBy": "大きなフィン付きヒートシンクとネジ端子を持つ赤いL298Nモジュール、またはTB6612やDRV8833チップを載せた小さな基板。",
       "gotcha": "L298Nは2〜4 Vを熱として失う。ストール電流をピーク定格と比べ、ロジック電源とモーター電源のグランドを共通にすること。",
-      "ttsText": "モータードライバ"
+      "ttsText": "モータードライバ",
+      "phonetic": "H-burijji mōtā doraiba",
+      "romaji": "H-burijji mōtā doraiba"
     },
     "stepper_driver": {
       "name": "ステッピングモータドライバ",
@@ -486,7 +571,9 @@
       "scenario": "カメラスライダーにNEMA 17を使っており、STEPとDIRの2本のピンだけで1/16マイクロステップを指令したい。",
       "spotItBy": "貼り付けヒートシンクと電流制限用の半固定抵抗を備えた、紫・緑・赤の小さなキャリア基板 (A4988、DRV8825、TMC2209)。",
       "gotcha": "通電中にモーターを抜かないこと。誘導性の逆起電力でチップが壊れる。動かす前に半固定抵抗で電流制限を設定する。",
-      "ttsText": "ステッピングモータドライバ"
+      "ttsText": "ステッピングモータドライバ",
+      "phonetic": "suteppingu mōta doraiba",
+      "romaji": "suteppingu mōta doraiba"
     },
     "wifi_ble_module": {
       "name": "Wi-Fi/Bluetoothモジュール (ESP32)",
@@ -496,7 +583,9 @@
       "scenario": "バッテリー電圧とIMUデータをスマホのダッシュボードにストリーミングし、ケーブルなしでファームウェアを更新したい。",
       "spotItBy": "技適マークやFCCマークが付いた金属シールドケースを載せた小さな基板で、端がジグザグの銅パターンアンテナになっている。",
       "gotcha": "送信時に300〜500 mAのピーク電流が流れるので、3.3 V電源が弱いとブラウンアウトでリセットする。アンテナ付近から銅箔や金属を遠ざけること。",
-      "ttsText": "ワイファイ ブルートゥース モジュール"
+      "ttsText": "ワイファイ ブルートゥース モジュール",
+      "phonetic": "Wi-Fi / Bluetooth mojūru (ESP32)",
+      "romaji": "Wi-Fi / Bluetooth mojūru (ESP32)"
     },
     "can_transceiver": {
       "name": "CANバストランシーバ",
@@ -506,7 +595,9 @@
       "scenario": "2 mのロボットアームに分散した6台のモーターコントローラを、調停機能を内蔵したノイズに強い2線式差動ネットワークでつなぐ必要がある。",
       "spotItBy": "「SN65HVD230」「TJA1050」「MCP2551」と印字された8ピンSOICで、近くに120 Ωの抵抗とCANH/CANL端子がある。",
       "gotcha": "バスには120 Ωの終端抵抗がちょうど2つ、両端に1つずつ必要。電源電圧も合わせること。TJA1050は5 V、SN65HVD230は3.3 Vで動く。",
-      "ttsText": "キャンバス トランシーバ"
+      "ttsText": "キャンバス トランシーバ",
+      "phonetic": "CAN basu toranshība",
+      "romaji": "CAN basu toranshība"
     },
     "logic_level_shifter": {
       "name": "ロジックレベル変換モジュール",
@@ -516,7 +607,9 @@
       "scenario": "Raspberry Piの3.3 VのI²Cバスを5 V専用センサにつなぎたいが、センサ側のプルアップで5 VがPiに流れ込んではならない。",
       "spotItBy": "HV、LV、GNDパッドを持つ小さな基板で、SOT-23のMOSFET (BSS138) と抵抗による4チャネル構成。",
       "gotcha": "BSS138型の基板は遅い (数百kHz程度)。高速SPIやWS2812のデータには、74AHCT125などの専用バッファが必要。",
-      "ttsText": "ロジックレベル変換モジュール"
+      "ttsText": "ロジックレベル変換モジュール",
+      "phonetic": "rojikku reberu henkan mojūru",
+      "romaji": "rojikku reberu henkan mojūru"
     },
     "oled_display": {
       "name": "OLEDディスプレイモジュール",
@@ -526,7 +619,9 @@
       "scenario": "ローバーに、I²Cの2線だけでバッテリー電圧とIPアドレスを表示する、小さく高コントラストな画面を付けたい。",
       "spotItBy": "GND、VCC、SCL、SDAと表示された4ピンを持つ小さな青か黒の基板に載った、黒いガラスパネル。",
       "gotcha": "静止画は長時間で焼き付く。I²Cアドレス (0x3Cか0x3D) は裏面の抵抗ジャンパで決まる。",
-      "ttsText": "有機ELディスプレイモジュール"
+      "ttsText": "有機ELディスプレイモジュール",
+      "phonetic": "OLED disupurei mojūru",
+      "romaji": "OLED disupurei mojūru"
     },
     "adc_module": {
       "name": "外付けADCモジュール",
@@ -536,7 +631,9 @@
       "scenario": "Raspberry Piにはアナログ入力がないが、ポテンショメータ4個とバッテリー電圧の分圧回路を精密に読み取る必要がある。",
       "spotItBy": "「ADS1115」や「HX711」チップを載せた小さなブレイクアウトで、A0〜A3、SCL、SDA、ADDRのピンがある。",
       "gotcha": "入力範囲 (多くはVDD + 0.3 V) を超えないこと。分圧でスケーリングする。実際の精度を決めるのはビット数ではなく、基準電圧とグランドのノイズ。",
-      "ttsText": "外付けエーディーシーモジュール"
+      "ttsText": "外付けエーディーシーモジュール",
+      "phonetic": "sotodzuke ADC mojūru",
+      "romaji": "sotodzuke ADC mojūru"
     },
     "usb_c_port": {
       "name": "USB Type-Cポート",
@@ -546,7 +643,9 @@
       "scenario": "新しい基板に、最新ノートPCの充電器のリバーシブルケーブルを挿して、5 V給電とファームウェア書き込みの両方を行いたい。",
       "spotItBy": "基板の端にある小さな楕円形の金属シェルのレセプタクルで、上下対称なのでプラグをどちら向きでも挿せる。",
       "gotcha": "CC1とCC2に5.1 kΩのプルダウンがないと、規格準拠の充電器はまったく電力を供給しない。",
-      "ttsText": "ユーエスビー タイプシー ポート"
+      "ttsText": "ユーエスビー タイプシー ポート",
+      "phonetic": "USB Type-C pōto",
+      "romaji": "USB Type-C pōto"
     },
     "barrel_jack": {
       "name": "DCジャック (丸型)",
@@ -556,7 +655,9 @@
       "scenario": "作業台の試作機を、5.5 × 2.1 mmの丸型プラグを持つ標準的な12 VのACアダプタで動かしたい。",
       "spotItBy": "基板の端にある黒い樹脂ブロックで、丸い開口部と中心ピン、3本のはんだ付け足がある。",
       "gotcha": "センタープラスが一般的だが絶対ではない。極性記号を確認すること。2.1 mmと2.5 mmのピンは見た目がほとんど同じ。",
-      "ttsText": "ディーシージャック"
+      "ttsText": "ディーシージャック",
+      "phonetic": "DC jakku (marugata)",
+      "romaji": "DC jakku (marugata)"
     },
     "jst_connector": {
       "name": "JSTコネクタ",
@@ -566,7 +667,9 @@
       "scenario": "0.1インチのヘッダでは大きすぎるドローンで、1Sバッテリーと I²Cセンサ用の、誤挿入防止付きでラッチする小さなプラグが必要だ。",
       "spotItBy": "細い圧着電線が付いた小さな白かベージュのハウジングで、PH (2.0 mm)、XH (2.5 mm)、SH (1.0 mm) などのサイズがある。",
       "gotcha": "これはメーカー名でありサイズではない。PHとXHは似ているがかみ合わない。電線の色は標準化されていないので、バッテリーを挿す前に極性を確認すること。",
-      "ttsText": "ジェイエスティー コネクタ"
+      "ttsText": "ジェイエスティー コネクタ",
+      "phonetic": "JST konekuta",
+      "romaji": "JST konekuta"
     },
     "xt60_connector": {
       "name": "XT60コネクタ",
@@ -576,7 +679,9 @@
       "scenario": "3Sパックのメインリードに、40 Aのバースト電流を流せて、逆向きには挿せない極性付きのはんだ付け式プラグが必要だ。",
       "spotItBy": "片側が平ら、反対側が斜めのD字形をした黄色いナイロンハウジングに金色のバレットが2本あり、太いシリコン電線にはんだ付けされている。",
       "gotcha": "通電する接点が覆われるよう、メス (カバー付き) 側をバッテリーに付けること。はんだ付け不良の接合部は発熱してハウジングを溶かす。",
-      "ttsText": "エックスティー60 コネクタ"
+      "ttsText": "エックスティー60 コネクタ",
+      "phonetic": "XT60 konekuta",
+      "romaji": "XT60 konekuta"
     },
     "dupont_wire": {
       "name": "ジャンパーワイヤ (デュポン)",
@@ -586,7 +691,9 @@
       "scenario": "作業台でI²Cセンサのブレイクアウトをマイコンに2分でつなぎたい。はんだ付けはしない。",
       "spotItBy": "細い電線を虹色に並べた帯で、先端が黒い長方形の樹脂製オスまたはメスのハウジングになっている。",
       "gotcha": "圧着部がゆるんで接触不良を起こす。細い (26〜28 AWG) ので、モーター電流は絶対に流さないこと。",
-      "ttsText": "ジャンパーワイヤ"
+      "ttsText": "ジャンパーワイヤ",
+      "phonetic": "janpā waiya (Dyupon)",
+      "romaji": "janpā waiya (Dyupon)"
     },
     "pin_header": {
       "name": "ピンヘッダ",
@@ -596,7 +703,9 @@
       "scenario": "センサのブレイクアウトが足なしで届いた。ブレッドボードに挿せるよう、2.54 mmピッチのポストの帯をはんだ付けする必要がある。",
       "spotItBy": "金色またはスズめっきの角形ポストが一列に並んだ黒い樹脂の帯で、必要な長さに折って使う。",
       "gotcha": "先にブレッドボードに挿しておくと真っすぐはんだ付けできる。熱をかけすぎると樹脂が軟化してポストがずれる。",
-      "ttsText": "ピンヘッダ"
+      "ttsText": "ピンヘッダ",
+      "phonetic": "pin hedda",
+      "romaji": "pin hedda"
     },
     "ribbon_cable": {
       "name": "IDCフラットケーブル",
@@ -606,7 +715,9 @@
       "scenario": "Raspberry Piの40本のGPIOすべてを、車体上のブレイクアウトまで、平たく誤挿入防止付きのひとまとまりの配線で運びたい。",
       "spotItBy": "多数の導線が平行に並んだ平たい灰色のケーブルで、1番線に赤いストライプがあり、両端に黒いIDCコネクタが付いている。",
       "gotcha": "赤いストライプが1番ピン。誤挿入防止のないコネクタを逆に挿すと電源とGNDがショートすることがある。導線が細いので電流はあまり流せない。",
-      "ttsText": "フラットケーブル"
+      "ttsText": "フラットケーブル",
+      "phonetic": "IDC furatto kēburu",
+      "romaji": "IDC furatto kēburu"
     },
     "screw_terminal": {
       "name": "ネジ式端子台",
@@ -616,7 +727,9 @@
       "scenario": "モータードライバに、圧着工具なしで小さなマイナスドライバだけで14 AWGのモーター線を固定できる接続点が必要だ。",
       "spotItBy": "上面にネジ頭、側面に2〜3個の長方形の電線挿入口がある緑か青の樹脂ブロックで、ピッチは5.0 mmか3.5 mm。",
       "gotcha": "はんだで予備はんだした電線を締め付けないこと。はんだがクリープしてゆるむ。フェルール端子を使い、振動後に締め付けを再確認する。",
-      "ttsText": "ネジ式端子台"
+      "ttsText": "ネジ式端子台",
+      "phonetic": "nejishiki tanshidai",
+      "romaji": "nejishiki tanshidai"
     },
     "breadboard": {
       "name": "ブレッドボード",
@@ -626,7 +739,9 @@
       "scenario": "今日の午後、はんだごてを一度も手にせずに、センサの配線方法を3通り試したい。",
       "spotItBy": "穴だらけの白い樹脂ブロックで、中央に溝があり、両端に赤と青の線が引かれた電源レールがある。",
       "gotcha": "長いボードの電源レールは途中で分断されていることが多い。接点の接触抵抗が大きいので、大電流や高速信号には向かない。",
-      "ttsText": "ブレッドボード"
+      "ttsText": "ブレッドボード",
+      "phonetic": "bureddobōdo",
+      "romaji": "bureddobōdo"
     },
     "perfboard": {
       "name": "ユニバーサル基板 (穴あき基板)",
@@ -636,7 +751,9 @@
       "scenario": "動作確認済みのブレッドボード試作が、ローバーが跳ねるたびに接触不良を起こす。プリント基板を発注せず、今夜中にはんだ付け版を作りたい。",
       "spotItBy": "茶色の紙フェノールまたは緑のガラスエポキシの板で、片面に穴が密に格子状に並び、銅のパッドやストリップがある。",
       "gotcha": "まずレイアウトを計画すること。隣り合うパッド間のはんだブリッジは作りやすく、見つけにくい。",
-      "ttsText": "ユニバーサル基板"
+      "ttsText": "ユニバーサル基板",
+      "phonetic": "yunibāsaru kiban (ana-aki kiban)",
+      "romaji": "yunibāsaru kiban (ana-aki kiban)"
     },
     "solder_wire": {
       "name": "やに入りはんだ (糸はんだ)",
@@ -646,7 +763,9 @@
       "scenario": "XT60プラグと12 AWGのシリコン電線を、熱したこてで恒久的かつ低抵抗に接合する必要がある。",
       "spotItBy": "「Sn63/Pb37」や「SAC305」などの合金名と0.8 mmなどの線径が表示された、細い銀色の線のスプール。",
       "gotcha": "パッドとリードを温めてから線を送ること。こて先で溶かすと、くすんでざらついたイモはんだになる。有鉛品を扱った後は手を洗う。",
-      "ttsText": "やに入りはんだ"
+      "ttsText": "やに入りはんだ",
+      "phonetic": "yani-iri handa (ito handa)",
+      "romaji": "yani-iri handa (ito handa)"
     },
     "heat_shrink": {
       "name": "熱収縮チューブ",
@@ -656,7 +775,9 @@
       "scenario": "モーターのリード線をつなぎ直したところで、テープを巻く代わりに、接合部をきれいに恒久的に絶縁したい。",
       "spotItBy": "さまざまな径の色付き樹脂チューブ (黒、赤、透明) で、ヒートガンで約2:1に縮む。",
       "gotcha": "はんだ付けの前に電線に通しておくこと。位置を決めるまでは熱い接合部から離しておかないと、早く縮んでしまう。",
-      "ttsText": "熱収縮チューブ"
+      "ttsText": "熱収縮チューブ",
+      "phonetic": "netsu shūshuku chūbu",
+      "romaji": "netsu shūshuku chūbu"
     },
     "ultrasonic_sensor": {
       "name": "超音波距離センサ",
@@ -666,7 +787,9 @@
       "scenario": "赤外線センサが素通りしてしまうガラスドアの手前で、音のパルスのエコー時間を使ってローバーを止めたい。",
       "spotItBy": "青い基板に目のような銀色メッシュの円筒が2つ (HC-SR04) で、VCC、Trig、Echo、GNDのピンがある。",
       "gotcha": "HC-SR04のEchoピンは5 Vを出力するので、3.3 Vボードでは分圧すること。柔らかい面や傾いた面はパルスを吸収・反射してしまう。",
-      "ttsText": "超音波距離センサ"
+      "ttsText": "超音波距離センサ",
+      "phonetic": "chōonpa kyori sensa",
+      "romaji": "chōonpa kyori sensa"
     },
     "lidar": {
       "name": "2D LiDARスキャナ",
@@ -676,7 +799,9 @@
       "scenario": "自律ローバーで倉庫の通路を地図化し、ROS 2のSLAM Toolboxで自己位置を推定しなければならない。",
       "spotItBy": "モーター付きベースの上で回転する丸いパック形のヘッド (RPLIDARやLD06のような形) で、黒い光学窓がある。",
       "gotcha": "ガラス、鏡、つや消しの黒い面は点群が乏しくなる。水平に遮るものなく取り付け、モーターにはきれいな電源を与えること。",
-      "ttsText": "ライダースキャナ"
+      "ttsText": "ライダースキャナ",
+      "phonetic": "2D LiDAR sukyana",
+      "romaji": "2D LiDAR sukyana"
     },
     "imu_sensor": {
       "name": "慣性計測ユニット (IMU)",
@@ -686,7 +811,9 @@
       "scenario": "倒立振子ロボットが立ち続けるには、ピッチ角と角速度を毎秒500回知る必要がある。",
       "spotItBy": "小さな正方形チップ (MPU6050、BNO055、ICM-20948) を載せた小型ブレイクアウトで、シルクにX/Y/Z軸の矢印がある。",
       "gotcha": "ジャイロはドリフトし、加速度センサは振動でノイズだらけになる。相補フィルタやカルマンフィルタで融合し、基板は防振マウントすること。",
-      "ttsText": "慣性計測ユニット"
+      "ttsText": "慣性計測ユニット",
+      "phonetic": "kansei keisoku yunitto (IMU)",
+      "romaji": "kansei keisoku yunitto (IMU)"
     },
     "rotary_encoder": {
       "name": "直交エンコーダ (モーターエンコーダ)",
@@ -696,7 +823,9 @@
       "scenario": "各車輪が実際にどれだけ回ったかわからないため、ローバーの推測航法がずれていく。各モーター軸からA/B相のパルスが必要だ。",
       "spotItBy": "モーター後部の軸に付いた小さな磁気ディスクやスリット円板と、センサ基板、4〜6本の電線 (VCC、GND、A、B)。",
       "gotcha": "ポーリングでは高速時にパルスを取りこぼす。割り込みか、エンコーダモードのハードウェアタイマを使うこと。A/Bの線を入れ替えるとカウントの符号が反転する。",
-      "ttsText": "エンコーダ"
+      "ttsText": "エンコーダ",
+      "phonetic": "chokkō enkōda (mōtā enkōda)",
+      "romaji": "chokkō enkōda (mōtā enkōda)"
     },
     "hall_sensor": {
       "name": "ホール効果センサ",
@@ -706,7 +835,9 @@
       "scenario": "回転するタレットの台座に貼った小さな磁石を検出して、非接触で摩耗のない原点位置を作りたい。",
       "spotItBy": "TO-92をつぶしたような、面取りされた面を持つ3本足の小さな黒いパッケージ。例：「A3144」「SS49E」。",
       "gotcha": "デジタル品の多くはオープンドレインでプルアップが必要。ラッチ型やユニポーラ型は、磁石の片方の極にしか反応しない。",
-      "ttsText": "ホール効果センサ"
+      "ttsText": "ホール効果センサ",
+      "phonetic": "hōru kōka sensa",
+      "romaji": "hōru kōka sensa"
     },
     "limit_switch": {
       "name": "リミットスイッチ (マイクロスイッチ)",
@@ -716,7 +847,9 @@
       "scenario": "アームの直動軸は、電源投入時に確実な原点を見つけ、フレームの端に絶対に衝突してはならない。",
       "spotItBy": "金属レバー (ローラー付きの場合も) を持つ小さな黒か赤の長方形の本体で、COM、NO、NCの3端子がある。",
       "gotcha": "終端スイッチはノーマルクローズで配線し、断線が「作動」として読まれるようにする (フェイルセーフ)。接点のチャタリング除去も行うこと。",
-      "ttsText": "リミットスイッチ"
+      "ttsText": "リミットスイッチ",
+      "phonetic": "rimitto suitchi (maikuro suitchi)",
+      "romaji": "rimitto suitchi (maikuro suitchi)"
     },
     "ir_sensor": {
       "name": "赤外線反射センサ",
@@ -726,7 +859,9 @@
       "scenario": "ライントレースロボットが、5 mmの距離で黒いビニールテープと白い床を見分けなければならない。",
       "spotItBy": "透明と黒のレンズが並んだ小さな基板 (例：TCRT5000) で、青い半固定抵抗とLM393コンパレータチップがある。",
       "gotcha": "直射日光は赤外線であふれさせ、つや消しの黒は「何もない」と読まれる。しきい値の半固定抵抗は実際の照明下で調整すること。",
-      "ttsText": "赤外線反射センサ"
+      "ttsText": "赤外線反射センサ",
+      "phonetic": "sekigaisen hansha sensa",
+      "romaji": "sekigaisen hansha sensa"
     },
     "photoresistor": {
       "name": "フォトレジスタ (CdSセル)",
@@ -736,7 +871,9 @@
       "scenario": "ソーラーローバーを、分圧回路に入れた2個の安価なアナログ光センサで、最も明るい窓の方へ向かわせたい。",
       "spotItBy": "透明コーティングの下に赤橙色のくねくねしたトラックが見える小さな円板で、2本のリードが出ている。",
       "gotcha": "応答が遅く (数十ms) 非常に非線形なので、正確な照度測定には向かない。RoHSで制限されるカドミウムを含む。",
-      "ttsText": "フォトレジスタ"
+      "ttsText": "フォトレジスタ",
+      "phonetic": "fotorejisuta (CdS seru)",
+      "romaji": "fotorejisuta (CdS seru)"
     },
     "thermistor": {
       "name": "NTCサーミスタ",
@@ -746,7 +883,9 @@
       "scenario": "3Dプリンタのホットエンドに、分圧回路とB定数の式で読み取る、小さく安価な温度プローブが必要だ。",
       "spotItBy": "細い2本のリードに付いた小さなガラスビーズか黒いエポキシの粒で、「10K」と表示されることが多い。金属プローブに封入されていることもある。",
       "gotcha": "非常に非線形なので、B定数式かスタインハート・ハートの式を使う。断線すると極端な低温として読まれるので、故障検出を行うこと。",
-      "ttsText": "エヌティーシー サーミスタ"
+      "ttsText": "エヌティーシー サーミスタ",
+      "phonetic": "NTC sāmisuta",
+      "romaji": "NTC sāmisuta"
     },
     "load_cell": {
       "name": "ロードセル (ひずみゲージ)",
@@ -756,7 +895,9 @@
       "scenario": "テストスタンドでドローンモーターの推力をグラム単位で測りたい。HX711アンプ経由で読み取る。",
       "spotItBy": "中央に2つ穴の切り抜きがあるアルミバーで、4色の電線 (赤、黒、緑、白) と力の方向を示す矢印がある。",
       "gotcha": "出力はミリボルトしかないので24ビットADCが必要。設計どおりに力が通るよう取り付けないと、読み値が非線形になりクリープする。",
-      "ttsText": "ロードセル"
+      "ttsText": "ロードセル",
+      "phonetic": "rōdoseru (hizumi gēji)",
+      "romaji": "rōdoseru (hizumi gēji)"
     },
     "camera_module": {
       "name": "カメラモジュール",
@@ -766,7 +907,9 @@
       "scenario": "ローバーがドッキングステーションのAprilTagを認識し、それに対する自分の姿勢を推定しなければならない。",
       "spotItBy": "丸いレンズ鏡筒を持つ小さな緑の基板で、平たいフレキケーブルがCSIポートへ伸びている。",
       "gotcha": "フレキケーブルは接点の向きが正しいときしか動かない。ローリングシャッターは速い動きを歪ませる。",
-      "ttsText": "カメラモジュール"
+      "ttsText": "カメラモジュール",
+      "phonetic": "kamera mojūru",
+      "romaji": "kamera mojūru"
     },
     "gps_module": {
       "name": "GNSS (GPS) 受信モジュール",
@@ -776,7 +919,9 @@
       "scenario": "屋外の芝刈りロボットが、緯度・経度のウェイポイントのリストに沿って畑を走らなければならない。",
       "spotItBy": "四角い黄褐色のセラミックパッチアンテナ、u-bloxチップ (NEO-6M、NEO-M8N)、小さなバックアップ電池を載せたモジュール。",
       "gotcha": "空が開けている必要があり、屋内では測位できない。コールドスタートには数分かかることがあり、RTKを加えない限り精度は数メートル。",
-      "ttsText": "ジーエヌエスエス受信モジュール"
+      "ttsText": "ジーエヌエスエス受信モジュール",
+      "phonetic": "GNSS (GPS) jushin mojūru",
+      "romaji": "GNSS (GPS) jushin mojūru"
     },
     "tof_sensor": {
       "name": "ToFレーザー測距センサ",
@@ -786,7 +931,9 @@
       "scenario": "マイクロマウスに、爪ほどの大きさで、ビームが狭く面の色に左右されない、ミリ単位で正確な壁までの距離計測が必要だ。",
       "spotItBy": "2つの小さな光学窓が見える黒いチップ (VL53L0X、VL53L1X) を載せた極小ブレイクアウトで、I²Cピンがある。",
       "gotcha": "どの個体もI²Cアドレス0x29で起動する。XSHUTで他をリセット状態に保ち、1つずつアドレスを再割り当てすること。カバーガラスにはクロストーク補正が必要。",
-      "ttsText": "ティーオーエフ レーザー測距センサ"
+      "ttsText": "ティーオーエフ レーザー測距センサ",
+      "phonetic": "ToF rēzā sokkyo sensa",
+      "romaji": "ToF rēzā sokkyo sensa"
     },
     "current_sensor": {
       "name": "電流センサモジュール",
@@ -796,7 +943,9 @@
       "scenario": "グリッパーのモーターが物体に押し当たってストールしたことを、消費電流の急増を監視して検知したい。",
       "spotItBy": "ACS712またはINA219/INA226チップを載せた小さなブレイクアウトで、負荷経路に太いシャント抵抗かごついネジ端子がある。",
       "gotcha": "ACS712は無負荷時に電源の中間 (2.5 V = 0 A) を出力するので、ゼロ点を校正すること。ホール式は温度や近くの磁石でドリフトする。",
-      "ttsText": "電流センサモジュール"
+      "ttsText": "電流センサモジュール",
+      "phonetic": "denryū sensa mojūru",
+      "romaji": "denryū sensa mojūru"
     },
     "servo_motor": {
       "name": "ホビー用サーボモータ",
@@ -806,7 +955,9 @@
       "scenario": "ローバーのステアリングリンクが、1本のPWMピンから指令された30°などの角度を保持しなければならない。",
       "spotItBy": "取り付け耳の付いた小さな黒か青の長方形ケースで、ホーン付きのスプライン出力軸と、茶・赤・橙の3線リードがある。",
       "gotcha": "コントローラの5 Vピンから給電しないこと。1〜2 Aのストール電流で基板が電圧降下する。専用のBECを用意する。",
-      "ttsText": "サーボモータ"
+      "ttsText": "サーボモータ",
+      "phonetic": "hobī-yō sābo mōta",
+      "romaji": "hobī-yō sābo mōta"
     },
     "bldc_motor": {
       "name": "ブラシレスDCモータ (BLDC)",
@@ -816,7 +967,9 @@
       "scenario": "レーシングドローンのプロペラを回すため、3本の相線を持つ軽量で高効率な2300 KVのアウターロータが必要だ。",
       "spotItBy": "隙間から銅の巻線が見えるベル形の外側ケースで、太い3本の電線とKV値のラベルがある。",
       "gotcha": "直流に直結しても回らず、ESCが必要。3本の相線のうち任意の2本を入れ替えると回転方向が逆になる。",
-      "ttsText": "ブラシレスDCモータ"
+      "ttsText": "ブラシレスDCモータ",
+      "phonetic": "burashiresu DC mōta (BLDC)",
+      "romaji": "burashiresu DC mōta (BLDC)"
     },
     "dc_gear_motor": {
       "name": "ブラシ付きDCギアモータ",
@@ -826,7 +979,9 @@
       "scenario": "2 kgのローバーの車輪を、シンプルな2線式12 Vモーターで、約150 RPMの高トルクで回したい。",
       "spotItBy": "ギアボックス (丸い金属製、または黄色い樹脂の「TT」型) に付いた円筒形の金属モーター缶で、D形の出力軸がある。",
       "gotcha": "ストール電流は定常電流の5〜10倍になることがある。ドライバとヒューズはストール電流で選ぶこと。EMI対策に端子間へ100 nFのコンデンサをはんだ付けする。",
-      "ttsText": "ギアモータ"
+      "ttsText": "ギアモータ",
+      "phonetic": "burashi-tsuki DC gia mōta",
+      "romaji": "burashi-tsuki DC gia mōta"
     },
     "stepper_motor": {
       "name": "ステッピングモータ (NEMA 17)",
@@ -836,7 +991,9 @@
       "scenario": "カメラスライダーに、位置フィードバックセンサを一切使わずに、1 mm未満の精度で再現性のある位置決めが必要だ。",
       "spotItBy": "4つの取り付け穴と4線コネクタを持つ、黒と銀の角形の本体 (NEMA 17なら42 × 42 mm)。",
       "gotcha": "負荷や加速度が大きすぎると黙ってステップを飛ばし、コントローラはそれに気づかない。静止中も保持電流を消費して温かくなる。",
-      "ttsText": "ステッピングモータ"
+      "ttsText": "ステッピングモータ",
+      "phonetic": "suteppingu mōta (NEMA 17)",
+      "romaji": "suteppingu mōta (NEMA 17)"
     },
     "esc": {
       "name": "ESC (電子スピードコントローラ)",
@@ -846,7 +1003,9 @@
       "scenario": "フライトコントローラは1〜2 msのスロットルパルスを出力するが、3相ブラシレスモーターには大電流の転流駆動が必要だ。",
       "spotItBy": "熱収縮チューブで包まれた長方形の基板で、一端に3本のモーター線、反対側に太いバッテリーリードと細い信号/BEC線がある。",
       "gotcha": "最初にスロットル範囲を校正し、テスト中はプロペラを外すこと。多くは回転前にアーミング手順が必要。",
-      "ttsText": "電子スピードコントローラ"
+      "ttsText": "電子スピードコントローラ",
+      "phonetic": "ESC (denshi supīdo kontorōra)",
+      "romaji": "ESC (denshi supīdo kontorōra)"
     },
     "linear_actuator": {
       "name": "電動リニアアクチュエータ",
@@ -856,7 +1015,9 @@
       "scenario": "ローバーのソーラーパネルを、ロッドを500 Nの力で100 mm押し出して傾け、電源オフでも位置を保持したい。",
       "spotItBy": "側面にモーターハウジングが付いた長いアルミチューブで、先端にクレビス穴のある摺動ロッドと2本の電線がある。",
       "gotcha": "内蔵リミットスイッチが両端で止めてくれるが、ストローク途中で詰まるとストール電流が流れ続ける。極性を反転すると縮む。",
-      "ttsText": "リニアアクチュエータ"
+      "ttsText": "リニアアクチュエータ",
+      "phonetic": "dendō rinia akuchuēta",
+      "romaji": "dendō rinia akuchuēta"
     },
     "solenoid": {
       "name": "プッシュプルソレノイド",
@@ -866,7 +1027,9 @@
       "scenario": "ロボットのボールキッカーに、MOSFETから50 msだけ通電して、10 mmのプランジャーを一気に打ち出す動作が必要だ。",
       "spotItBy": "銅のコイルを囲む金属フレームに、摺動する鋼製プランジャーと戻しばねが付いている。",
       "gotcha": "オフ時にコイルが大きな逆起電圧を出すので、必ずフライバックダイオードを付けること。連続通電すると短ストロークのコイルは過熱する。",
-      "ttsText": "プッシュプルソレノイド"
+      "ttsText": "プッシュプルソレノイド",
+      "phonetic": "pusshu-puru sorenoido",
+      "romaji": "pusshu-puru sorenoido"
     },
     "relay_module": {
       "name": "リレーモジュール",
@@ -876,7 +1039,9 @@
       "scenario": "ガーデンロボットが、完全に絶縁された機械接点を介して、230 VACの散水ポンプをオン・オフしなければならない。",
       "spotItBy": "「SRD-05VDC-SL-C」と印字された青い立方体を載せた基板で、COM/NO/NCのネジ端子、表示灯、入力ヘッダがある。",
       "gotcha": "多くのモジュールはアクティブLowなので、起動時にカチッとオンになる。コイルはGPIOが出せる以上の電流を必要とし、フライバックダイオードも要る。",
-      "ttsText": "リレーモジュール"
+      "ttsText": "リレーモジュール",
+      "phonetic": "rirē mojūru",
+      "romaji": "rirē mojūru"
     },
     "cooling_fan": {
       "name": "ブラシレス冷却ファン",
@@ -886,7 +1051,9 @@
       "scenario": "密閉ケース内のRaspberry PiがSLAM中に85 °Cに達してスロットリングする。ケース内に強制的な空気の流れが必要だ。",
       "spotItBy": "羽根付きのハブを囲む四角い樹脂フレーム (30〜120 mm) で、四隅に穴、2〜4線のリード、側面に風向きの矢印がある。",
       "gotcha": "風向きはフレームに成形された矢印で確認すること。2線式はGPIOから直接ではなく、トランジスタ経由でスイッチングする。",
-      "ttsText": "冷却ファン"
+      "ttsText": "冷却ファン",
+      "phonetic": "burashiresu reikyaku fan",
+      "romaji": "burashiresu reikyaku fan"
     },
     "piezo_buzzer": {
       "name": "圧電ブザー",
@@ -896,7 +1063,9 @@
       "scenario": "バッテリーが1セルあたり3.4 Vを下回ったら、部屋の反対側まで聞こえる警告音をローバーに鳴らさせたい。",
       "spotItBy": "上面に小さな穴と「+」表示がある丸い黒の円筒、またはむき出しの真鍮円板。",
       "gotcha": "自励式 (アクティブ) は直流をかけるだけで鳴るが、他励式 (パッシブ) はPWMのトーンが必要。取り違えると無音か、かすかなクリック音しか出ない。",
-      "ttsText": "圧電ブザー"
+      "ttsText": "圧電ブザー",
+      "phonetic": "atsuden buzā",
+      "romaji": "atsuden buzā"
     },
     "vibration_motor": {
       "name": "振動モータ (ERM)",
@@ -906,7 +1075,9 @@
       "scenario": "ロボットが障害物にぶつかったら、手持ちの遠隔操作コントローラがオペレーターの手の中でブルブル震えるようにしたい。",
       "spotItBy": "裏に粘着テープがあり細い2本の電線が出たコイン形の円板、または軸に半月形のおもりが付いた小さな円筒。",
       "gotcha": "小さなものでも60〜100 mA流れ、逆起電力を発生させる。ピンから直接ではなく、ダイオード付きのトランジスタで駆動すること。",
-      "ttsText": "振動モータ"
+      "ttsText": "振動モータ",
+      "phonetic": "shindō mōta (ERM)",
+      "romaji": "shindō mōta (ERM)"
     },
     "pneumatic_pump": {
       "name": "小型ダイヤフラムエアポンプ",
@@ -916,7 +1087,9 @@
       "scenario": "ピック・アンド・プレース用アームは吸盤を使っており、段ボール箱をつかむためのコンパクトな真空源が必要だ。",
       "spotItBy": "丸いポンプヘッドと、チューブ用の2つのニップルが付いた小さな円筒形モーター。",
       "gotcha": "真空を素早く解放するには電磁弁を追加すること。内部のブラシ付きモーターにはフライバックダイオードとノイズ対策が必要。",
-      "ttsText": "ダイヤフラム エアポンプ"
+      "ttsText": "ダイヤフラム エアポンプ",
+      "phonetic": "kogata daiyafuramu ea ponpu",
+      "romaji": "kogata daiyafuramu ea ponpu"
     },
     "mecanum_wheel": {
       "name": "メカナムホイール",
@@ -926,7 +1099,9 @@
       "scenario": "倉庫ロボットが、車体の向きを変えずに真横へ移動して狭い棚の区画に入らなければならない。",
       "spotItBy": "外周に斜めの樽形ローラーが並んだハブで、左手用と右手用がセットで売られている。",
       "gotcha": "左右の型をX配置で取り付けないと横移動できない。荒れた床ではローラーが滑り、車輪オドメトリが使えなくなる。",
-      "ttsText": "メカナムホイール"
+      "ttsText": "メカナムホイール",
+      "phonetic": "mekanamu hoīru",
+      "romaji": "mekanamu hoīru"
     },
     "timing_belt_pulley": {
       "name": "GT2タイミングベルトとプーリ",
@@ -936,7 +1111,9 @@
       "scenario": "3DプリンタのX軸に、モーターから300 mmの移動範囲全体にわたって、バックラッシが小さく滑らない駆動が必要だ。",
       "spotItBy": "細かい2 mmピッチの歯を持つ黒いゴムベルトと、イモネジ付きの小さなアルミ製歯付きプーリ。",
       "gotcha": "張り具合が大切。ゆるすぎると歯飛びし、きつすぎるとベアリングが摩耗する。イモネジは軸のDカット面に当てること。",
-      "ttsText": "GT2タイミングベルトとプーリ"
+      "ttsText": "GT2タイミングベルトとプーリ",
+      "phonetic": "GT2 taimingu beruto to pūri",
+      "romaji": "GT2 taimingu beruto to pūri"
     },
     "spur_gear": {
       "name": "平歯車 (スパーギア)",
@@ -946,7 +1123,9 @@
       "scenario": "アームの関節に、平行な2軸上でかみ合う2つの歯付き円板による5:1のトルク増幅が必要だ。",
       "spotItBy": "外周に等間隔の真っすぐな歯があり中心に穴がある円板で、金属製か樹脂製。",
       "gotcha": "かみ合う組は同じモジュール (歯の大きさ) と圧力角でなければならない。わずかなバックラッシを設けないと固着する。",
-      "ttsText": "平歯車"
+      "ttsText": "平歯車",
+      "phonetic": "hirahaguruma (supā gia)",
+      "romaji": "hirahaguruma (supā gia)"
     },
     "ball_bearing": {
       "name": "ボールベアリング (玉軸受)",
@@ -956,7 +1135,9 @@
       "scenario": "3Dプリントしたただの穴に通した車軸がぐらついてキーキー鳴る。精密で低摩擦な回転支持が必要だ。",
       "spotItBy": "内輪を持つ光沢のある鋼の輪で、ゴム (2RS) か金属 (ZZ) のシールドがあり、「608ZZ」などのサイズコードが刻まれている。",
       "gotcha": "圧入する側の輪だけを押すこと。球を介して力をかけると軌道面に打痕がつく。ラジアル型は大きなアキシアル荷重に弱い。",
-      "ttsText": "ボールベアリング"
+      "ttsText": "ボールベアリング",
+      "phonetic": "bōru bearingu (tama jikuuke)",
+      "romaji": "bōru bearingu (tama jikuuke)"
     },
     "aluminum_extrusion": {
       "name": "アルミフレーム (Tスロット押出材)",
@@ -966,7 +1147,9 @@
       "scenario": "六角レンチとTナットだけで、後から延長したり形を変えたりできる頑丈なローバーのフレームが必要だ。",
       "spotItBy": "全面に溝があり切断面の中央に穴がある銀色の角材 (2020 = 20 × 20 mm)。",
       "gotcha": "落とし込みナットはフレームを閉じる前に入れること (または後入れナットを使う)。端面のボルト固定には中央穴へのタップ加工が必要。",
-      "ttsText": "アルミフレーム"
+      "ttsText": "アルミフレーム",
+      "phonetic": "arumi furēmu (T-surotto oshidashizai)",
+      "romaji": "arumi furēmu (T-surotto oshidashizai)"
     },
     "standoff_spacer": {
       "name": "六角スペーサ (スタンドオフ)",
@@ -976,7 +1159,9 @@
       "scenario": "コントローラのはんだ接合部がアルミのシャーシ板に触れてショートし続ける。四隅の穴を使って基板を10 mm持ち上げる必要がある。",
       "spotItBy": "真鍮またはナイロンの小さな六角棒で、多くはM3、メス-メスまたはオス-メスのネジ切り。",
       "gotcha": "金属製は取り付け穴をシャーシにつなぐ。意図していれば問題ないが、穴が電源ネットにつながっていると大惨事になる。迷ったらナイロン製を使うこと。",
-      "ttsText": "六角スペーサ"
+      "ttsText": "六角スペーサ",
+      "phonetic": "rokkaku supēsa (sutando-ofu)",
+      "romaji": "rokkaku supēsa (sutando-ofu)"
     },
     "shaft_coupler": {
       "name": "フレキシブルカップリング",
@@ -986,7 +1171,9 @@
       "scenario": "Z軸モーターの5 mm軸で8 mmの送りネジを駆動したい。両者のわずかな芯ずれも許容する必要がある。",
       "spotItBy": "周囲にらせん状のスリットが入ったアルミの円筒で、両端で穴径が異なり、それぞれにイモネジがある。",
       "gotcha": "イモネジはネジロック剤を付けて軸のDカット面に当てること。リジッド型は軸ずれをそのままベアリングに押し付ける。",
-      "ttsText": "フレキシブルカップリング"
+      "ttsText": "フレキシブルカップリング",
+      "phonetic": "furekishiburu kappuringu",
+      "romaji": "furekishiburu kappuringu"
     },
     "heatsink": {
       "name": "フィン付きヒートシンク",
@@ -996,7 +1183,9 @@
       "scenario": "リニアレギュレータが3 Wを消費し、数秒で熱遮断する。TO-220のタブにフィン付きの金属製放熱器をネジ止めする必要がある。",
       "spotItBy": "平行なフィンと平らな取り付け面を持つ、黒アルマイトまたは無垢のアルミブロック。",
       "gotcha": "グリスやパッドがないと空気層で性能が台無しになる。TO-220のタブの多くは電気的に通電している (多くはドレイン) ので絶縁すること。",
-      "ttsText": "ヒートシンク"
+      "ttsText": "ヒートシンク",
+      "phonetic": "fin-tsuki hītoshinku",
+      "romaji": "fin-tsuki hītoshinku"
     },
     "thermal_pad": {
       "name": "サーマルパッド (放熱シート)",
@@ -1006,7 +1195,9 @@
       "scenario": "モータードライバのチップがアルミケースのふたから1 mm下にある。その隙間を越えて熱を運ぶ、ぷにぷにした絶縁層が必要だ。",
       "spotItBy": "透明な保護フィルムに挟まれた灰色・青・ピンクの柔らかいゴム状シートで、サイズに合わせて切って使う。",
       "gotcha": "厚すぎると断熱材になってしまう。保護フィルムは両面とも剥がすこと。W/m·Kの値は製品によって大きく異なるので比較する。",
-      "ttsText": "サーマルパッド"
+      "ttsText": "サーマルパッド",
+      "phonetic": "sāmaru paddo (hōnetsu shīto)",
+      "romaji": "sāmaru paddo (hōnetsu shīto)"
     },
     "slip_ring": {
       "name": "スリップリング",
@@ -1016,7 +1207,9 @@
       "scenario": "ローバーのカメラタレットを無制限に360°回転させながら、関節を通して5 VとUSB信号を伝えたい。",
       "spotItBy": "取り付けフランジ付きの円筒形カプセルで、色付き電線の束が2つ、片方はロータ側、もう片方はステータ側から出ている。",
       "gotcha": "ブラシ接点は抵抗とノイズを加え、高速信号に悪影響を与える。各回路の電流定格を確認すること。",
-      "ttsText": "スリップリング"
+      "ttsText": "スリップリング",
+      "phonetic": "surippu ringu",
+      "romaji": "surippu ringu"
     },
     "linear_rail": {
       "name": "リニアガイドレール",
@@ -1026,7 +1219,9 @@
       "scenario": "ガントリーのキャリッジが樹脂のVホイールの上でぐらつく。剛性が高く低摩擦で、ガタがほぼゼロの直線案内が必要だ。",
       "spotItBy": "精密な溝が入った長い鋼の棒に、ブロック形のキャリッジが乗っており、長手方向に取り付け穴が並ぶ (MGN12型)。",
       "gotcha": "キャリッジを端から抜かないこと。鋼球がこぼれ落ちる。潤滑を保ち、平らな基準面にボルト留めする。",
-      "ttsText": "リニアガイドレール"
+      "ttsText": "リニアガイドレール",
+      "phonetic": "rinia gaido rēru",
+      "romaji": "rinia gaido rēru"
     },
     "robot_gripper": {
       "name": "ロボットグリッパー (エンドエフェクタ)",
@@ -1036,7 +1231,12 @@
       "scenario": "アームはジュースの缶まで完璧に届くのに、缶を包み込んで持ち上げる手段がない。",
       "spotItBy": "アーム先端のブラケットに付いた平行または回動する2つのジョーで、たいていサーボがギアやリンクを介して駆動する。",
       "gotcha": "締め付け力が強すぎると物を潰し、サーボがストールする。電流検知やコンプライアンスを加えること。アームのトルクに対する可搬重量にも注意。",
-      "ttsText": "ロボットグリッパー"
+      "ttsText": "ロボットグリッパー",
+      "phonetic": "robotto gurippā (endo efekuta)",
+      "romaji": "robotto gurippā (endo efekuta)"
     }
-  }
+  },
+  "supportsPhonetic": true,
+  "phoneticLabel": "Romaji",
+  "nativeScriptLabel": "日本語 (Kanji/Kana)"
 }

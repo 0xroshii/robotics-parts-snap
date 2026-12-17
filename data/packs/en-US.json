@@ -86,7 +86,16 @@
     "roundScenario": "Scenario",
     "roundSpotter": "Board Spotter",
     "showPinyin": "Show Pinyin",
-    "pinyinShort": "Pinyin"
+    "pinyinShort": "Pinyin",
+    "bilingualMode": "Bilingual Learning Mode",
+    "bilingualShort": "Dual",
+    "immersionShort": "Native UI",
+    "bilingualDesc": "Keep explanations & Settings in English while learning part names + audio in the target language.",
+    "showPhonetic": "Show Pinyin / Romaji",
+    "showNativeScript": "Show Native Script (汉字 / 日本語)",
+    "hideEnglishQuiz": "Hide English on Quiz Cards (Vocab Challenge)",
+    "speakEnglish": "Speak EN",
+    "speakTarget": "Speak {lang}"
   },
   "levels": {
     "l1_passives": {

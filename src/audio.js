@@ -225,14 +225,16 @@ export function createAudio({ storage } = {}) {
     return getVoiceStatus();
   }
 
-  /** Speak text. `isTest` bypasses the voice-off option (settings "Test Voice" button). */
-  function say(text, isTest = false) {
+  /** Speak text. `isTest` bypasses the voice-off option; optional `langOverride` speaks in a specific locale (e.g. 'en-US' or 'zh-CN'). */
+  function say(text, isTest = false, langOverride = null) {
     if (!synth || !Utterance || !text || (!opts.voice && !isTest)) return false;
     stopSpeech();
-    if (!vs.voice) loadVoices();
+    if (!vs.voices.length) loadVoices();
+    const targetLang = langOverride || vs.lang;
+    const chosenVoice = langOverride ? pickVoice(targetLang) : (vs.voice || pickVoice(targetLang));
     const u = new Utterance(String(text));
-    u.lang = vs.voice?.lang || vs.lang;
-    if (vs.voice) u.voice = vs.voice;
+    u.lang = chosenVoice?.lang || targetLang;
+    if (chosenVoice) u.voice = chosenVoice;
     u.rate = opts.slow ? 0.72 : 1;
     u.pitch = 1;
     const done = (err) => {

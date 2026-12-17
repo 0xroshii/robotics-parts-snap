@@ -525,7 +525,7 @@ describe('audio module', () => {
 
 describe('zh-CN and ja-JP full language packs', () => {
   for (const code of ['zh-CN', 'ja-JP']) {
-    test(`${code}.json has 100% parity across 86 entries, 8 levels, and all UI keys with zero emojis`, () => {
+    test(`${code}.json has 100% parity across 86 entries, 8 levels, and all UI keys with zero emojis`, async () => {
       const pack = readJson(`data/packs/${code}.json`);
       assert.equal(pack.lang, code);
       assert.equal(pack.ttsLang, code);
@@ -547,18 +547,33 @@ describe('zh-CN and ja-JP full language packs', () => {
           assert.ok(typeof e[f] === 'string' && e[f].trim(), `${code}.${id}.${f} empty`);
           assert.equal(emojiRe.test(e[f]), false, `${code}.${id}.${f} contains emoji`);
         }
+        assert.ok(typeof e.phonetic === 'string' && e.phonetic.trim(), `${code}.${id}.phonetic empty`);
         if (code === 'zh-CN') {
           assert.ok(typeof e.pinyin === 'string' && e.pinyin.trim(), `zh-CN.${id}.pinyin empty`);
         }
-      }
-      if (code === 'zh-CN') {
-        assert.equal(pack.supportsPinyin, true);
-        for (const lid of ALL_LEVELS) {
-          assert.ok(typeof pack.levels[lid].pinyin === 'string' && pack.levels[lid].pinyin.trim(), `zh-CN.${lid}.pinyin empty`);
+        if (code === 'ja-JP') {
+          assert.ok(typeof e.romaji === 'string' && e.romaji.trim(), `ja-JP.${id}.romaji empty`);
         }
-        const e = createEngine({ componentsData: components, pack, storage: memStore() });
-        assert.ok(e.getFieldGuide({ query: 'dianzu' }).some((c) => c.id === 'resistor'), 'Pinyin search should match resistor');
-        assert.ok(e.getFieldGuide({ query: 'duoji' }).some((c) => c.id === 'servo_motor'), 'Pinyin search should match servo_motor');
+      }
+      assert.equal(pack.supportsPhonetic, true, `${code} supportsPhonetic`);
+      for (const lid of ALL_LEVELS) {
+        assert.ok(typeof pack.levels[lid].phonetic === 'string' && pack.levels[lid].phonetic.trim(), `${code}.${lid}.phonetic empty`);
+      }
+      const { pack: merged } = await loadGameData({ lang: code, inlineData: { components, packs: { 'en-US': en, [code]: pack } } });
+      const dualEngine = createEngine({ componentsData: components, pack: merged, storage: memStore(), bilingual: true });
+      const r = dualEngine.getComponent('resistor');
+      assert.equal(r.definition, en.entries.resistor.definition, `${code} bilingual uses English definition`);
+      assert.equal(r.englishName, en.entries.resistor.name, `${code} bilingual exposes englishName`);
+      assert.equal(r.name, pack.entries.resistor.name, `${code} bilingual preserves target name`);
+      assert.ok(r.phonetic.length > 0, `${code} bilingual exposes phonetic`);
+      if (code === 'zh-CN') {
+        assert.ok(dualEngine.getFieldGuide({ query: 'dianzu' }).some((c) => c.id === 'resistor'), 'Pinyin search matches resistor');
+        assert.ok(dualEngine.getFieldGuide({ query: 'duoji' }).some((c) => c.id === 'servo_motor'), 'Pinyin search matches servo_motor');
+        assert.ok(dualEngine.getFieldGuide({ query: 'resistor' }).some((c) => c.id === 'resistor'), 'English search matches in zh-CN');
+      }
+      if (code === 'ja-JP') {
+        assert.ok(dualEngine.getFieldGuide({ query: 'sabo' }).some((c) => c.id === 'servo_motor'), 'Romaji search matches servo_motor');
+        assert.ok(dualEngine.getFieldGuide({ query: 'teiko' }).some((c) => c.id === 'resistor'), 'Romaji search matches resistor');
       }
     });
   }

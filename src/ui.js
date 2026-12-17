@@ -1,6 +1,6 @@
-import { loadGameData, createEngine } from './engine.js?v=20261217b';
-import { createAudio } from './audio.js?v=20261217b';
-import { renderBoard, PCB_HOTSPOTS, ROVER_HOTSPOTS } from './workbench-svg.js?v=20261217b';
+import { loadGameData, createEngine } from './engine.js?v=20261217c';
+import { createAudio } from './audio.js?v=20261217c';
+import { renderBoard, PCB_HOTSPOTS, ROVER_HOTSPOTS } from './workbench-svg.js?v=20261217c';
 
 const app = document.getElementById('app');
 const find = selector => app.querySelector(selector);
@@ -10,19 +10,29 @@ const themeKey = 'robotics-parts-snap-theme';
 const read = (key,fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
 const prefsKey = 'robotics-parts-snap-ui';
-const defaults = {cardCount:4, lang:'en-US', showPinyin:true, sfx:true, voice:true, slow:false};
+const defaults = {cardCount:4, lang:'en-US', bilingual:true, showPhonetic:true, showNativeScript:true, hideEnglishQuiz:false, sfx:true, voice:true, slow:false};
 let prefs = {...defaults};
-try { Object.assign(prefs,JSON.parse(read(prefsKey,'{}'))); } catch {}
-const savePrefs = () => save(prefsKey,JSON.stringify({cardCount:prefs.cardCount,lang:prefs.lang,showPinyin:prefs.showPinyin}));
-let engine, audio, pack, availableLangs, board, current, result, sessionLevel, summary;
+try {
+  const saved = JSON.parse(read(prefsKey,'{}'));
+  if ('showPinyin' in saved && !('showPhonetic' in saved)) saved.showPhonetic = saved.showPinyin;
+  Object.assign(prefs, saved);
+} catch {}
+const savePrefs = () => save(prefsKey,JSON.stringify({
+  cardCount:prefs.cardCount, lang:prefs.lang, bilingual:prefs.bilingual,
+  showPhonetic:prefs.showPhonetic, showNativeScript:prefs.showNativeScript, hideEnglishQuiz:prefs.hideEnglishQuiz,
+}));
+let engine, audio, pack, availableLangs, loadedData, board, current, result, sessionLevel, summary;
 let mode = 'mixed', boardType = 'pcb', combo = 0, step = 0, zoom = 1, view;
 const LANG_META = {
   'en-US': { short: 'EN', label: 'English (US)' },
-  'zh-CN': { short: '中文', label: '中文 (简体)' },
-  'ja-JP': { short: '日本語', label: '日本語' },
+  'zh-CN': { short: '中文', label: '中文 (简体 · Mandarin)' },
+  'ja-JP': { short: '日本語', label: '日本語 (Japanese)' },
 };
+const isForeign = () => Boolean(pack?.lang && pack.lang !== 'en-US');
+const isBilingual = () => Boolean(isForeign() && prefs.bilingual);
+const activeUi = () => (isBilingual() ? (pack?.baseUi ?? pack?.ui) : pack?.ui) || {};
 const uiText = (key, fallback, vars) => {
-  const raw = pack?.ui?.[key] ?? fallback;
+  const raw = activeUi()[key] ?? pack?.ui?.[key] ?? fallback;
   return vars ? String(raw).replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m)) : raw;
 };
 const roundNames = () => ({
@@ -62,12 +72,37 @@ const tool = (action,glyph,label) => `<button class="tool" data-action="${action
 const stars = count => `<span class="stars" role="img" aria-label="${count} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=count?'earned':''}">${icon('star')}</span>`).join('')}</span>`;
 const meter = (n,total) => `<progress value="${n}" max="${total||1}" aria-label="${n} of ${total}"></progress>`;
 const specs = c => `<span class="specs">${(c.specs||[]).map(s=>`<span>${escapeHTML(s)}</span>`).join('')}</span>`;
-const pinyinTag = text => text ? `<span class="pinyin">${escapeHTML(text)}</span>` : '';
-function syncPinyin() {
-  const active = Boolean(pack?.supportsPinyin && prefs.showPinyin);
-  document.documentElement.dataset.pinyin = active ? 'on' : 'off';
-  const btn = find('[data-action="pinyin"]');
-  if (btn) btn.setAttribute('aria-pressed', String(Boolean(prefs.showPinyin)));
+const phoneticTag = text => text ? `<span class="phonetic">${escapeHTML(text)}</span>` : '';
+const partHeading = (c, { inQuiz = false } = {}) => {
+  if (!isForeign()) return `<span class="native-name">${escapeHTML(c.name)}</span>`;
+  const ph = c.phonetic ? `<span class="phonetic">${escapeHTML(c.phonetic)}</span>` : '';
+  const nat = `<span class="native-name">${escapeHTML(c.name)}</span>`;
+  const en = isBilingual() && c.englishName && c.englishName !== c.name
+    ? `<span class="en-sub${inQuiz ? ' quiz-en' : ''}">${escapeHTML(c.englishName)}</span>` : '';
+  return `${ph}${nat}${en}`;
+};
+const speakButtons = c => {
+  if (!isForeign()) return `<button class="speak-chip" data-action="pronounce" data-id="${c.id}" data-tts="target">${icon('speaker')}${escapeHTML(uiText('speak','Speak'))}</button>`;
+  const targetShort = LANG_META[pack.lang]?.short || pack.lang;
+  return `<span class="speak-pair">
+    <button class="speak-chip" data-action="pronounce" data-id="${c.id}" data-tts="target">${icon('speaker')}${escapeHTML(targetShort)}</button>
+    ${isBilingual() ? `<button class="speak-chip" data-action="pronounce" data-id="${c.id}" data-tts="en">${icon('speaker')}EN</button>` : ''}
+  </span>`;
+};
+function syncDisplayPrefs() {
+  const hasPh = Boolean(pack?.supportsPhonetic || pack?.supportsPinyin);
+  const phOn = Boolean(hasPh && prefs.showPhonetic);
+  document.documentElement.dataset.phonetic = phOn ? 'on' : 'off';
+  document.documentElement.dataset.pinyin = phOn ? 'on' : 'off';
+  document.documentElement.dataset.script = (!isForeign() || prefs.showNativeScript || !phOn) ? 'on' : 'off';
+  document.documentElement.dataset.hideEn = (isBilingual() && prefs.hideEnglishQuiz) ? 'on' : 'off';
+  const phBtn = find('[data-action="phonetic"]');
+  if (phBtn) phBtn.setAttribute('aria-pressed', String(Boolean(prefs.showPhonetic)));
+  const dualBtn = find('[data-action="bilingual"]');
+  if (dualBtn) {
+    dualBtn.setAttribute('aria-pressed', String(Boolean(prefs.bilingual)));
+    dualBtn.textContent = prefs.bilingual ? 'Dual' : (pack?.ui?.immersionShort || LANG_META[pack?.lang]?.short || 'Native');
+  }
 }
 function photo(c,alt='',lazy=false) {
   const src = c.photoSrc || c.photo;
@@ -101,14 +136,17 @@ function shell() {
     const meta = LANG_META[code] || { short: code, label: code };
     return `<button type="button" data-lang="${escapeHTML(code)}" aria-pressed="${code===pack.lang}" title="${escapeHTML(meta.label)}" aria-label="${escapeHTML(meta.label)}">${escapeHTML(meta.short)}</button>`;
   }).join('');
-  const pinyinBtn = pack?.supportsPinyin
-    ? `<button type="button" class="pinyin-toggle" data-action="pinyin" aria-pressed="${Boolean(prefs.showPinyin)}" title="${escapeHTML(uiText('showPinyin','Show Pinyin'))}">${escapeHTML(uiText('pinyinShort','拼音'))}</button>`
+  const dualBtn = isForeign()
+    ? `<button type="button" class="dual-toggle" data-action="bilingual" aria-pressed="${Boolean(prefs.bilingual)}" title="${escapeHTML(uiText('bilingualDesc','Keep UI & explanations in English while learning target-language terms'))}">${prefs.bilingual ? 'Dual' : escapeHTML(pack?.ui?.immersionShort || LANG_META[pack.lang]?.short || 'Native')}</button>`
+    : '';
+  const phoneticBtn = (pack?.supportsPhonetic || pack?.supportsPinyin)
+    ? `<button type="button" class="pinyin-toggle" data-action="phonetic" aria-pressed="${Boolean(prefs.showPhonetic)}" title="${escapeHTML(pack.phoneticLabel || 'Pinyin / Romaji')}">${escapeHTML(pack.phoneticLabel || uiText('pinyinShort','Pinyin'))}</button>`
     : '';
   app.innerHTML = `<header><div class="bar">
-    <h1><button class="brand" data-action="home"><span>${icon('logo')}</span>${escapeHTML(pack.ui.appTitle)}</button></h1>
+    <h1><button class="brand" data-action="home"><span>${icon('logo')}</span>${escapeHTML(uiText('appTitle','Robotics Parts Snap'))}</button></h1>
     <div id="stats"></div><nav aria-label="Lab tools">
       <div class="lang-switch" role="group" aria-label="${escapeHTML(uiText('language','Language'))}">${langButtons}</div>
-      ${pinyinBtn}
+      ${dualBtn}${phoneticBtn}
       <button data-action="home" id="bench" aria-label="${escapeHTML(uiText('bench','Bench'))}">${icon('home')}<span>${escapeHTML(uiText('bench','Bench'))}</span></button>
       <button data-action="guide" aria-label="${escapeHTML(uiText('fieldGuide','Field Guide'))}">${icon('book')}<span>${escapeHTML(uiText('fieldGuide','Field Guide'))}</span></button>
       ${tool('theme','sun','Switch theme')}${tool('settings','settings',uiText('settings','Settings'))}
@@ -116,7 +154,7 @@ function shell() {
     <main tabindex="-1"></main>
     ${['guide','settings','partModal','obsidianModal'].map(id=>`<dialog id="${id}" aria-labelledby="${id}Title"></dialog>`).join('')}`;
   applyTheme(read(themeKey,'dark')==='light'?'light':'dark');
-  syncPinyin();
+  syncDisplayPrefs();
 }
 function screen(name,html) {
   board?.destroy();
@@ -169,11 +207,11 @@ function inspect(id) {
   const inspector = find('#inspector');
   if (inspector.dataset.id===id) return;
   inspector.dataset.id = id;
-  inspector.innerHTML = `${photo(c)}<div><h3>${escapeHTML(c.name)}</h3>${pinyinTag(c.pinyin)}<p>${escapeHTML(c.role)}</p>${specs(c)}</div>
+  inspector.innerHTML = `${photo(c)}<div><h3>${partHeading(c)}</h3><p>${escapeHTML(c.role)}</p>${specs(c)}</div>
     <button class="tool" data-part="${id}" aria-label="Open datasheet" title="Open datasheet">${icon('book')}</button>`;
 }
 function home() {
-  const ui = pack.ui||{};
+  const ui = activeUi();
   const modes = {mixed:ui.modeMixed||'Full Shift (Mixed)',def_to_photo:ui.modeDefToPhoto||'Definition -> Photo',
     photo_to_name:ui.modePhotoToName||'Photo -> Name',scenario_to_photo:ui.modeScenario||'Bench Scenario',spotter:ui.modeSpotter||'Board Spotter'};
   const levels = engine.getLevels();
@@ -189,7 +227,7 @@ function home() {
       <div class="modes" role="group" aria-label="Round mode">${Object.entries(modes).map(([key,name])=>
         `<button data-mode="${key}" aria-label="${escapeHTML(name)}" aria-pressed="${mode===key}">${key==='mixed'?icon('sliders'):''}${escapeHTML(name).replace('-&gt;',icon('arrow'))}</button>`).join('')}</div>
       <div class="jobs">${levels.map(l=>`<button class="job ${l.isBoss?'boss':''}" data-level="${l.id}" title="${escapeHTML(l.blurb)}">
-        <span class="number">${padNumber(l.order)}</span><span class="job-body"><strong>${escapeHTML(l.title)}</strong>${pinyinTag(l.pinyin)}
+        <span class="number">${padNumber(l.order)}</span><span class="job-body"><strong>${escapeHTML(l.title)}</strong>${phoneticTag(l.phonetic)}${isBilingual() && l.targetTitle !== l.title ? `<span class="target-sub">${escapeHTML(l.targetTitle)}</span>` : ''}
           <span class="progress">${meter(l.masteredCount,l.totalCount)}<small>${l.masteredCount} / ${l.totalCount}</small></span></span>
         ${stars(l.stars||0)}${icon('right')}</button>`).join('')}</div>
       <button class="export" data-action="export">${icon('copy')}${escapeHTML(ui.copyObsidian||'Copy Progress for Obsidian')}</button>
@@ -205,7 +243,13 @@ function start(levelId) {
   question(session.currentQuestion);
 }
 function replay(manual=true) {
-  audio.say([current.promptTitle,current.promptBody].filter(Boolean).join(' '),manual);
+  if (!current) return;
+  if (current.type === 'spotter' && isForeign()) {
+    audio.say(current.target?.ttsText || current.target?.name, manual, pack.ttsLang);
+    return;
+  }
+  const speechLang = isBilingual() ? 'en-US' : pack.ttsLang;
+  audio.say([current.promptTitle,current.promptBody].filter(Boolean).join(' '), manual, speechLang);
 }
 function question(q) {
   current = q;
@@ -213,20 +257,33 @@ function question(q) {
   step++;
   const spot = q.type==='spotter', names = q.type==='photo_to_name';
   const choices = q.choices.map((c,i)=>`<button data-pick="${c.id}" class="choice ${names?'name-card':'photo-card'}">
-    <kbd>${i+1}</kbd>${names ? `<span><strong>${escapeHTML(c.name)}</strong>${pinyinTag(c.pinyin)}<small>${escapeHTML(c.specs?.slice(0,2).join(' / ')||c.role)}</small></span>`
+    <kbd>${i+1}</kbd>${names ? `<span><strong>${partHeading(c, { inQuiz: true })}</strong><small>${escapeHTML(c.specs?.slice(0,2).join(' / ')||c.role)}</small></span>`
       : photo(c,`Hardware sample ${i+1}`)}<span class="mark"></span></button>`).join('');
+  const spotOptLabel = c => {
+    if (!isForeign()) return c.name;
+    const parts = [];
+    if (prefs.showPhonetic && c.phonetic) parts.push(c.phonetic);
+    if (prefs.showNativeScript || !prefs.showPhonetic) parts.push(c.name);
+    if (isBilingual() && !prefs.hideEnglishQuiz) parts.push(c.englishName);
+    return parts.join(' · ');
+  };
   const answers = spot ? `<div class="spot panel">${canvas(q.board,true)}
       <select id="alternative" aria-label="${escapeHTML(uiText('selectHotspot','Select a part on the board…'))}"><option value="">${escapeHTML(uiText('selectHotspot','Select a part on the board…'))}</option>
-      ${boardIds(q.board).map(id=>engine.getComponent(id)).sort((a,b)=>a.name.localeCompare(b.name, pack.lang)).map(c=>
-        `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join('')}</select></div>` :
+      ${boardIds(q.board).map(id=>engine.getComponent(id)).sort((a,b)=>spotOptLabel(a).localeCompare(spotOptLabel(b), isBilingual()?'en-US':pack.lang)).map(c=>
+        `<option value="${c.id}">${escapeHTML(spotOptLabel(c))}</option>`).join('')}</select></div>` :
     names ? `<div class="identify"><div class="hero">${photo(q.target,'Hardware to identify')}</div><div class="names">${choices}</div></div>` :
     `<div class="samples ${q.choices.length>4?'six':''}">${choices}</div>`;
   const rNames = roundNames();
+  const spotPromptExtra = spot && isForeign()
+    ? `${phoneticTag(q.target?.phonetic)}${isBilingual() ? `<span class="native-sub">${escapeHTML(q.target?.name)}</span>` : ''}` : '';
+  const promptBodyHTML = spot && isBilingual() && prefs.hideEnglishQuiz
+    ? `<p class="quiz-en">${escapeHTML(q.promptBody)}</p>${spotPromptExtra}`
+    : `<p>${escapeHTML(q.promptBody)}</p>${spotPromptExtra}`;
   screen('play',`<section class="prompt panel">
     <div class="round"><span class="micro">${escapeHTML(rNames[q.type])}</span><span>${padNumber(step)} / ${padNumber(q.total)}</span>
       ${meter(step,q.total)}<span class="combo">${icon('bolt')}${combo} ${escapeHTML(uiText('combo','combo'))}</span>
       ${tool('speak','speaker',uiText('speak','Speak')+' (Space)')}</div>
-    <div aria-live="polite"><h2>${escapeHTML(q.promptTitle)}</h2><p>${escapeHTML(q.promptBody)}</p>${spot?pinyinTag(q.target?.pinyin):''}</div>
+    <div aria-live="polite"><h2>${escapeHTML(q.promptTitle)}</h2>${promptBodyHTML}</div>
     </section>${answers}
     <section class="debrief" aria-live="polite"><p>${escapeHTML(spot?uiText('chooseHintSpot','Select a part on the board or use the list.'):(names?uiText('chooseHintName','Choose a name or press 1–{n}.',{n:q.choices.length}):uiText('chooseHintPhoto','Choose a photo or press 1–{n}.',{n:q.choices.length})))}</p></section>`);
   if (spot) mountBoard(q.board,true);
@@ -267,12 +324,13 @@ function answer(id) {
   const box = find('.debrief');
   box.classList.add('panel',r.correct?'good':'bad');
   box.innerHTML = `<div class="result-line"><strong>${icon(r.correct?'check':'close')}${escapeHTML(r.correct?uiText('correct','Correct'):uiText('missed','Missed'))}</strong>
-    <h3>${escapeHTML(c.name)}${pinyinTag(c.pinyin)}</h3>
-    ${tool('speak','speaker',uiText('speak','Speak'))}
+    <h3>${partHeading(c)}</h3>
+    ${speakButtons(c)}
     <button class="primary" data-action="advance">${escapeHTML(step===current.total?uiText('finish','Finish Shift'):uiText('next','Next'))} <kbd>Enter</kbd>${icon('arrow')}</button></div>
     <div class="notes">${current.type==='photo_to_name'?'':photo(c)}<div>${specs(c)}
       <p><b>${escapeHTML(uiText('spotItBy','Spot it by'))}</b> ${escapeHTML(c.spotItBy)}</p><p><b>${escapeHTML(uiText('gotcha','Watch for'))}</b> ${escapeHTML(c.gotcha)}</p>
-      ${!r.correct&&r.picked?`<p>${escapeHTML(uiText('youPicked','You picked {name}.',{name:r.picked.name}))}</p>`:''}</div></div>`;
+      ${!r.correct&&r.picked?`<p>${escapeHTML(uiText('youPicked','You picked {name}.',{name:isBilingual()?(r.picked.englishName+(r.picked.phonetic?` (${r.picked.phonetic})`:'')):r.picked.name}))}</p>`:''}</div></div>`;
+  if (isForeign()) audio.say(c.ttsText || c.name, false, pack.ttsLang);
   const next = find('[data-action="advance"]');
   next.focus({preventScroll:true});
   const bounds = box.getBoundingClientRect();
@@ -298,7 +356,7 @@ function finish(s) {
     ${s.nextLevelId?`<button data-action="next" class="primary">${escapeHTML(uiText('nextLevel','Next Level'))} ${icon('arrow')}</button>`:''}</div>
     </section>
     ${misses.length?`<section><h3>${escapeHTML(uiText('review','Parts to review'))}</h3><div class="review">${misses.map(c=>
-      `<button data-part="${c.id}">${photo(c)}<strong>${escapeHTML(c.name)}</strong>${pinyinTag(c.pinyin)}<small>${escapeHTML(c.definition)}</small></button>`).join('')}</div></section>`:''}
+      `<button data-part="${c.id}">${photo(c)}<strong>${partHeading(c)}</strong><small>${escapeHTML(c.definition)}</small></button>`).join('')}</div></section>`:''}
     <section class="panel takeaways"><h3>${escapeHTML(uiText('takeaways','Engineering takeaways'))}</h3><ul>${(s.takeaways||[]).map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul></section>`);
   if (s.stars) audio.sfx.levelWin();
   else audio.sfx.levelFail();
@@ -327,15 +385,16 @@ function updateGuide() {
   find('.catalog').innerHTML = items.map(c=>{
     const key = c.mastered ? 'Mastered' : c.mastery.seen ? 'Learning' : 'New';
     const label = c.mastered ? uiText('badgeMastered','Mastered') : c.mastery.seen ? uiText('badgeLearning','Learning') : uiText('badgeNew','New');
-    return `<button data-part="${c.id}">${photo(c,'',true)}<strong>${escapeHTML(c.name)}</strong>${pinyinTag(c.pinyin)}<small class="${key}">${escapeHTML(label)}</small></button>`;
+    return `<button data-part="${c.id}">${photo(c,'',true)}<strong>${partHeading(c)}</strong><small class="${key}">${escapeHTML(label)}</small></button>`;
   }).join('');
 }
 function datasheet(id) {
   const c = engine.getComponent(id);
-  modal('partModal',c.name,`<div class="sheet">${photo(c,c.name)}
-    <div>${pinyinTag(c.pinyin)}${specs(c)}<p>${escapeHTML(c.definition)}</p>
+  const title = isBilingual() ? c.englishName : c.name;
+  modal('partModal',title,`<div class="sheet">${photo(c,title)}
+    <div>${isForeign() ? `<h3>${partHeading(c)}</h3>` : ''}${specs(c)}<p>${escapeHTML(c.definition)}</p>
     <p class="symbol">${escapeHTML(uiText('schematicSymbol','Schematic symbol'))} <b>${escapeHTML(c.symbol||'N/A')}</b></p>
-    <button data-action="pronounce" data-id="${id}">${icon('speaker')}${escapeHTML(uiText('speak','Speak'))}</button></div></div>
+    ${speakButtons(c)}</div></div>
     <dl>${[[uiText('role','Role'),c.role],[uiText('modeScenario','Bench scenario'),c.scenario],[uiText('spotItBy','Spot it by'),c.spotItBy],[uiText('gotcha','Watch for'),c.gotcha]].map(([key,text])=>
       `<dt>${escapeHTML(key)}</dt><dd>${escapeHTML(text)}</dd>`).join('')}</dl>`);
 }
@@ -348,14 +407,19 @@ function voiceStatus() {
 function settings() {
   const toggle = (key,label)=>`<label>${escapeHTML(label)}<input type="checkbox" role="switch" data-pref="${key}" ${prefs[key]?'checked':''}></label>`;
   const option = (v,t,selected)=>`<option value="${escapeHTML(v)}" ${v===selected?'selected':''}>${escapeHTML(t)}</option>`;
+  const phLabel = pack?.phoneticLabel ? `Show ${pack.phoneticLabel}` : uiText('showPhonetic','Show Pinyin / Romaji');
+  const scriptLabel = pack?.nativeScriptLabel ? `Show ${pack.nativeScriptLabel}` : uiText('showNativeScript','Show Native Script');
   modal('settings',uiText('settings','Settings'),`<div class="options">
+    <label>${escapeHTML(uiText('language','Language Pack'))}<select data-pref="lang">${availableLangs.map(code=>
+      option(code,(LANG_META[code]?.label)||(code===pack.lang?pack.name:code),pack.lang)).join('')}</select></label>
+    ${isForeign() ? toggle('bilingual', uiText('bilingualMode','Bilingual Mode (English UI + Target Vocab)')) : ''}
+    ${(pack?.supportsPhonetic || pack?.supportsPinyin) ? toggle('showPhonetic', isBilingual() ? phLabel : uiText('showPhonetic', phLabel)) : ''}
+    ${isForeign() ? toggle('showNativeScript', isBilingual() ? scriptLabel : uiText('showNativeScript', scriptLabel)) : ''}
+    ${isBilingual() ? toggle('hideEnglishQuiz', uiText('hideEnglishQuiz','Vocab Challenge (Hide English on Quiz Cards)')) : ''}
     <label>${escapeHTML(uiText('theme','Theme'))}<select id="themeChoice">${option('dark',uiText('themeDark','Dark ESD Mat'),document.documentElement.dataset.theme)}
     ${option('light',uiText('themeLight','Light Drafting Bench'),document.documentElement.dataset.theme)}</select></label>
     ${toggle('sfx',uiText('sound','Sound Effects'))}${toggle('voice',uiText('voice','Spoken Voice'))}${toggle('slow',uiText('slowVoice','Slow Voice'))}
-    ${pack?.supportsPinyin?toggle('showPinyin',uiText('showPinyin','Show Pinyin')):''}
     <label>${escapeHTML(uiText('choicesPerRound','Choices per Round'))}<select data-pref="cardCount">${[4,6].map(n=>option(n,n,prefs.cardCount)).join('')}</select></label>
-    <label>${escapeHTML(uiText('language','Language Pack'))}<select data-pref="lang">${availableLangs.map(code=>
-      option(code,(LANG_META[code]?.label)||(code===pack.lang?pack.name:code),pack.lang)).join('')}</select></label>
     </div><p id="voiceStatus" aria-live="polite"></p>
     <div class="actions"><button data-action="test">${icon('speaker')}${escapeHTML(uiText('testVoice','Test Voice'))}</button>
     <button class="danger" data-action="reset">${escapeHTML(uiText('resetProgress','Reset Progress'))}</button></div>
@@ -384,14 +448,13 @@ function audioOptions() {
   audio.setOptions({sfx,voice,slow});
 }
 async function load(lang) {
-  const data = await loadGameData({lang});
-  const nextEngine = createEngine({componentsData:data.componentsData,pack:data.pack});
-  engine = nextEngine;
-  pack = data.pack;
-  availableLangs = data.availableLangs;
+  loadedData = await loadGameData({lang});
+  pack = loadedData.pack;
+  availableLangs = loadedData.availableLangs;
   prefs.lang = pack.lang;
-  document.documentElement.lang = pack.lang;
-  document.title = `${pack.ui.appTitle} — ${pack.ui.appSubtitle || 'PCB & Robotics Hardware Lab'}`;
+  engine = createEngine({componentsData:loadedData.componentsData,pack,bilingual:prefs.bilingual});
+  document.documentElement.lang = isBilingual() ? 'en-US' : pack.lang;
+  document.title = `${uiText('appTitle','Robotics Parts Snap')} — ${uiText('appSubtitle','PCB & Robotics Hardware Lab')}`;
   audio.setLang(pack.ttsLang,'');
   try {
     if (location.protocol.startsWith('http')) {
@@ -401,6 +464,14 @@ async function load(lang) {
       history.replaceState(null, '', url.toString());
     }
   } catch {}
+}
+function rebuildBilingual() {
+  if (!loadedData) return;
+  engine = createEngine({componentsData:loadedData.componentsData,pack,bilingual:prefs.bilingual});
+  document.documentElement.lang = isBilingual() ? 'en-US' : pack.lang;
+  document.title = `${uiText('appTitle','Robotics Parts Snap')} — ${uiText('appSubtitle','PCB & Robotics Hardware Lab')}`;
+  shell();
+  home();
 }
 async function switchLang(code) {
   if (!code || code === pack?.lang) return;
@@ -424,14 +495,16 @@ const actions = {
   home, guide:openGuide, settings, export:exportProgress, copy:copyProgress, speak:()=>replay(), advance,
   next:()=>start(summary.nextLevelId), retry:()=>start(sessionLevel),
   theme:()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'),
-  pinyin:()=>{prefs.showPinyin=!prefs.showPinyin;savePrefs();syncPinyin();audio.sfx.click();},
+  phonetic:()=>{prefs.showPhonetic=!prefs.showPhonetic;savePrefs();syncDisplayPrefs();audio.sfx.click();},
+  bilingual:()=>{prefs.bilingual=!prefs.bilingual;savePrefs();rebuildBilingual();audio.sfx.click();},
   close:b=>b.closest('dialog').close(),
   in:()=>setZoom(zoom+.5), out:()=>setZoom(zoom-.5), fit:()=>setZoom(1),
   pronounce:b=>{
     const c = engine.getComponent(b.dataset.id);
-    audio.say(c.ttsText||c.name,true);
+    if (b.dataset.tts === 'en') audio.say(c.englishTtsText||c.englishName||c.name, true, 'en-US');
+    else audio.say(c.ttsText||c.name, true, pack.ttsLang);
   },
-  test:()=>{audio.say(engine.getComponent('resistor').ttsText,true);voiceStatus();},
+  test:()=>{audio.say(engine.getComponent('resistor').ttsText,true,pack.ttsLang);voiceStatus();},
   reset:()=>{
     if (!window.confirm('Erase all mastery, stars and streaks and return to the bench?')) return;
     engine.resetProgress();
@@ -469,7 +542,8 @@ app.addEventListener('change',e=>{
   if (key==='lang') return changeLanguage(el);
   prefs[key] = el.type==='checkbox'?el.checked:Number(el.value);
   savePrefs();
-  if (key==='showPinyin') { syncPinyin(); return; }
+  if (key==='bilingual') { rebuildBilingual(); settings(); return; }
+  if (key==='showPhonetic' || key==='showNativeScript' || key==='hideEnglishQuiz') { syncDisplayPrefs(); return; }
   audioOptions();
   if (!prefs.voice) audio.stopSpeech();
   voiceStatus();

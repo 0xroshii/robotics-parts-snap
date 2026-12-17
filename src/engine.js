@@ -98,15 +98,22 @@ export function mergePack(basePack, langPack, requestedLang = basePack?.lang) {
   const base = clone(basePack);
   const over = langPack ? clone(langPack) : null;
   const entries = mergeRecords(base.entries, over?.entries);
+  const levels = mergeRecords(base.levels, over?.levels);
   return {
     lang: over?.lang ?? base.lang,
     name: over?.name ?? base.name,
     ttsLang: over?.ttsLang ?? over?.lang ?? base.ttsLang,
+    supportsPhonetic: !!(over?.supportsPhonetic ?? over?.supportsPinyin ?? base?.supportsPhonetic),
     supportsPinyin: !!(over?.supportsPinyin ?? base?.supportsPinyin),
+    phoneticLabel: over?.phoneticLabel ?? (over?.supportsPinyin ? 'Pinyin' : ''),
+    nativeScriptLabel: over?.nativeScriptLabel ?? '',
     requestedLang: requestedLang ?? base.lang,
     fallbackLang: base.lang,
+    baseUi: base.ui,
+    baseEntries: base.entries,
+    baseLevels: base.levels,
     ui: { ...base.ui, ...pickDefined(over?.ui) },
-    levels: mergeRecords(base.levels, over?.levels),
+    levels,
     entries,
     translatedEntryIds: over ? Object.keys(entries).filter((id) => over.entries?.[id]) : Object.keys(entries),
   };
@@ -196,11 +203,12 @@ function srsWeight(m, tick, boss) {
 /**
  * @param {{ componentsData, pack, storage?, rng?, now?: () => Date }} opts
  */
-export function createEngine({ componentsData, pack, storage, rng = Math.random, now = () => new Date() } = {}) {
+export function createEngine({ componentsData, pack, storage, rng = Math.random, now = () => new Date(), bilingual = false } = {}) {
   if (!componentsData?.components?.length) throw new Error('createEngine: componentsData.components is required');
   if (!pack?.entries) throw new Error('createEngine: pack.entries is required');
   const store = storage === undefined ? defaultStorage() : storage ?? memoryStorage();
-  const ui = pack.ui ?? {};
+  const dual = Boolean(bilingual && pack.lang !== FALLBACK_LANG);
+  const ui = dual ? (pack.baseUi ?? pack.ui ?? {}) : (pack.ui ?? {});
 
   const levelsRaw = componentsData.levels.slice().sort((a, b) => a.order - b.order);
   const levelById = new Map(levelsRaw.map((l) => [l.id, l]));
@@ -247,19 +255,25 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
     const c = compById.get(id);
     if (!c) return null;
     const e = pack.entries[id] ?? {};
+    const en = pack.baseEntries?.[id] ?? e;
     const m = stats(id);
+    const phonetic = e.phonetic ?? e.pinyin ?? e.romaji ?? '';
     return {
       ...c,
       photoSrc: c.photoSrc ?? c.photo,
       name: e.name ?? id,
       shortName: e.shortName ?? e.name ?? id,
-      definition: e.definition ?? '',
-      role: e.role ?? '',
-      scenario: e.scenario ?? '',
-      spotItBy: e.spotItBy ?? '',
-      gotcha: e.gotcha ?? '',
+      englishName: en.name ?? e.name ?? id,
+      englishShortName: en.shortName ?? en.name ?? e.name ?? id,
+      englishTtsText: en.ttsText ?? en.name ?? id,
+      phonetic,
+      pinyin: e.pinyin ?? phonetic,
+      definition: (dual ? en.definition : e.definition) ?? e.definition ?? '',
+      role: (dual ? en.role : e.role) ?? e.role ?? '',
+      scenario: (dual ? en.scenario : e.scenario) ?? e.scenario ?? '',
+      spotItBy: (dual ? en.spotItBy : e.spotItBy) ?? e.spotItBy ?? '',
+      gotcha: (dual ? en.gotcha : e.gotcha) ?? e.gotcha ?? '',
       ttsText: e.ttsText ?? e.name ?? id,
-      pinyin: e.pinyin ?? '',
       mastery: { ...m },
       mastered: isMastered(m),
     };
@@ -268,7 +282,18 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
   function levelInfo(id) {
     const l = levelById.get(id);
     const t = pack.levels?.[id] ?? {};
-    return { title: t.title ?? id, pinyin: t.pinyin ?? '', blurb: t.blurb ?? '', takeaways: t.takeaways ?? [], ...l };
+    const en = pack.baseLevels?.[id] ?? t;
+    const phonetic = t.phonetic ?? t.pinyin ?? t.romaji ?? '';
+    return {
+      title: (dual ? en.title : t.title) ?? t.title ?? id,
+      targetTitle: t.title ?? id,
+      englishTitle: en.title ?? t.title ?? id,
+      phonetic,
+      pinyin: t.pinyin ?? phonetic,
+      blurb: (dual ? en.blurb : t.blurb) ?? t.blurb ?? '',
+      takeaways: (dual ? en.takeaways : t.takeaways) ?? t.takeaways ?? [],
+      ...l,
+    };
   }
 
   function getProgress() {
@@ -311,7 +336,7 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
       .map((c) => getComponent(c.id))
       .filter((c) => {
         if (!q) return true;
-        const hay = strip([c.id, c.name, c.shortName, c.pinyin, c.definition, c.symbol, ...c.specs].join(' '));
+        const hay = strip([c.id, c.name, c.shortName, c.englishName, c.phonetic, c.definition, c.symbol, ...c.specs].join(' '));
         return hay.includes(q) || (qCompact && hay.replace(/\s+/g, '').includes(qCompact));
       })
       .sort((a, b) => levelOrder(a.level) - levelOrder(b.level));
@@ -371,14 +396,16 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
         return { ...base, promptTitle: ui.promptPhotoToName, promptBody: ui.promptPhotoToNameBody ?? '', photoSrc: target.photoSrc, choices: pickChoices(target, poolIds, cardCount) };
       case 'scenario_to_photo':
         return { ...base, promptTitle: ui.promptScenario, promptBody: target.scenario, choices: pickChoices(target, poolIds, cardCount) };
-      case 'spotter':
+      case 'spotter': {
+        const spotName = dual ? target.englishName : target.name;
         return {
           ...base,
           board: target.board,
           promptTitle: fmt(ui.promptSpotter, { board: boardName }),
-          promptBody: fmt(ui.promptSpotterBody, { name: target.name, board: boardName }),
+          promptBody: fmt(ui.promptSpotterBody, { name: spotName, board: boardName }),
           boardHotspots: boardHotspots(target.board),
         };
+      }
       default:
         throw new Error(`Unknown question type: ${type}`);
     }

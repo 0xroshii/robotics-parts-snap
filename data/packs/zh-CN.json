@@ -86,7 +86,16 @@
     "roundScenario": "情景",
     "roundSpotter": "板上找件",
     "showPinyin": "显示拼音",
-    "pinyinShort": "拼音"
+    "pinyinShort": "拼音",
+    "bilingualMode": "双语学习模式 (英文解说 + 中文术语)",
+    "bilingualShort": "双语",
+    "immersionShort": "全中文",
+    "bilingualDesc": "使用英文界面与原理解说，同时学习中文元件名称、拼音与发音。",
+    "showPhonetic": "显示拼音 (Pinyin)",
+    "showNativeScript": "显示汉字 (Hanzi)",
+    "hideEnglishQuiz": "答题时隐藏英文名 (词汇挑战)",
+    "speakEnglish": "朗读英文",
+    "speakTarget": "朗读中文"
   },
   "levels": {
     "l1_passives": {
@@ -99,7 +108,8 @@
         "二极管色环一端是阴极；感性负载上的续流二极管，色环端接正极。",
         "按键会抖动数毫秒——用固件或 RC 滤波消抖。"
       ],
-      "pinyin": "PCB wú yuán yuán jiàn jī chǔ"
+      "pinyin": "PCB wú yuán yuán jiàn jī chǔ",
+      "phonetic": "PCB wú yuán yuán jiàn jī chǔ"
     },
     "l2_power": {
       "title": "半导体与电源",
@@ -111,7 +121,8 @@
         "锂聚合物电池单节绝不能低于约 3.0 V：保护板护电芯，保险丝护线路。",
         "开关和继电器的直流额定值必须扛得住电机启动冲击电流。"
       ],
-      "pinyin": "bàn dǎo tǐ yǔ diàn yuán"
+      "pinyin": "bàn dǎo tǐ yǔ diàn yuán",
+      "phonetic": "bàn dǎo tǐ yǔ diàn yuán"
     },
     "l3_brains": {
       "title": "主控、芯片与模块",
@@ -123,7 +134,8 @@
         "电机驱动必须共地，并正确设置限流。",
         "无线模块会产生电流尖峰——给它稳固的电源并加足储能电容。"
       ],
-      "pinyin": "zhǔ kòng, xīn piàn yǔ mó kuài"
+      "pinyin": "zhǔ kòng, xīn piàn yǔ mó kuài",
+      "phonetic": "zhǔ kòng, xīn piàn yǔ mó kuài"
     },
     "l4_connectors": {
       "title": "接口、连接器与布线",
@@ -135,7 +147,8 @@
         "焊接之前先把热缩管套上去。",
         "面包板 → 洞洞板 → PCB：上颠簸路面前，先摆脱弹片触点。"
       ],
-      "pinyin": "jiē kǒu, lián jiē qì yǔ bù xiàn"
+      "pinyin": "jiē kǒu, lián jiē qì yǔ bù xiàn",
+      "phonetic": "jiē kǒu, lián jiē qì yǔ bù xiàn"
     },
     "l5_sensors": {
       "title": "机器人传感器",
@@ -147,7 +160,8 @@
         "限位开关接成常闭，回零才能故障安全。",
         "5 V 传感器输出接到 3.3 V 引脚之前，先做电平转换。"
       ],
-      "pinyin": "jī qì rén chuán gǎn qì"
+      "pinyin": "jī qì rén chuán gǎn qì",
+      "phonetic": "jī qì rén chuán gǎn qì"
     },
     "l6_actuators": {
       "title": "执行器与运动",
@@ -159,7 +173,8 @@
         "无刷电机需要电调；步进电机需要步进驱动器。",
         "步进电机丢步不会报错——加速度要保守，或采用闭环控制。"
       ],
-      "pinyin": "zhí xíng qì yǔ yùn dòng"
+      "pinyin": "zhí xíng qì yǔ yùn dòng",
+      "phonetic": "zhí xíng qì yǔ yùn dòng"
     },
     "l7_mechanical": {
       "title": "机械与底盘硬件",
@@ -171,7 +186,8 @@
         "金属铜柱和带电的 TO-220 散热片要与电源网络绝缘。",
         "发热元件和散热器之间必须加导热界面材料。"
       ],
-      "pinyin": "jī xiè yǔ dǐ pán yìng jiàn"
+      "pinyin": "jī xiè yǔ dǐ pán yìng jiàn",
+      "phonetic": "jī xiè yǔ dǐ pán yìng jiàn"
     },
     "l8_boss": {
       "title": "整机终极挑战",
@@ -182,7 +198,8 @@
         "用系统思维：电池 → 保护 → 稳压 → 主控 → 驱动 → 运动。",
         "掌握的标准：连续答对两次，且累计至少答对两次。"
       ],
-      "pinyin": "zhěng jī zhōng jí tiǎo zhàn"
+      "pinyin": "zhěng jī zhōng jí tiǎo zhàn",
+      "phonetic": "zhěng jī zhōng jí tiǎo zhàn"
     }
   },
   "entries": {
@@ -195,7 +212,8 @@
       "spotItBy": "米色或蓝色的“花生”形本体，印有 4–5 道色环，两端各伸出一根引线。",
       "gotcha": "注意功率：1/4 W 的元件在 50 mA 下压降 12 V（0.6 W）会烧焦并漂移。选型前先算 P = V × I。",
       "ttsText": "直插电阻",
-      "pinyin": "zhí chā diàn zǔ"
+      "pinyin": "zhí chā diàn zǔ",
+      "phonetic": "zhí chā diàn zǔ"
     },
     "smd_resistor": {
       "name": "贴片电阻 (SMD)",
@@ -206,7 +224,8 @@
       "spotItBy": "0402–1206 尺寸的黑色小方块，两端银色金属，顶部印有“103”或“4701”之类的数字。",
       "gotcha": "“103”表示 10 × 10³ = 10 kΩ，不是 103 Ω。0402 额定功率仅约 1/16 W，放在功率路径上很快就烧。",
       "ttsText": "贴片电阻",
-      "pinyin": "tiē piàn diàn zǔ (SMD)"
+      "pinyin": "tiē piàn diàn zǔ (SMD)",
+      "phonetic": "tiē piàn diàn zǔ (SMD)"
     },
     "ceramic_capacitor": {
       "name": "陶瓷电容 (MLCC)",
@@ -217,7 +236,8 @@
       "spotItBy": "无丝印的米色或棕色贴片小块，或印有“104”的黄色、橙色直插圆片。",
       "gotcha": "X5R/X7R 材质在直流偏压下容量会缩水：10 µF 6.3 V 的规格在 5 V 下可能只剩 3–4 µF。务必查偏压曲线。",
       "ttsText": "陶瓷电容",
-      "pinyin": "táo cí diàn róng (MLCC)"
+      "pinyin": "táo cí diàn róng (MLCC)",
+      "phonetic": "táo cí diàn róng (MLCC)"
     },
     "electrolytic_capacitor": {
       "name": "铝电解电容",
@@ -228,7 +248,8 @@
       "spotItBy": "圆柱形铝壳，外裹彩色套管，负极一侧印有一列负号，顶部有十字防爆槽。",
       "gotcha": "反接或过压会发热、鼓包、喷液。认准负极条纹，耐压至少降额 20%。",
       "ttsText": "电解电容",
-      "pinyin": "lǚ diàn jiě diàn róng"
+      "pinyin": "lǚ diàn jiě diàn róng",
+      "phonetic": "lǚ diàn jiě diàn róng"
     },
     "inductor": {
       "name": "功率电感",
@@ -239,7 +260,8 @@
       "spotItBy": "可见铜线绕在铁氧体工字磁芯或磁环上，或是印有“220”等数值的深色屏蔽方形贴片。",
       "gotcha": "超过饱和电流后感量骤降、电流飙升、转换器过热。要看 Isat，不能只看有效值电流。",
       "ttsText": "功率电感",
-      "pinyin": "gōng lǜ diàn gǎn"
+      "pinyin": "gōng lǜ diàn gǎn",
+      "phonetic": "gōng lǜ diàn gǎn"
     },
     "diode": {
       "name": "整流二极管",
@@ -250,7 +272,8 @@
       "spotItBy": "黑色或玻璃圆柱体，一道银色或白色色环标示阴极，印有“1N4007”之类的型号。",
       "gotcha": "装反会阻断电路或短路电源；色环是阴极。1N4007 压降 0.7–1 V，在乎压降的地方改用肖特基。",
       "ttsText": "整流二极管",
-      "pinyin": "zhěng liú èr jí guǎn"
+      "pinyin": "zhěng liú èr jí guǎn",
+      "phonetic": "zhěng liú èr jí guǎn"
     },
     "led": {
       "name": "发光二极管",
@@ -261,7 +284,8 @@
       "spotItBy": "透明或有色的圆顶透镜下面两条腿：长腿是阳极，边缘的切平处标示阴极。",
       "gotcha": "它没有内部限流。直接跨接在电源上就会烧毁；务必串联电阻。",
       "ttsText": "发光二极管",
-      "pinyin": "fā guāng èr jí guǎn"
+      "pinyin": "fā guāng èr jí guǎn",
+      "phonetic": "fā guāng èr jí guǎn"
     },
     "potentiometer": {
       "name": "旋转电位器",
@@ -272,7 +296,8 @@
       "spotItBy": "圆形金属或塑料本体，带滚花或开槽转轴，一排三根引脚；微调型是带黄铜螺丝的蓝色小方块。",
       "gotcha": "两端引脚接电源轨，读取中间脚。若把滑动端接到电源轨，旋到尽头就会以近乎零欧姆短路该电源。",
       "ttsText": "旋转电位器",
-      "pinyin": "xuán zhuǎn diàn wèi qì"
+      "pinyin": "xuán zhuǎn diàn wèi qì",
+      "phonetic": "xuán zhuǎn diàn wèi qì"
     },
     "crystal_oscillator": {
       "name": "石英晶体",
@@ -283,7 +308,8 @@
       "spotItBy": "闪亮的椭圆形 HC-49 金属壳带两根引线，或 4 焊盘小贴片，印有“16.000”之类的频率。",
       "gotcha": "负载电容不对或走线过长，会导致不起振或频率偏移。紧贴单片机放置，并配上规定的负载电容。",
       "ttsText": "石英晶振",
-      "pinyin": "shí yīng jīng tǐ"
+      "pinyin": "shí yīng jīng tǐ",
+      "phonetic": "shí yīng jīng tǐ"
     },
     "fuse": {
       "name": "保险丝",
@@ -294,7 +320,8 @@
       "spotItBy": "带金属端帽、内有细丝可见的玻璃管，彩色塑料汽车插片，或印有电流值的小贴片。",
       "gotcha": "额定值要高于正常峰值电流，低于导线载流量。烧断说明有故障，绝不能直接换个更大的。",
       "ttsText": "保险丝",
-      "pinyin": "bǎo xiǎn sī"
+      "pinyin": "bǎo xiǎn sī",
+      "phonetic": "bǎo xiǎn sī"
     },
     "tactile_switch": {
       "name": "轻触按键",
@@ -305,7 +332,8 @@
       "spotItBy": "6 × 6 mm 的黑色或银色方块，中间一个圆形按柱，四条腿。",
       "gotcha": "四条腿是两两内部短接的，转 90° 装上就一直导通。触点还会抖动数毫秒，记得消抖。",
       "ttsText": "轻触按键",
-      "pinyin": "qīng chù àn jiàn"
+      "pinyin": "qīng chù àn jiàn",
+      "phonetic": "qīng chù àn jiàn"
     },
     "dip_switch": {
       "name": "拨码开关",
@@ -316,7 +344,8 @@
       "spotItBy": "红色或蓝色长方块，一排白色小拨杆，位置有编号，并印有“ON”字样。",
       "gotcha": "每一位都要接上拉或下拉，否则输入悬空、读数随机。多数固件只在启动时读取一次。",
       "ttsText": "拨码开关",
-      "pinyin": "bō mǎ kāi guān"
+      "pinyin": "bō mǎ kāi guān",
+      "phonetic": "bō mǎ kāi guān"
     },
     "mosfet": {
       "name": "N沟道功率场效应管 (MOSFET)",
@@ -327,7 +356,8 @@
       "spotItBy": "黑色 TO-220 本体带金属散热片和三条腿（栅极、漏极、源极），或 TO-252、SO-8 贴片封装。",
       "gotcha": "要选逻辑电平型：Vgs(th) 只是刚开始导通的电压，普通型号在 3.3 V 下会发烫。栅极加下拉，确保开机期间保持关断。",
       "ttsText": "场效应管",
-      "pinyin": "N gōu dào gōng lǜ chǎng xiào yìng guǎn (MOSFET)"
+      "pinyin": "N gōu dào gōng lǜ chǎng xiào yìng guǎn (MOSFET)",
+      "phonetic": "N gōu dào gōng lǜ chǎng xiào yìng guǎn (MOSFET)"
     },
     "bjt_transistor": {
       "name": "双极结型晶体管 (BJT)",
@@ -338,7 +368,8 @@
       "spotItBy": "黑色半圆柱 TO-92 本体，三条腿，印有“2N2222”“2N3904”或“BC547”。",
       "gotcha": "一定要加基极电阻。不同系列引脚排列不同（EBC 或 CBE），焊接前先查数据手册。",
       "ttsText": "三极管",
-      "pinyin": "shuāng jí jié xíng jīng tǐ guǎn (BJT)"
+      "pinyin": "shuāng jí jié xíng jīng tǐ guǎn (BJT)",
+      "phonetic": "shuāng jí jié xíng jīng tǐ guǎn (BJT)"
     },
     "voltage_regulator": {
       "name": "线性稳压器",
@@ -349,7 +380,8 @@
       "spotItBy": "TO-220 或 SOT-223 封装，印有“LM7805”“AMS1117”或“LM1117”，三个引脚分别为输入、地和输出。",
       "gotcha": "功耗为 (Vin − Vout) × I：12 V 降到 5 V、输出 1 A 要白白烧掉 7 W，不加大散热器就会过热关断。",
       "ttsText": "线性稳压器",
-      "pinyin": "xiàn xìng wěn yā qì"
+      "pinyin": "xiàn xìng wěn yā qì",
+      "phonetic": "xiàn xìng wěn yā qì"
     },
     "buck_converter": {
       "name": "降压模块 (Buck)",
@@ -360,7 +392,8 @@
       "spotItBy": "蓝色或紫色小模块，上面有一个大电感、LM2596 或 MP1584 之类的芯片、蓝色微调电位器和 IN/OUT 焊盘。",
       "gotcha": "接负载之前一定先用万用表调好输出；廉价模块出厂时输出往往接近输入电压。",
       "ttsText": "降压模块",
-      "pinyin": "jiàng yā mó kuài (Buck)"
+      "pinyin": "jiàng yā mó kuài (Buck)",
+      "phonetic": "jiàng yā mó kuài (Buck)"
     },
     "boost_converter": {
       "name": "升压模块 (Boost)",
@@ -371,7 +404,8 @@
       "spotItBy": "小模块上有一个电感、一颗肖特基二极管、MT3608 或 XL6009 之类的芯片、一个微调电位器和 VIN/VOUT 焊盘。",
       "gotcha": "输入电流大于输出电流（约 Vout × Iout ÷ Vin ÷ 效率）。简单方案无法真正关断：输出仍是 Vin 减一个二极管压降。",
       "ttsText": "升压模块",
-      "pinyin": "shēng yā mó kuài (Boost)"
+      "pinyin": "shēng yā mó kuài (Boost)",
+      "phonetic": "shēng yā mó kuài (Boost)"
     },
     "bridge_rectifier": {
       "name": "桥式整流器",
@@ -382,7 +416,8 @@
       "spotItBy": "方形或扁平直插块，四根引脚分别标有“~”“~”“+”“−”，例如“KBP307”或“GBU808”。",
       "gotcha": "始终要损失两个二极管压降（约 1.4 V），大电流下发热严重；大功率型号要拧在散热器上。",
       "ttsText": "整流桥",
-      "pinyin": "qiáo shì zhěng liú qì"
+      "pinyin": "qiáo shì zhěng liú qì",
+      "phonetic": "qiáo shì zhěng liú qì"
     },
     "op_amp": {
       "name": "运算放大器",
@@ -393,7 +428,8 @@
       "spotItBy": "8 脚 DIP 或 SOIC 芯片，印有“LM358”“TL072”“MCP6002”或“OPA…”。",
       "gotcha": "LM358 不是轨到轨：在 3.3 V 供电下，输出距离正电源约 1.5 V 就上不去了。低压系统要选轨到轨型号。",
       "ttsText": "运算放大器",
-      "pinyin": "yùn suàn fàng dà qì"
+      "pinyin": "yùn suàn fàng dà qì",
+      "phonetic": "yùn suàn fàng dà qì"
     },
     "optocoupler": {
       "name": "光电耦合器",
@@ -404,7 +440,8 @@
       "spotItBy": "4 脚或 6 脚白色、黑色 DIP/SOP 芯片，标有“PC817”“6N137”或“TLP…”，1 脚处有圆点。",
       "gotcha": "两侧接到同一个地，隔离就失效了。PC817 这类慢速型号会把高速 PWM 边沿拖得很缓。",
       "ttsText": "光耦",
-      "pinyin": "guāng diàn ǒu hé qì"
+      "pinyin": "guāng diàn ǒu hé qì",
+      "phonetic": "guāng diàn ǒu hé qì"
     },
     "lipo_battery": {
       "name": "锂聚合物电池组 (LiPo)",
@@ -415,7 +452,8 @@
       "spotItBy": "软铝塑包外裹热缩膜，标有“3S 2200mAh 25C”之类的字样，带粗电源线和一个细的多芯平衡插头。",
       "gotcha": "单节绝不能放电到约 3.0 V 以下，也不能不平衡充电。鼓包就是已损坏；充电时放进防爆袋。",
       "ttsText": "锂聚合物电池",
-      "pinyin": "lǐ jù hé wù diàn chí zǔ (LiPo)"
+      "pinyin": "lǐ jù hé wù diàn chí zǔ (LiPo)",
+      "phonetic": "lǐ jù hé wù diàn chí zǔ (LiPo)"
     },
     "battery_18650": {
       "name": "18650 锂离子电芯",
@@ -426,7 +464,8 @@
       "spotItBy": "外裹彩色热缩皮的圆柱体，一端有凸起的正极帽，另一端是平的负极。",
       "gotcha": "绝不能直接在电芯上烙焊，高温会损伤电芯；要点焊镍片。外皮破损可能让外壳（负极）与正极帽短路。",
       "ttsText": "一八六五零锂电芯",
-      "pinyin": "18650 lǐ lí zǐ diàn xīn"
+      "pinyin": "18650 lǐ lí zǐ diàn xīn",
+      "phonetic": "18650 lǐ lí zǐ diàn xīn"
     },
     "bms_board": {
       "name": "电池管理系统 (BMS)",
@@ -437,7 +476,8 @@
       "spotItBy": "细长矩形电路板，上面有几排 MOS 管，平衡线焊盘标有 B−、B1、B2…B+，还有 P+/P− 输出焊盘。",
       "gotcha": "看清持续电流额定值：10 A 的板子遇到 30 A 堵转会跳闸或烧毁。平衡线必须严格按顺序连接。",
       "ttsText": "电池管理系统",
-      "pinyin": "diàn chí guǎn lǐ xì tǒng (BMS)"
+      "pinyin": "diàn chí guǎn lǐ xì tǒng (BMS)",
+      "phonetic": "diàn chí guǎn lǐ xì tǒng (BMS)"
     },
     "toggle_switch": {
       "name": "钮子开关",
@@ -448,7 +488,8 @@
       "spotItBy": "金属拨杆装在带螺纹的轴套上，配六角螺母，底部有焊片。",
       "gotcha": "交流额定值不适用于直流：标 15 A 250 VAC 的型号能承受的直流可能小得多，电机冲击电流还会把触点焊死。",
       "ttsText": "钮子开关",
-      "pinyin": "niǔ zǐ kāi guān"
+      "pinyin": "niǔ zǐ kāi guān",
+      "phonetic": "niǔ zǐ kāi guān"
     },
     "microcontroller_board": {
       "name": "单片机开发板",
@@ -459,7 +500,8 @@
       "spotItBy": "蓝色或青色电路板（Arduino Uno 或 Nano 风格），有 USB 口、一颗主芯片、几排排针和一个复位键。",
       "gotcha": "许多板子是 3.3 V 的，引脚不耐 5 V。单个 GPIO 只能输出约 10–40 mA，绝不能直接驱动电机。",
       "ttsText": "单片机开发板",
-      "pinyin": "dān piàn jī kāi fā bǎn"
+      "pinyin": "dān piàn jī kāi fā bǎn",
+      "phonetic": "dān piàn jī kāi fā bǎn"
     },
     "microprocessor_sbc": {
       "name": "单板计算机 (SBC)",
@@ -470,7 +512,8 @@
       "spotItBy": "信用卡大小的电路板（树莓派风格），有 40 针 GPIO 排针、叠层 USB-A 口、网口、Micro-HDMI 和 microSD 卡槽。",
       "gotcha": "GPIO 只能接 3.3 V；引脚上加 5 V 就会烧坏。电源不足会导致降频和死机，直接拔电可能损坏 SD 卡。",
       "ttsText": "单板计算机",
-      "pinyin": "dān bǎn jì suàn jī (SBC)"
+      "pinyin": "dān bǎn jì suàn jī (SBC)",
+      "phonetic": "dān bǎn jì suàn jī (SBC)"
     },
     "ic_dip": {
       "name": "DIP 直插芯片",
@@ -481,7 +524,8 @@
       "spotItBy": "黑色矩形本体，两排引脚，半月形缺口或圆点标示 1 脚，顶部印有型号。",
       "gotcha": "插反了上电就可能烧毁。1 脚在缺口旁，从顶部看引脚按逆时针编号。",
       "ttsText": "双列直插芯片",
-      "pinyin": "DIP zhí chā xīn piàn"
+      "pinyin": "DIP zhí chā xīn piàn",
+      "phonetic": "DIP zhí chā xīn piàn"
     },
     "ic_qfp": {
       "name": "QFP 贴片芯片",
@@ -492,7 +536,8 @@
       "spotItBy": "扁平的正方形黑色芯片，每条边都有几十根细金属引脚，并有一个小圆点标示 1 脚。",
       "gotcha": "0.5 mm 间距的引脚很容易连锡。多用助焊剂和吸锡带，并在放大镜下检查短路。",
       "ttsText": "四方扁平封装芯片",
-      "pinyin": "QFP tiē piàn xīn piàn"
+      "pinyin": "QFP tiē piàn xīn piàn",
+      "phonetic": "QFP tiē piàn xīn piàn"
     },
     "flash_eeprom": {
       "name": "SPI Flash / EEPROM 存储芯片",
@@ -503,7 +548,8 @@
       "spotItBy": "8 脚 SOIC 芯片，标有“W25Q128”或“24LC256”之类的型号，通常位于处理器附近。",
       "gotcha": "存储单元擦写约 1 万到 10 万次就会磨损。不要在快速循环里反复改写同一地址；先缓冲再写，并做磨损均衡。",
       "ttsText": "闪存芯片",
-      "pinyin": "SPI Flash / EEPROM cún chǔ xīn piàn"
+      "pinyin": "SPI Flash / EEPROM cún chǔ xīn piàn",
+      "phonetic": "SPI Flash / EEPROM cún chǔ xīn piàn"
     },
     "motor_driver": {
       "name": "H桥电机驱动模块",
@@ -514,7 +560,8 @@
       "spotItBy": "带大块鳍片散热器和螺钉端子的红色 L298N 模块，或载有 TB6612、DRV8833 芯片的小板。",
       "gotcha": "L298N 会以热量形式损失 2–4 V。核对堵转电流与峰值额定值，逻辑电源和电机电源必须共地。",
       "ttsText": "电机驱动模块",
-      "pinyin": "H qiáo diàn jī qū dòng mó kuài"
+      "pinyin": "H qiáo diàn jī qū dòng mó kuài",
+      "phonetic": "H qiáo diàn jī qū dòng mó kuài"
     },
     "stepper_driver": {
       "name": "步进电机驱动器",
@@ -525,7 +572,8 @@
       "spotItBy": "紫色、绿色或红色的小载板（A4988、DRV8825、TMC2209），贴着小散热片，带一个限流微调电位器。",
       "gotcha": "通电时绝不能拔电机线，感应反冲会打坏芯片。运行前先用电位器设好限流。",
       "ttsText": "步进电机驱动器",
-      "pinyin": "bù jìn diàn jī qū dòng qì"
+      "pinyin": "bù jìn diàn jī qū dòng qì",
+      "phonetic": "bù jìn diàn jī qū dòng qì"
     },
     "wifi_ble_module": {
       "name": "Wi-Fi/蓝牙模块 (ESP32)",
@@ -536,7 +584,8 @@
       "spotItBy": "金属屏蔽罩（常带 FCC 标志）装在小板上，板子末端是锯齿形铜箔天线。",
       "gotcha": "发射时会产生 300–500 mA 的电流峰值，3.3 V 电源太弱就会欠压复位。天线附近不要有铜皮和金属。",
       "ttsText": "无线蓝牙模块",
-      "pinyin": "Wi-Fi / lán yá mó kuài (ESP32)"
+      "pinyin": "Wi-Fi / lán yá mó kuài (ESP32)",
+      "phonetic": "Wi-Fi / lán yá mó kuài (ESP32)"
     },
     "can_transceiver": {
       "name": "CAN 总线收发器",
@@ -547,7 +596,8 @@
       "spotItBy": "8 脚 SOIC 芯片，标有“SN65HVD230”“TJA1050”或“MCP2551”，旁边有一个 120 Ω 电阻和 CANH/CANL 端子。",
       "gotcha": "总线上必须恰好有两个 120 Ω 终端电阻，两端各一个。注意供电：TJA1050 需要 5 V，SN65HVD230 用 3.3 V。",
       "ttsText": "CAN总线收发器",
-      "pinyin": "CAN zǒng xiàn shōu fā qì"
+      "pinyin": "CAN zǒng xiàn shōu fā qì",
+      "phonetic": "CAN zǒng xiàn shōu fā qì"
     },
     "logic_level_shifter": {
       "name": "逻辑电平转换模块",
@@ -558,7 +608,8 @@
       "spotItBy": "小板上有 HV、LV、GND 焊盘，四路 SOT-23 封装的 MOS 管（BSS138）和电阻。",
       "gotcha": "BSS138 方案速度慢（几百 kHz）。高速 SPI 或 WS2812 数据需要 74AHCT125 这样的专用缓冲器。",
       "ttsText": "电平转换模块",
-      "pinyin": "luó jí diàn píng zhuǎn huàn mó kuài"
+      "pinyin": "luó jí diàn píng zhuǎn huàn mó kuài",
+      "phonetic": "luó jí diàn píng zhuǎn huàn mó kuài"
     },
     "oled_display": {
       "name": "OLED 显示模块",
@@ -569,7 +620,8 @@
       "spotItBy": "黑色玻璃面板装在蓝色或黑色小板上，四个引脚标有 GND、VCC、SCL、SDA。",
       "gotcha": "长时间显示静态画面会烧屏。I²C 地址（0x3C 或 0x3D）由背面的电阻跳线决定。",
       "ttsText": "有机发光显示屏",
-      "pinyin": "OLED xiǎn shì mó kuài"
+      "pinyin": "OLED xiǎn shì mó kuài",
+      "phonetic": "OLED xiǎn shì mó kuài"
     },
     "adc_module": {
       "name": "外置 ADC 模块",
@@ -580,7 +632,8 @@
       "spotItBy": "小扩展板上有“ADS1115”或“HX711”芯片，引脚标有 A0–A3、SCL、SDA、ADDR。",
       "gotcha": "输入绝不能超出量程（通常为 VDD + 0.3 V），要用分压缩放。真正的精度取决于基准和地噪声，而不是位数。",
       "ttsText": "模数转换模块",
-      "pinyin": "wài zhì ADC mó kuài"
+      "pinyin": "wài zhì ADC mó kuài",
+      "phonetic": "wài zhì ADC mó kuài"
     },
     "usb_c_port": {
       "name": "USB-C 接口",
@@ -591,7 +644,8 @@
       "spotItBy": "板边的椭圆形金属外壳小插座，上下对称，插头正反都能插入。",
       "gotcha": "CC1 和 CC2 上没有 5.1 kΩ 下拉电阻，合规的充电器根本不会供电。",
       "ttsText": "Type-C接口",
-      "pinyin": "USB-C jiē kǒu"
+      "pinyin": "USB-C jiē kǒu",
+      "phonetic": "USB-C jiē kǒu"
     },
     "barrel_jack": {
       "name": "DC 圆孔电源座",
@@ -602,7 +656,8 @@
       "spotItBy": "板边的黑色塑料块，一个圆孔中间有针，三只焊脚。",
       "gotcha": "内正外负最常见，但并非通用；看清极性符号。2.1 mm 和 2.5 mm 的内针看上去几乎一样。",
       "ttsText": "DC电源座",
-      "pinyin": "DC yuán kǒng diàn yuán zuò"
+      "pinyin": "DC yuán kǒng diàn yuán zuò",
+      "phonetic": "DC yuán kǒng diàn yuán zuò"
     },
     "jst_connector": {
       "name": "JST 连接器",
@@ -613,7 +668,8 @@
       "spotItBy": "白色或米色的小胶壳，接着压接好的细线，有 PH（2.0 mm）、XH（2.5 mm）、SH（1.0 mm）等规格。",
       "gotcha": "JST 是品牌不是尺寸：PH 和 XH 长得很像，却插不到一起。线色没有统一标准，接电池前先确认极性。",
       "ttsText": "JST连接器",
-      "pinyin": "JST lián jiē qì"
+      "pinyin": "JST lián jiē qì",
+      "phonetic": "JST lián jiē qì"
     },
     "xt60_connector": {
       "name": "XT60 连接器",
@@ -624,7 +680,8 @@
       "spotItBy": "黄色 D 形尼龙外壳（一边平、一边带斜角），内有两个镀金香蕉头，焊在粗硅胶线上。",
       "gotcha": "电池一侧用母头（有护套），让带电触点被包住。虚焊会发热并熔化外壳。",
       "ttsText": "XT60插头",
-      "pinyin": "XT60 lián jiē qì"
+      "pinyin": "XT60 lián jiē qì",
+      "phonetic": "XT60 lián jiē qì"
     },
     "dupont_wire": {
       "name": "杜邦跳线",
@@ -635,7 +692,8 @@
       "spotItBy": "一排彩虹色细线，两端是黑色矩形塑料公头或母头。",
       "gotcha": "压接头会松动，造成时好时坏的故障。线很细（26–28 AWG），绝不能走电机电流。",
       "ttsText": "杜邦线",
-      "pinyin": "dù bāng tiào xiàn"
+      "pinyin": "dù bāng tiào xiàn",
+      "phonetic": "dù bāng tiào xiàn"
     },
     "pin_header": {
       "name": "排针",
@@ -646,7 +704,8 @@
       "spotItBy": "黑色塑料条上固定着一列镀金或镀锡的方形针脚，可按需掰断长度。",
       "gotcha": "先插进面包板再焊，才能焊得端正。加热过久塑料会变软，针脚就歪了。",
       "ttsText": "排针",
-      "pinyin": "pái zhēn"
+      "pinyin": "pái zhēn",
+      "phonetic": "pái zhēn"
     },
     "ribbon_cable": {
       "name": "IDC 排线",
@@ -657,7 +716,8 @@
       "spotItBy": "灰色扁平线缆，由许多平行导线组成，1 号线有红色条纹，两端是黑色 IDC 插头。",
       "gotcha": "红色条纹标示 1 脚；无防呆的插头插反可能导致电源对地短路。导线很细，载流能力有限。",
       "ttsText": "排线",
-      "pinyin": "IDC pái xiàn"
+      "pinyin": "IDC pái xiàn",
+      "phonetic": "IDC pái xiàn"
     },
     "screw_terminal": {
       "name": "螺钉接线端子",
@@ -668,7 +728,8 @@
       "spotItBy": "绿色或蓝色塑料块，有 2–3 个矩形进线口，顶部是螺钉头，间距 5.0 或 3.5 mm。",
       "gotcha": "不要夹已经上锡的线头，焊锡会冷流变形而松脱。用管型冷压端子，振动后要复查是否拧紧。",
       "ttsText": "接线端子",
-      "pinyin": "luó dīng jiē xiàn duān zǐ"
+      "pinyin": "luó dīng jiē xiàn duān zǐ",
+      "phonetic": "luó dīng jiē xiàn duān zǐ"
     },
     "breadboard": {
       "name": "免焊面包板",
@@ -679,7 +740,8 @@
       "spotItBy": "布满小孔的白色塑料块，中间有一道凹槽，两侧边缘有红蓝线标示的电源轨。",
       "gotcha": "长板的电源轨常在中间断开。弹片接触电阻大，不适合大电流或高速信号。",
       "ttsText": "面包板",
-      "pinyin": "miǎn hàn miàn bāo bǎn"
+      "pinyin": "miǎn hàn miàn bāo bǎn",
+      "phonetic": "miǎn hàn miàn bāo bǎn"
     },
     "perfboard": {
       "name": "洞洞板 (万能板)",
@@ -690,7 +752,8 @@
       "spotItBy": "棕色酚醛板或绿色玻纤板，布满密集的网格孔，一面有铜焊盘或铜条。",
       "gotcha": "先规划好布局。相邻焊盘之间很容易连锡，而且很难发现。",
       "ttsText": "洞洞板",
-      "pinyin": "dòng dòng bǎn (wàn néng bǎn)"
+      "pinyin": "dòng dòng bǎn (wàn néng bǎn)",
+      "phonetic": "dòng dòng bǎn (wàn néng bǎn)"
     },
     "solder_wire": {
       "name": "松香芯焊锡丝",
@@ -701,7 +764,8 @@
       "spotItBy": "一卷细银色金属丝，标有“Sn63/Pb37”或“SAC305”之类的合金成分，以及 0.8 mm 之类的线径。",
       "gotcha": "先加热焊盘和引脚，再送丝；在烙铁头上熔化会形成发暗、粗糙的虚焊。用含铅焊料后要洗手。",
       "ttsText": "焊锡丝",
-      "pinyin": "sōng xiāng xīn hàn xī sī"
+      "pinyin": "sōng xiāng xīn hàn xī sī",
+      "phonetic": "sōng xiāng xīn hàn xī sī"
     },
     "heat_shrink": {
       "name": "热缩管",
@@ -712,7 +776,8 @@
       "spotItBy": "各种直径的彩色塑料管（黑、红、透明），用热风枪加热后约按 2:1 收缩。",
       "gotcha": "焊接之前先把它套到线上，并让它远离热焊点，等到位后再加热，否则会提前收缩。",
       "ttsText": "热缩管",
-      "pinyin": "rè suō guǎn"
+      "pinyin": "rè suō guǎn",
+      "phonetic": "rè suō guǎn"
     },
     "ultrasonic_sensor": {
       "name": "超声波测距传感器",
@@ -723,7 +788,8 @@
       "spotItBy": "蓝色电路板上两个像眼睛一样的银色网罩圆筒（HC-SR04），引脚为 VCC、Trig、Echo、GND。",
       "gotcha": "HC-SR04 的 Echo 引脚输出 5 V，接 3.3 V 板子要分压。柔软或倾斜的表面会吸收或偏转声波。",
       "ttsText": "超声波测距传感器",
-      "pinyin": "chāo shēng bō cè jù chuán gǎn qì"
+      "pinyin": "chāo shēng bō cè jù chuán gǎn qì",
+      "phonetic": "chāo shēng bō cè jù chuán gǎn qì"
     },
     "lidar": {
       "name": "二维激光雷达 (LiDAR)",
@@ -734,7 +800,8 @@
       "spotItBy": "圆饼形测量头在电机底座上旋转（RPLIDAR 或 LD06 风格），带深色光学窗口。",
       "gotcha": "玻璃、镜面和哑光黑色表面回波很差。安装要水平且无遮挡，电机要用干净的电源。",
       "ttsText": "激光雷达",
-      "pinyin": "èr wéi jī guāng léi dá (LiDAR)"
+      "pinyin": "èr wéi jī guāng léi dá (LiDAR)",
+      "phonetic": "èr wéi jī guāng léi dá (LiDAR)"
     },
     "imu_sensor": {
       "name": "惯性测量单元 (IMU)",
@@ -745,7 +812,8 @@
       "spotItBy": "小扩展板上有一颗小方形芯片（MPU6050、BNO055、ICM-20948），丝印上有 X/Y/Z 轴箭头。",
       "gotcha": "陀螺仪会漂移，加速度计在振动下噪声大。要做融合（互补滤波或卡尔曼滤波），并对板子做减振安装。",
       "ttsText": "惯性测量单元",
-      "pinyin": "guàn xìng cè liáng dān yuán (IMU)"
+      "pinyin": "guàn xìng cè liáng dān yuán (IMU)",
+      "phonetic": "guàn xìng cè liáng dān yuán (IMU)"
     },
     "rotary_encoder": {
       "name": "正交电机编码器",
@@ -756,7 +824,8 @@
       "spotItBy": "电机尾轴上的小磁盘或开槽码盘，配一块传感器板和 4–6 根线（VCC、GND、A、B）。",
       "gotcha": "高速时轮询会漏脉冲；要用中断或硬件定时器的编码器模式。A/B 线接反，计数方向就反了。",
       "ttsText": "电机编码器",
-      "pinyin": "zhèng jiāo diàn jī biān mǎ qì"
+      "pinyin": "zhèng jiāo diàn jī biān mǎ qì",
+      "phonetic": "zhèng jiāo diàn jī biān mǎ qì"
     },
     "hall_sensor": {
       "name": "霍尔效应传感器",
@@ -767,7 +836,8 @@
       "spotItBy": "微型三脚黑色封装，像压扁的 TO-92，正面带斜角，例如“A3144”或“SS49E”。",
       "gotcha": "很多数字型是开漏输出，需要上拉电阻。锁存型和单极型只对磁铁的一个极起反应。",
       "ttsText": "霍尔传感器",
-      "pinyin": "huò ěr xiào yìng chuán gǎn qì"
+      "pinyin": "huò ěr xiào yìng chuán gǎn qì",
+      "phonetic": "huò ěr xiào yìng chuán gǎn qì"
     },
     "limit_switch": {
       "name": "限位开关 (微动开关)",
@@ -778,7 +848,8 @@
       "spotItBy": "黑色或红色小矩形本体，带金属杠杆臂（有时带滚轮），三个端子：COM、NO、NC。",
       "gotcha": "限位要接成常闭，这样断线会被读成“已触发”（故障安全），触点也要消抖。",
       "ttsText": "限位开关",
-      "pinyin": "xiàn wèi kāi guān (wēi dòng kāi guān)"
+      "pinyin": "xiàn wèi kāi guān (wēi dòng kāi guān)",
+      "phonetic": "xiàn wèi kāi guān (wēi dòng kāi guān)"
     },
     "ir_sensor": {
       "name": "红外反射传感器",
@@ -789,7 +860,8 @@
       "spotItBy": "小板上并排一个透明和一个深色的镜头（例如 TCRT5000），一个蓝色微调电位器和一颗 LM393 比较器芯片。",
       "gotcha": "阳光里大量红外会把它淹没，哑光黑会被读成“什么都没有”。要在真实光照下调节阈值电位器。",
       "ttsText": "红外反射传感器",
-      "pinyin": "hóng wài fǎn shè chuán gǎn qì"
+      "pinyin": "hóng wài fǎn shè chuán gǎn qì",
+      "phonetic": "hóng wài fǎn shè chuán gǎn qì"
     },
     "photoresistor": {
       "name": "光敏电阻 (LDR)",
@@ -800,7 +872,8 @@
       "spotItBy": "小圆片，透明涂层下有红橙色弯曲轨道，带两根引线。",
       "gotcha": "响应慢（几十毫秒）且极度非线性，不适合精确测照度。它含镉，受 RoHS 限制。",
       "ttsText": "光敏电阻",
-      "pinyin": "guāng mǐn diàn zǔ (LDR)"
+      "pinyin": "guāng mǐn diàn zǔ (LDR)",
+      "phonetic": "guāng mǐn diàn zǔ (LDR)"
     },
     "thermistor": {
       "name": "NTC 热敏电阻",
@@ -811,7 +884,8 @@
       "spotItBy": "两根细引线上的小玻璃珠或黑色环氧滴，常标“10K”，或封装在金属探头里。",
       "gotcha": "高度非线性；要用 Beta 方程或 Steinhart–Hart 方程。断线会读成极低温，要做故障检测。",
       "ttsText": "热敏电阻",
-      "pinyin": "NTC rè mǐn diàn zǔ"
+      "pinyin": "NTC rè mǐn diàn zǔ",
+      "phonetic": "NTC rè mǐn diàn zǔ"
     },
     "load_cell": {
       "name": "称重传感器 (应变片)",
@@ -822,7 +896,8 @@
       "spotItBy": "铝条中间有双孔镂空，四根彩色线（红、黑、绿、白），并标有受力方向箭头。",
       "gotcha": "输出只有毫伏级，需要 24 位 ADC。安装时要让力按设计方向通过，否则读数会非线性并蠕变。",
       "ttsText": "称重传感器",
-      "pinyin": "chēng zhòng chuán gǎn qì (yìng biàn piàn)"
+      "pinyin": "chēng zhòng chuán gǎn qì (yìng biàn piàn)",
+      "phonetic": "chēng zhòng chuán gǎn qì (yìng biàn piàn)"
     },
     "camera_module": {
       "name": "摄像头模组",
@@ -833,7 +908,8 @@
       "spotItBy": "绿色小板上有一个圆形镜筒，一条扁平排线连到 CSI 接口。",
       "gotcha": "软排线只有金手指朝向正确才能工作。卷帘快门在快速运动时会产生拖影。",
       "ttsText": "摄像头模组",
-      "pinyin": "shè xiàng tóu mó zǔ"
+      "pinyin": "shè xiàng tóu mó zǔ",
+      "phonetic": "shè xiàng tóu mó zǔ"
     },
     "gps_module": {
       "name": "GNSS (GPS) 定位模块",
@@ -844,7 +920,8 @@
       "spotItBy": "模块上有一块方形棕褐色陶瓷贴片天线、一颗 u-blox 芯片（NEO-6M、NEO-M8N）和一颗小备用电池。",
       "gotcha": "需要开阔天空，室内定不了位。冷启动可能要几分钟，不加 RTK 时精度只有米级。",
       "ttsText": "卫星定位模块",
-      "pinyin": "GNSS (GPS) dìng wèi mó kuài"
+      "pinyin": "GNSS (GPS) dìng wèi mó kuài",
+      "phonetic": "GNSS (GPS) dìng wèi mó kuài"
     },
     "tof_sensor": {
       "name": "飞行时间激光测距传感器 (ToF)",
@@ -855,7 +932,8 @@
       "spotItBy": "小扩展板上一颗黑色芯片（VL53L0X、VL53L1X），能看到两个小光学窗口，还有 I²C 引脚。",
       "gotcha": "每颗上电时 I²C 地址都是 0x29；用 XSHUT 让其他几颗保持复位，逐个改地址。加盖板玻璃需要做串扰校准。",
       "ttsText": "激光测距传感器",
-      "pinyin": "fēi xíng shí jiān jī guāng cè jù chuán gǎn qì (ToF)"
+      "pinyin": "fēi xíng shí jiān jī guāng cè jù chuán gǎn qì (ToF)",
+      "phonetic": "fēi xíng shí jiān jī guāng cè jù chuán gǎn qì (ToF)"
     },
     "current_sensor": {
       "name": "电流传感器模块",
@@ -866,7 +944,8 @@
       "spotItBy": "小扩展板上有 ACS712 或 INA219/INA226 芯片，负载路径上有一根粗采样电阻或一对粗大的螺钉端子。",
       "gotcha": "ACS712 静态输出在电源中点（2.5 V 对应 0 A），要校准零点。霍尔型会随温度和附近磁铁漂移。",
       "ttsText": "电流传感器",
-      "pinyin": "diàn liú chuán gǎn qì mó kuài"
+      "pinyin": "diàn liú chuán gǎn qì mó kuài",
+      "phonetic": "diàn liú chuán gǎn qì mó kuài"
     },
     "servo_motor": {
       "name": "舵机 (伺服电机)",
@@ -877,7 +956,8 @@
       "spotItBy": "黑色或蓝色小矩形外壳，带安装耳，花键输出轴上装着舵盘，引出棕红橙三色线。",
       "gotcha": "绝不能从控制器的 5 V 引脚取电：1–2 A 的堵转电流会把板子拉到欠压。给它配一个独立的 BEC。",
       "ttsText": "舵机",
-      "pinyin": "duò jī (sì fú diàn jī)"
+      "pinyin": "duò jī (sì fú diàn jī)",
+      "phonetic": "duò jī (sì fú diàn jī)"
     },
     "bldc_motor": {
       "name": "无刷直流电机 (BLDC)",
@@ -888,7 +968,8 @@
       "spotItBy": "钟形外转子罩，缝隙间可见铜绕组，三根粗线，标有 KV 值。",
       "gotcha": "它不能直接接直流电运行，需要电调。三根相线任意对调两根即可反转。",
       "ttsText": "无刷电机",
-      "pinyin": "wú shuā zhí liú diàn jī (BLDC)"
+      "pinyin": "wú shuā zhí liú diàn jī (BLDC)",
+      "phonetic": "wú shuā zhí liú diàn jī (BLDC)"
     },
     "dc_gear_motor": {
       "name": "有刷直流减速电机",
@@ -899,7 +980,8 @@
       "spotItBy": "圆柱形金属电机壳装在齿轮箱上（圆形金属箱或黄色塑料 TT 款），输出轴为 D 字形。",
       "gotcha": "堵转电流可达运行电流的 5–10 倍；驱动器和保险丝都要按堵转选型。在端子间焊一颗 100 nF 电容抑制电磁干扰。",
       "ttsText": "减速电机",
-      "pinyin": "yǒu shuā zhí liú jiǎn sù diàn jī"
+      "pinyin": "yǒu shuā zhí liú jiǎn sù diàn jī",
+      "phonetic": "yǒu shuā zhí liú jiǎn sù diàn jī"
     },
     "stepper_motor": {
       "name": "步进电机 (NEMA 17)",
@@ -910,7 +992,8 @@
       "spotItBy": "黑银相间的方形机身（NEMA 17 为 42 × 42 mm），四个安装孔，一个 4 线插头。",
       "gotcha": "负载或加速度过大就会悄悄丢步，控制器毫不知情。即使静止也有保持电流，机身会发热。",
       "ttsText": "步进电机",
-      "pinyin": "bù jìn diàn jī (NEMA 17)"
+      "pinyin": "bù jìn diàn jī (NEMA 17)",
+      "phonetic": "bù jìn diàn jī (NEMA 17)"
     },
     "esc": {
       "name": "电子调速器 (ESC)",
@@ -921,7 +1004,8 @@
       "spotItBy": "裹着热缩膜的矩形板：一端三根电机线，另一端是粗电池线和一根细的信号/BEC 线。",
       "gotcha": "先校准油门行程，测试时拆掉螺旋桨。大多数需要先完成解锁流程才会转。",
       "ttsText": "电子调速器",
-      "pinyin": "diàn zǐ tiáo sù qì (ESC)"
+      "pinyin": "diàn zǐ tiáo sù qì (ESC)",
+      "phonetic": "diàn zǐ tiáo sù qì (ESC)"
     },
     "linear_actuator": {
       "name": "电动推杆 (直线执行器)",
@@ -932,7 +1016,8 @@
       "spotItBy": "长铝管侧面带电机外壳，滑动杆末端有一个 U 形接头孔，两根引线。",
       "gotcha": "内置限位开关会在两端停止，但行程中途卡住时会持续吃满堵转电流。反接电源即可缩回。",
       "ttsText": "电动推杆",
-      "pinyin": "diàn dòng tuī gǎn (zhí xiàn zhí xíng qì)"
+      "pinyin": "diàn dòng tuī gǎn (zhí xiàn zhí xíng qì)",
+      "phonetic": "diàn dòng tuī gǎn (zhí xiàn zhí xíng qì)"
     },
     "solenoid": {
       "name": "推拉式电磁铁",
@@ -943,7 +1028,8 @@
       "spotItBy": "金属框架包着铜线圈，中间有一根可滑动的钢柱塞和复位弹簧。",
       "gotcha": "线圈关断时会反冲出很高的电压，务必加续流二极管。短行程线圈连续通电会过热。",
       "ttsText": "电磁铁",
-      "pinyin": "tuī lā shì diàn cí tiě"
+      "pinyin": "tuī lā shì diàn cí tiě",
+      "phonetic": "tuī lā shì diàn cí tiě"
     },
     "relay_module": {
       "name": "继电器模块",
@@ -954,7 +1040,8 @@
       "spotItBy": "印有“SRD-05VDC-SL-C”的蓝色方块，装在带 COM/NO/NC 螺钉端子、指示灯和输入排针的电路板上。",
       "gotcha": "许多模块是低电平触发，开机时会“咔哒”一下吸合。线圈电流超出 GPIO 能力，还需要续流二极管。",
       "ttsText": "继电器",
-      "pinyin": "jì diàn qì mó kuài"
+      "pinyin": "jì diàn qì mó kuài",
+      "phonetic": "jì diàn qì mó kuài"
     },
     "cooling_fan": {
       "name": "无刷散热风扇",
@@ -965,7 +1052,8 @@
       "spotItBy": "方形塑料框（30–120 mm）围着带叶片的轮毂，四角有孔，2–4 根引线，侧面有气流方向箭头。",
       "gotcha": "看框架上模压的箭头确认风向。两线型要通过晶体管开关，绝不能直接接 GPIO。",
       "ttsText": "散热风扇",
-      "pinyin": "wú shuā sàn rè fēng shàn"
+      "pinyin": "wú shuā sàn rè fēng shàn",
+      "phonetic": "wú shuā sàn rè fēng shàn"
     },
     "piezo_buzzer": {
       "name": "压电蜂鸣器",
@@ -976,7 +1064,8 @@
       "spotItBy": "黑色圆柱体，顶部有小孔，标有“+”，或是裸露的黄铜圆片。",
       "gotcha": "有源型接直流就响；无源型需要 PWM 音调。用混了只会没声或只有微弱的咔哒声。",
       "ttsText": "蜂鸣器",
-      "pinyin": "yā diàn fēng míng qì"
+      "pinyin": "yā diàn fēng míng qì",
+      "phonetic": "yā diàn fēng míng qì"
     },
     "vibration_motor": {
       "name": "振动马达 (ERM)",
@@ -987,7 +1076,8 @@
       "spotItBy": "背面带胶的硬币形圆片和两根细线，或轴上带半月形配重的小圆柱。",
       "gotcha": "再小的也要吃 60–100 mA 并产生反电动势；要通过晶体管驱动并加二极管，绝不能直接接引脚。",
       "ttsText": "振动马达",
-      "pinyin": "zhèn dòng mǎ dá (ERM)"
+      "pinyin": "zhèn dòng mǎ dá (ERM)",
+      "phonetic": "zhèn dòng mǎ dá (ERM)"
     },
     "pneumatic_pump": {
       "name": "微型隔膜气泵",
@@ -998,7 +1088,8 @@
       "spotItBy": "小圆柱电机配一个圆形泵头，带两个接软管的宝塔嘴。",
       "gotcha": "加一个电磁阀才能快速泄真空。它的有刷电机需要续流二极管和噪声滤波。",
       "ttsText": "微型气泵",
-      "pinyin": "wēi xíng gé mó qì bèng"
+      "pinyin": "wēi xíng gé mó qì bèng",
+      "phonetic": "wēi xíng gé mó qì bèng"
     },
     "mecanum_wheel": {
       "name": "麦克纳姆轮",
@@ -1009,7 +1100,8 @@
       "spotItBy": "轮毂外缘环绕着倾斜的桶形辊子，分左旋和右旋两种。",
       "gotcha": "左右旋必须按 X 形安装，否则无法横移。辊子在粗糙地面会打滑，轮式里程计就不准了。",
       "ttsText": "麦克纳姆轮",
-      "pinyin": "mài kè nà mǔ lún"
+      "pinyin": "mài kè nà mǔ lún",
+      "phonetic": "mài kè nà mǔ lún"
     },
     "timing_belt_pulley": {
       "name": "GT2 同步带与同步轮",
@@ -1020,7 +1112,8 @@
       "spotItBy": "带 2 mm 细齿的黑色橡胶带，配有带顶丝的小铝制齿轮。",
       "gotcha": "张紧要适度：太松会跳齿，太紧会磨损轴承。顶丝要顶在轴的削平面上。",
       "ttsText": "同步带和同步轮",
-      "pinyin": "GT2 tóng bù dài yǔ tóng bù lún"
+      "pinyin": "GT2 tóng bù dài yǔ tóng bù lún",
+      "phonetic": "GT2 tóng bù dài yǔ tóng bù lún"
     },
     "spur_gear": {
       "name": "直齿轮",
@@ -1031,7 +1124,8 @@
       "spotItBy": "圆盘外缘有均匀分布的直齿，中心有轴孔，金属或塑料材质。",
       "gotcha": "相互啮合的一对必须模数（齿的大小）和压力角相同。要留一点侧隙，否则会卡死。",
       "ttsText": "直齿轮",
-      "pinyin": "zhí chǐ lún"
+      "pinyin": "zhí chǐ lún",
+      "phonetic": "zhí chǐ lún"
     },
     "ball_bearing": {
       "name": "深沟球轴承",
@@ -1042,7 +1136,8 @@
       "spotItBy": "闪亮的钢圈带内圈，有橡胶（2RS）或金属（ZZ）防尘盖，印有“608ZZ”之类的型号。",
       "gotcha": "只压正在安装的那个圈；力经过滚珠会压伤滚道。径向型不耐大的轴向载荷。",
       "ttsText": "轴承",
-      "pinyin": "shēn gōu qiú zhóu chéng"
+      "pinyin": "shēn gōu qiú zhóu chéng",
+      "phonetic": "shēn gōu qiú zhóu chéng"
     },
     "aluminum_extrusion": {
       "name": "铝型材 (T 型槽)",
@@ -1053,7 +1148,8 @@
       "spotItBy": "银色方形条（2020 即 20 × 20 mm），每个面都有槽，切断面中间有中心孔。",
       "gotcha": "预装螺母必须在框架合拢前放进去（或改用后装螺母）。中心孔要先攻丝才能拧端面螺栓。",
       "ttsText": "铝型材",
-      "pinyin": "lǚ xíng cái (T xíng cáo)"
+      "pinyin": "lǚ xíng cái (T xíng cáo)",
+      "phonetic": "lǚ xíng cái (T xíng cáo)"
     },
     "standoff_spacer": {
       "name": "六角隔离柱 (铜柱)",
@@ -1064,7 +1160,8 @@
       "spotItBy": "黄铜或尼龙的小六角柱，通常为 M3，有双母或单公单母两种。",
       "gotcha": "金属款会把安装孔与底盘连通；有意为之没问题，但若安装孔接着电源网络就是灾难。拿不准就用尼龙款。",
       "ttsText": "铜柱",
-      "pinyin": "liù jiǎo gé lí zhù (tóng zhù)"
+      "pinyin": "liù jiǎo gé lí zhù (tóng zhù)",
+      "phonetic": "liù jiǎo gé lí zhù (tóng zhù)"
     },
     "shaft_coupler": {
       "name": "弹性联轴器",
@@ -1075,7 +1172,8 @@
       "spotItBy": "铝圆柱外面切有螺旋槽，两端孔径不同，两头都有顶丝。",
       "gotcha": "顶丝要顶在轴的削平面上并涂螺纹胶。刚性款会把不对中直接传给轴承。",
       "ttsText": "联轴器",
-      "pinyin": "tán xìng lián zhóu qì"
+      "pinyin": "tán xìng lián zhóu qì",
+      "phonetic": "tán xìng lián zhóu qì"
     },
     "heatsink": {
       "name": "鳍片散热器",
@@ -1086,7 +1184,8 @@
       "spotItBy": "黑色阳极氧化或裸铝块，带平行鳍片和一个平整的安装面。",
       "gotcha": "不涂导热膏或不加导热垫，空气间隙会毁掉散热效果。很多 TO-220 背板是带电的（通常是漏极），要做绝缘。",
       "ttsText": "散热器",
-      "pinyin": "qí piàn sàn rè qì"
+      "pinyin": "qí piàn sàn rè qì",
+      "phonetic": "qí piàn sàn rè qì"
     },
     "thermal_pad": {
       "name": "导热垫",
@@ -1097,7 +1196,8 @@
       "spotItBy": "灰色、蓝色或粉色的柔软橡胶状薄片，夹在两层透明保护膜之间，按尺寸裁切。",
       "gotcha": "太厚反而变成隔热层。两面保护膜都要撕掉，并对比 W/m·K 导热系数，不同产品差别极大。",
       "ttsText": "导热垫",
-      "pinyin": "dǎo rè diàn"
+      "pinyin": "dǎo rè diàn",
+      "phonetic": "dǎo rè diàn"
     },
     "slip_ring": {
       "name": "导电滑环",
@@ -1108,7 +1208,8 @@
       "spotItBy": "带安装法兰的圆柱形胶囊，引出两束彩色线，一束来自转子，一束来自定子。",
       "gotcha": "电刷触点会引入电阻和噪声，影响高速信号。要核对每一路的额定电流。",
       "ttsText": "导电滑环",
-      "pinyin": "dǎo diàn huá huán"
+      "pinyin": "dǎo diàn huá huán",
+      "phonetic": "dǎo diàn huá huán"
     },
     "linear_rail": {
       "name": "直线导轨",
@@ -1119,7 +1220,8 @@
       "spotItBy": "长钢条上有精密沟槽，一个滑块骑在上面，沿长度方向有安装孔（MGN12 风格）。",
       "gotcha": "绝不能把滑块从端头滑出去，滚珠会掉光。保持润滑，并把它固定在平整的基准面上。",
       "ttsText": "直线导轨",
-      "pinyin": "zhí xiàn dǎo guǐ"
+      "pinyin": "zhí xiàn dǎo guǐ",
+      "phonetic": "zhí xiàn dǎo guǐ"
     },
     "robot_gripper": {
       "name": "机械爪 (末端执行器)",
@@ -1130,8 +1232,12 @@
       "spotItBy": "臂端支架上的两个平行或摆动夹钳，通常由舵机经齿轮或连杆驱动。",
       "gotcha": "夹紧力过大会捏坏物体并让舵机堵转；加电流检测或柔顺机构。注意负载重量与手臂扭矩的匹配。",
       "ttsText": "机械爪",
-      "pinyin": "jī xiè zhǎo (mò duān zhí xíng qì)"
+      "pinyin": "jī xiè zhǎo (mò duān zhí xíng qì)",
+      "phonetic": "jī xiè zhǎo (mò duān zhí xíng qì)"
     }
   },
-  "supportsPinyin": true
+  "supportsPinyin": true,
+  "supportsPhonetic": true,
+  "phoneticLabel": "Pinyin",
+  "nativeScriptLabel": "汉字 (Hanzi)"
 }
