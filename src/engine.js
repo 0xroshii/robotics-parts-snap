@@ -142,7 +142,7 @@ export async function loadGameData({
   } else {
     if (typeof fetchImpl !== 'function') throw new Error('No fetch() available and no inlineData provided');
     const getJson = async (url) => {
-      const res = await fetchImpl(url);
+      const res = await fetchImpl(url, { cache: 'no-cache' });
       if (!res || !res.ok) throw new Error(`HTTP ${res?.status ?? '?'} for ${url}`);
       return res.json();
     };

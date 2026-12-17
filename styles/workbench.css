@@ -371,6 +371,7 @@ textarea { width: 100%; min-height: 38dvh; font: 14px/1.5 var(--mono); margin-bo
   .brand .icon { width: 23px; height: 23px }
   h1 { font-size: clamp(15px,4.7vw,20px) }
   nav button,nav .tool { min-height: 38px; width: 38px; padding: 0 }
+  nav .lang-switch button, nav .pinyin-toggle { width: auto; min-height: 34px; padding: 4px 8px; font-size: 12px }
   nav span { display: none }
   #stats { gap: 5px; justify-content: space-between }
   #stats span { font-size: 11px; gap: 4px; padding: 5px 7px }

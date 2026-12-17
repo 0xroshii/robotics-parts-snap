@@ -1,6 +1,6 @@
-import { loadGameData, createEngine } from './engine.js';
-import { createAudio } from './audio.js';
-import { renderBoard, PCB_HOTSPOTS, ROVER_HOTSPOTS } from './workbench-svg.js';
+import { loadGameData, createEngine } from './engine.js?v=20261217b';
+import { createAudio } from './audio.js?v=20261217b';
+import { renderBoard, PCB_HOTSPOTS, ROVER_HOTSPOTS } from './workbench-svg.js?v=20261217b';
 
 const app = document.getElementById('app');
 const find = selector => app.querySelector(selector);
