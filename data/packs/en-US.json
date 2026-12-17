@@ -1,0 +1,1040 @@
+{
+  "lang": "en-US",
+  "name": "English (US)",
+  "ttsLang": "en-US",
+  "ui": {
+    "appTitle": "Robotics Parts Snap",
+    "appSubtitle": "PCB & Robotics Hardware Lab",
+    "startLevel": "Start Bench Job",
+    "fieldGuide": "Field Guide",
+    "bossRush": "Boss Rush",
+    "copyObsidian": "Copy Progress for Obsidian",
+    "modeDefToPhoto": "Definition -> Photo",
+    "modePhotoToName": "Photo -> Name",
+    "modeScenario": "Bench Scenario",
+    "modeSpotter": "Board Spotter",
+    "modeMixed": "Full Shift (Mixed)",
+    "promptDefToPhoto": "Which part matches this definition?",
+    "promptPhotoToName": "What part is this?",
+    "promptPhotoToNameBody": "Identify the part in the photo.",
+    "promptScenario": "Bench scenario — which part solves it?",
+    "promptSpotter": "Spot it on the {board}",
+    "promptSpotterBody": "Tap the {name} on the board.",
+    "boardPcb": "Controller PCB",
+    "boardRover": "Rover Chassis",
+    "feedbackCorrect": "Correct — {name}",
+    "feedbackWrong": "Not quite — you picked {picked}",
+    "feedbackWrongNone": "Time's up",
+    "feedbackWrongBody": "Looking for the {name}: {spotItBy}",
+    "next": "Next",
+    "finish": "Finish Shift",
+    "retry": "Retry Level",
+    "nextLevel": "Next Level",
+    "stars": "Stars",
+    "accuracy": "Accuracy",
+    "combo": "Combo",
+    "slips": "Slips",
+    "mastered": "Mastered",
+    "review": "Review These Parts",
+    "takeaways": "Key Takeaways",
+    "role": "Why it matters",
+    "spotItBy": "Spot it by",
+    "gotcha": "Gotcha",
+    "settings": "Settings",
+    "sound": "Sound Effects",
+    "voice": "Voice",
+    "slowVoice": "Slow Voice",
+    "language": "Language",
+    "testVoice": "Test Voice",
+    "resetProgress": "Reset Progress",
+    "resetConfirm": "Erase all mastery and stars?",
+    "copied": "Copied!",
+    "close": "Close",
+    "search": "Search parts…",
+    "allLevels": "All Levels",
+    "selectHotspot": "Select a part on the board…",
+    "locked": "Locked",
+    "levelShort": "L{n}",
+    "bench": "Bench",
+    "boardExplorer": "Board explorer",
+    "workOrders": "Work orders",
+    "jobsLabel": "{n} jobs",
+    "inspectHint": "Inspect any of 24 parts",
+    "pcbTab": "PCB",
+    "roverTab": "Rover",
+    "bestStreak": "Best streak",
+    "streak": "Streak",
+    "correct": "Correct",
+    "missed": "Missed",
+    "youPicked": "You picked {name}.",
+    "newlyMastered": "Newly mastered",
+    "allJobs": "All Jobs",
+    "theme": "Theme",
+    "themeDark": "Dark ESD Mat",
+    "themeLight": "Light Drafting Bench",
+    "choicesPerRound": "Choices per Round",
+    "badgeNew": "New",
+    "badgeLearning": "Learning",
+    "badgeMastered": "Mastered",
+    "schematicSymbol": "Schematic symbol",
+    "speak": "Speak",
+    "chooseHintPhoto": "Choose a photo or press 1–{n}.",
+    "chooseHintName": "Choose a name or press 1–{n}.",
+    "chooseHintSpot": "Select a part on the board or use the list.",
+    "roundDef": "Definition",
+    "roundPhoto": "Photo ID",
+    "roundScenario": "Scenario",
+    "roundSpotter": "Board Spotter"
+  },
+  "levels": {
+    "l1_passives": {
+      "title": "PCB Passive Basics",
+      "blurb": "Resistors, capacitors, inductors, diodes, and switches — the core building blocks on every circuit board.",
+      "takeaways": [
+        "Every LED needs a series resistor: R = (Vsupply − Vf) ÷ I.",
+        "Electrolytic caps are polarized — the striped side is negative; reversed, they vent.",
+        "Put a 100 nF ceramic cap on every IC power pin, as close as possible.",
+        "The diode band marks the cathode; a flyback diode goes band-to-positive across inductive loads.",
+        "Buttons bounce for milliseconds — debounce in firmware or with an RC filter."
+      ]
+    },
+    "l2_power": {
+      "title": "Semiconductors & Power",
+      "blurb": "Transistors, regulators, converters, and batteries — how a robot turns a battery into clean, switchable power.",
+      "takeaways": [
+        "Use logic-level MOSFETs for 3.3 V GPIO and add a gate pull-down.",
+        "Linear regulators burn (Vin − Vout) × I as heat; buck converters run 85–95% efficient.",
+        "Set a buck or boost module's output with a meter before connecting the load.",
+        "Never take a LiPo below ~3.0 V per cell: the BMS protects the cells, the fuse protects the wiring.",
+        "Switches and relays need a DC rating that covers motor inrush."
+      ]
+    },
+    "l3_brains": {
+      "title": "Brains, Chips & Modules",
+      "blurb": "Microcontrollers, SBCs, chip packages, drivers, and radios — the decision-making core of every robot.",
+      "takeaways": [
+        "MCU for real-time I/O, SBC for Linux, ROS, and vision — most robots use both.",
+        "3.3 V GPIO is not 5 V tolerant: level-shift or divide.",
+        "Pin 1 is marked by a dot or notch — check orientation before powering up.",
+        "Motor drivers need a shared ground and a correctly set current limit.",
+        "Radios pull current spikes — give them a stiff supply with bulk capacitance."
+      ]
+    },
+    "l4_connectors": {
+      "title": "Ports, Connectors & Wiring",
+      "blurb": "Connectors, cables, and prototyping materials that carry power and signals reliably.",
+      "takeaways": [
+        "Match connector ratings to current: XT60 for the battery, never jumper wires for motors.",
+        "JST is a brand, not a size — verify the family and the polarity.",
+        "A USB-C sink needs 5.1 kΩ CC pull-downs to receive power.",
+        "Slide heat shrink on before you solder.",
+        "Breadboard → perfboard → PCB: get off spring contacts before driving on rough ground."
+      ]
+    },
+    "l5_sensors": {
+      "title": "Robotics Sensors",
+      "blurb": "How a robot sees, feels, and measures the world — distance, motion, position, light, heat, and force.",
+      "takeaways": [
+        "Sonar sees glass; IR and ToF cover short fast ranges; LiDAR maps rooms.",
+        "Fuse gyro and accelerometer data — neither alone is trustworthy.",
+        "Read encoders with interrupts or hardware timers, not polling.",
+        "Wire limit switches normally closed for fail-safe homing.",
+        "Shift 5 V sensor outputs down before they reach 3.3 V pins."
+      ]
+    },
+    "l6_actuators": {
+      "title": "Actuators & Motion",
+      "blurb": "Motors, drivers, and effectors that turn electrical power into motion, force, and sound.",
+      "takeaways": [
+        "Size drivers, fuses, and wires for stall current, not running current.",
+        "Every inductive load — relay, solenoid, brushed motor — needs flyback protection.",
+        "Servos get their own supply, never the MCU's 5 V pin.",
+        "BLDC motors need an ESC; steppers need a stepper driver.",
+        "Steppers skip steps silently — use conservative acceleration or closed-loop control."
+      ]
+    },
+    "l7_mechanical": {
+      "title": "Mechanical & Chassis Hardware",
+      "blurb": "Wheels, gears, bearings, frames, and thermal hardware that hold a robot together and keep it cool.",
+      "takeaways": [
+        "Mecanum wheels go in an X pattern; mismatched rollers kill strafing.",
+        "Meshing gears must share module and pressure angle.",
+        "Press bearings on the ring you are seating, never through the balls.",
+        "Insulate metal standoffs and live TO-220 tabs from power nets.",
+        "Thermal interface material is mandatory between a hot part and its heatsink."
+      ]
+    },
+    "l8_boss": {
+      "title": "Full-Robot Boss Rush",
+      "blurb": "Every part, both boards. The scheduler hunts your weakest components — prove the whole robot lives in your head.",
+      "takeaways": [
+        "Missed parts come back more often until you master them.",
+        "Spot the part on the board, then recall its failure mode.",
+        "Think in systems: battery → protection → regulation → brains → drivers → motion.",
+        "Mastery means two right in a row and at least two correct overall."
+      ]
+    }
+  },
+  "entries": {
+    "resistor": {
+      "name": "Through-Hole Resistor",
+      "shortName": "Resistor",
+      "definition": "A two-lead axial part that limits current and divides voltage with a fixed, color-coded resistance.",
+      "role": "Sets LED current, pulls GPIO pins to a known state, biases transistors, and scales sensor voltages into ADC range.",
+      "scenario": "Your 3.3 V GPIO drives an LED directly; it flashes bright and dies. You need something in series to cap the current near 10 mA.",
+      "spotItBy": "Beige or blue peanut-shaped body with 4–5 colored bands and a wire lead out of each end.",
+      "gotcha": "Power rating matters: a 1/4 W part dropping 12 V at 50 mA (0.6 W) scorches and drifts. Compute P = V × I before you choose.",
+      "ttsText": "Through-Hole Resistor"
+    },
+    "smd_resistor": {
+      "name": "SMD Chip Resistor",
+      "shortName": "SMD Resistor",
+      "definition": "A tiny leadless black rectangle with tinned end caps that provides a fixed resistance, marked with a 3- or 4-digit value code.",
+      "role": "Packs pull-ups, current limits, and dividers densely onto machine-assembled boards; modern controllers are covered in them.",
+      "scenario": "Your reflow-assembled motor controller needs a 10 kΩ I²C pull-up in an 0603 footprint, with no room for anything that has leads.",
+      "spotItBy": "Black rectangle (0402–1206 size) with silver metal ends and printed digits like \"103\" or \"4701\" on top.",
+      "gotcha": "\"103\" means 10 × 10³ = 10 kΩ, not 103 Ω. And an 0402 is rated only ~1/16 W, so it cooks fast in a power path.",
+      "ttsText": "SMD Chip Resistor"
+    },
+    "ceramic_capacitor": {
+      "name": "Ceramic Capacitor (MLCC)",
+      "shortName": "Ceramic Cap",
+      "definition": "A non-polarized multilayer part that stores charge in thin dielectric layers and shunts high-frequency noise to ground.",
+      "role": "Decouples every IC power pin, filters sensor lines, and supplies fast current bursts to switching chips.",
+      "scenario": "Your microcontroller resets whenever the Wi-Fi radio transmits; the datasheet asks for 100 nF placed within 2 mm of each VDD pin.",
+      "spotItBy": "Tiny unmarked tan or brown SMD block, or a yellow/orange through-hole disc or blob printed \"104\".",
+      "gotcha": "X5R/X7R types lose capacitance under DC bias: a 10 µF 6.3 V part at 5 V may deliver only 3–4 µF. Check the bias curve.",
+      "ttsText": "Ceramic Capacitor"
+    },
+    "electrolytic_capacitor": {
+      "name": "Aluminum Electrolytic Capacitor",
+      "shortName": "Electrolytic Cap",
+      "definition": "A polarized can-shaped part that stores large capacitance (µF to mF) in an oxide film to smooth and buffer DC rails.",
+      "role": "Bulk-buffers motor and servo rails so current spikes do not brown out the logic supply.",
+      "scenario": "Every time the drive motors start, your 12 V rail sags 2 V and the controller reboots. You need hundreds of microfarads of bulk storage near the driver.",
+      "spotItBy": "Cylindrical aluminum can in a colored sleeve, a stripe of minus signs on the negative side, and a cross-scored vent on top.",
+      "gotcha": "Reverse polarity or overvoltage makes it heat, bulge, and vent. Respect the stripe and derate voltage by at least 20%.",
+      "ttsText": "Aluminum Electrolytic Capacitor"
+    },
+    "inductor": {
+      "name": "Power Inductor",
+      "shortName": "Inductor",
+      "definition": "A coil of wire, often on a ferrite core, that stores energy in a magnetic field and resists changes in current.",
+      "role": "The energy-storage element in buck and boost converters, and the L in LC filters that keep switching noise off sensitive rails.",
+      "scenario": "Your switching-regulator layout needs a 22 µH energy-storage element rated for 3 A saturation current between the switch node and the output cap.",
+      "spotItBy": "Copper winding visible on a ferrite drum or toroid, or a dark shielded square SMD block printed with a value like \"220\".",
+      "gotcha": "Past its saturation current the inductance collapses, current spikes, and the converter overheats. Check Isat, not just the RMS rating.",
+      "ttsText": "Power Inductor"
+    },
+    "diode": {
+      "name": "Rectifier Diode",
+      "shortName": "Diode",
+      "definition": "A two-terminal semiconductor valve that lets current flow from anode to cathode and blocks it in reverse.",
+      "role": "Provides reverse-polarity protection, flyback clamping across relays and motors, and rectification.",
+      "scenario": "A relay coil switched by a transistor keeps killing that transistor with a spike at turn-off. You need a part across the coil, banded end to +V, to clamp the kick.",
+      "spotItBy": "Black or glass cylinder with a single silver or white band marking the cathode, printed with a code like \"1N4007\".",
+      "gotcha": "Fitted backwards it blocks your circuit or shorts your supply; the band is the cathode. A 1N4007 drops 0.7–1 V, so use a Schottky where that matters.",
+      "ttsText": "Rectifier Diode"
+    },
+    "led": {
+      "name": "Light-Emitting Diode",
+      "shortName": "LED",
+      "definition": "A semiconductor junction that emits light of a specific color when forward current flows through it.",
+      "role": "Status indicators, power-good lights, firmware heartbeat blinks, and optical emitters inside sensors.",
+      "scenario": "You want a visible, low-power heartbeat blink on your robot controller to prove the firmware loop is still running.",
+      "spotItBy": "Clear or tinted dome lens on two legs: the longer leg is the anode, and a flat spot on the rim marks the cathode.",
+      "gotcha": "It has no internal current limit. Connect it straight across a supply and it burns out; always add a series resistor.",
+      "ttsText": "Light-Emitting Diode"
+    },
+    "potentiometer": {
+      "name": "Rotary Potentiometer",
+      "shortName": "Potentiometer",
+      "definition": "A three-terminal variable resistance whose wiper slides along a resistive track as you turn its shaft.",
+      "role": "Manual tuning inputs: speed knobs, joystick axes, hobby-servo position feedback, and trim adjustments.",
+      "scenario": "Your robot control box needs a turn-knob that outputs 0–3.3 V to an ADC pin to set maximum drive speed.",
+      "spotItBy": "Round metal or plastic body with a knurled or slotted shaft and three pins in a row; trimmer versions are small blue squares with a brass screw.",
+      "gotcha": "Wire the outer pins to the rails and read the middle. Put the wiper on a rail and turning to the end shorts that rail through near-zero ohms.",
+      "ttsText": "Rotary Potentiometer"
+    },
+    "crystal_oscillator": {
+      "name": "Quartz Crystal",
+      "shortName": "Crystal",
+      "definition": "A precisely cut quartz resonator that vibrates at one fixed frequency to give a chip an accurate clock.",
+      "role": "Gives microcontrollers the timing accuracy that UART baud rates, USB, and CAN require.",
+      "scenario": "Your custom board will not enumerate over USB and its serial output is garbled, because the internal RC oscillator drifts by 2%.",
+      "spotItBy": "Shiny oval HC-49 metal can on two leads, or a small 4-pad SMD rectangle, stamped with a frequency like \"16.000\".",
+      "gotcha": "Wrong load capacitors or long traces make it fail to start or run off-frequency. Place it tight to the MCU with the specified load caps.",
+      "ttsText": "Quartz Crystal"
+    },
+    "fuse": {
+      "name": "Fuse",
+      "shortName": "Fuse",
+      "definition": "A sacrificial conductor that melts open when current exceeds its rating, disconnecting a faulted circuit.",
+      "role": "Stops shorts from turning wiring into a heater; the last line of defense on a LiPo-powered robot.",
+      "scenario": "A pinched motor wire shorted your 3S pack and melted the wiring insulation. You need a one-time cutoff right at the battery lead.",
+      "spotItBy": "Glass tube with metal end caps and a thin visible wire, a colored plastic automotive blade, or a small SMD block marked with an amp rating.",
+      "gotcha": "Size it above normal peak current but below the wire's ampacity. A blown one means a fault exists; never just fit a bigger one.",
+      "ttsText": "Fuse"
+    },
+    "tactile_switch": {
+      "name": "Tactile Push Button",
+      "shortName": "Tactile Switch",
+      "definition": "A small momentary button whose snap-dome contacts close only while pressed, with a crisp click.",
+      "role": "Reset, boot-mode, and user-input buttons on controller boards.",
+      "scenario": "Your ESP32 board needs a momentary button that pulls GPIO0 low during power-up to enter flashing mode.",
+      "spotItBy": "6 × 6 mm black or silver square with a round plunger and four legs.",
+      "gotcha": "The four legs are two internally shorted pairs, so a 90° rotation leaves it always closed. Contacts also bounce for milliseconds; debounce them.",
+      "ttsText": "Tactile Push Button"
+    },
+    "dip_switch": {
+      "name": "DIP Switch",
+      "shortName": "DIP Switch",
+      "definition": "A row of tiny slide toggles in a dual-inline package that sets fixed configuration bits in hardware.",
+      "role": "Sets device addresses, CAN node IDs, and boot options without reflashing firmware.",
+      "scenario": "Four identical motor controllers share one CAN bus, and each needs a unique hardware-set node ID that firmware reads at boot.",
+      "spotItBy": "Red or blue rectangular block with a row of tiny white sliders, numbered positions, and an \"ON\" label.",
+      "gotcha": "Each position needs a pull-up or pull-down, or the input floats and reads random values. Most firmware reads them only at boot.",
+      "ttsText": "DIP Switch"
+    },
+    "mosfet": {
+      "name": "N-Channel Power MOSFET",
+      "shortName": "MOSFET",
+      "definition": "A voltage-controlled transistor whose gate switches a low-resistance drain–source channel on and off.",
+      "role": "Low-side switching of motors, LED strips, solenoids, and heaters, plus reverse-polarity protection.",
+      "scenario": "You need to switch a 5 A, 12 V LED strip from a 3.3 V GPIO pin with minimal heat and no base current.",
+      "spotItBy": "Black TO-220 body with a metal tab and three legs (Gate, Drain, Source), or a TO-252/SO-8 SMD package.",
+      "gotcha": "Use a logic-level part: Vgs(th) is where it barely starts conducting, so a standard part at 3.3 V runs hot. Add a gate pull-down so it stays off during boot.",
+      "ttsText": "N-Channel Power MOSFET"
+    },
+    "bjt_transistor": {
+      "name": "Bipolar Junction Transistor",
+      "shortName": "BJT",
+      "definition": "A current-controlled three-terminal transistor where a small base current switches or amplifies a larger collector current.",
+      "role": "Cheap small-signal switching for relays, buzzers, and LEDs, plus simple analog amplification.",
+      "scenario": "Your GPIO pin can source 20 mA but a 5 V relay coil needs 70 mA; a cheap three-legged TO-92 switch with a 1 kΩ base resistor solves it.",
+      "spotItBy": "Black half-round TO-92 body with three legs, printed \"2N2222\", \"2N3904\", or \"BC547\".",
+      "gotcha": "Always use a base resistor. Pinouts differ between families (EBC vs CBE), so check the datasheet before soldering.",
+      "ttsText": "Bipolar Junction Transistor"
+    },
+    "voltage_regulator": {
+      "name": "Linear Voltage Regulator",
+      "shortName": "Voltage Regulator",
+      "definition": "A three-terminal part that burns off excess input voltage as heat to output a steady fixed voltage.",
+      "role": "Provides a clean, low-noise rail for logic and analog sensors from a higher supply.",
+      "scenario": "Your sensor board needs a quiet 3.3 V rail at 150 mA from 5 V USB, with three parts and zero switching noise.",
+      "spotItBy": "TO-220 or SOT-223 package marked \"LM7805\", \"AMS1117\", or \"LM1117\" with input, ground, and output pins.",
+      "gotcha": "Dissipation is (Vin − Vout) × I: 12 V down to 5 V at 1 A wastes 7 W and hits thermal shutdown without a big heatsink.",
+      "ttsText": "Linear Voltage Regulator"
+    },
+    "buck_converter": {
+      "name": "Buck (Step-Down) Converter",
+      "shortName": "Buck Converter",
+      "definition": "A switching regulator that chops and filters a higher DC voltage down to a lower one at roughly 85–95% efficiency.",
+      "role": "Drops a 3S–4S battery to 5 V for the SBC, servos, and logic without cooking a linear part.",
+      "scenario": "Your Raspberry Pi needs 5 V at 3 A from a 14.8 V pack, and a linear part would waste about 29 W as heat.",
+      "spotItBy": "Small blue or purple module with a big coil, an IC like LM2596 or MP1584, a blue trim pot, and IN/OUT pads.",
+      "gotcha": "Set the output with a multimeter BEFORE connecting the load; cheap modules often ship near their input voltage.",
+      "ttsText": "Buck Converter"
+    },
+    "boost_converter": {
+      "name": "Boost (Step-Up) Converter",
+      "shortName": "Boost Converter",
+      "definition": "A switching regulator that stores energy in a coil and releases it to output a voltage higher than its input.",
+      "role": "Raises a single 3.7 V lithium cell to 5 V or 12 V for USB devices, LED strips, and sensors.",
+      "scenario": "Your wearable runs from one 3.7 V lithium cell, but its addressable LEDs and a USB peripheral need a steady 5 V.",
+      "spotItBy": "Small module with a coil, a Schottky diode, an IC like MT3608 or XL6009, a trim pot, and VIN/VOUT pads.",
+      "gotcha": "Input current exceeds output current (≈ Vout × Iout ÷ Vin ÷ efficiency). Simple designs cannot switch off: the output sits at Vin minus a diode drop.",
+      "ttsText": "Boost Converter"
+    },
+    "bridge_rectifier": {
+      "name": "Bridge Rectifier",
+      "shortName": "Bridge Rectifier",
+      "definition": "Four diodes in one package that convert AC, or DC of either polarity, into single-polarity DC.",
+      "role": "Turns transformer or AC-adapter output into DC and makes power inputs polarity-proof.",
+      "scenario": "Your robot dock is fed from a 24 VAC transformer and must produce DC to charge the battery no matter which way the wires land.",
+      "spotItBy": "Square or flat inline block with four leads marked \"~\", \"~\", \"+\", and \"−\", e.g. \"KBP307\" or \"GBU808\".",
+      "gotcha": "Two diode drops (~1.4 V) are always lost, and it runs hot at high current; bolt larger ones to a heatsink.",
+      "ttsText": "Bridge Rectifier"
+    },
+    "op_amp": {
+      "name": "Operational Amplifier",
+      "shortName": "Op-Amp",
+      "definition": "A high-gain differential amplifier IC that uses external feedback to amplify, buffer, filter, or compare analog signals.",
+      "role": "Lifts tiny sensor signals from current shunts, strain gauges, and microphones up to ADC range.",
+      "scenario": "Your 0.01 Ω current shunt produces only 20 mV at 2 A, far too small for a 3.3 V ADC; you need a gain-of-100 stage.",
+      "spotItBy": "8-pin DIP or SOIC IC printed \"LM358\", \"TL072\", \"MCP6002\", or \"OPA…\".",
+      "gotcha": "An LM358 is not rail-to-rail: on 3.3 V its output cannot reach within ~1.5 V of the top rail. Pick a rail-to-rail part for low-voltage systems.",
+      "ttsText": "Operational Amplifier"
+    },
+    "optocoupler": {
+      "name": "Optocoupler",
+      "shortName": "Optocoupler",
+      "definition": "An infrared emitter and phototransistor sealed in one package that pass a signal across light with no electrical connection between sides.",
+      "role": "Galvanically isolates noisy motor or high-voltage circuits from the microcontroller.",
+      "scenario": "Ground spikes from your 48 V motor stage keep resetting the microcontroller; the control signal must cross on light with fully separate grounds.",
+      "spotItBy": "4- or 6-pin white or black DIP/SOP chip labelled \"PC817\", \"6N137\", or \"TLP…\", with a dot at pin 1.",
+      "gotcha": "Tie both sides to one ground and the isolation is gone. Slow types like the PC817 smear fast PWM edges.",
+      "ttsText": "Optocoupler"
+    },
+    "lipo_battery": {
+      "name": "Lithium Polymer Battery Pack",
+      "shortName": "LiPo Battery",
+      "definition": "A flat pouch-cell pack delivering very high discharge current at 3.7 V nominal per cell.",
+      "role": "Main energy source for drones, rovers, and combat robots where weight and burst current matter.",
+      "scenario": "Your 3 kg rover needs a light 11.1 V (3S) energy source that can sustain 40 A bursts to the drive motors.",
+      "spotItBy": "Soft foil pouch in shrink-wrap labelled like \"3S 2200mAh 25C\", with thick power leads plus a thin multi-wire balance plug.",
+      "gotcha": "Never discharge below ~3.0 V per cell or charge without balancing. Puffy packs are damaged packs; charge in a fire-safe bag.",
+      "ttsText": "Lithium Polymer Battery Pack"
+    },
+    "battery_18650": {
+      "name": "18650 Lithium-Ion Cell",
+      "shortName": "18650 Cell",
+      "definition": "A cylindrical lithium-ion cell slightly fatter than an AA, rated 3.6–3.7 V nominal and 2,000–3,500 mAh.",
+      "role": "The building block of custom robot battery packs, wired in series and parallel behind a BMS.",
+      "scenario": "You are spot-welding a 4S2P pack from rugged, standardized cylindrical cells like the ones inside laptop batteries.",
+      "spotItBy": "Cylinder in a colorful wrapper with a raised positive button on one end and a flat negative end.",
+      "gotcha": "Never solder directly to the cell, because heat damages it; spot-weld nickel strip. A torn wrapper can short the can (negative) to the positive cap.",
+      "ttsText": "18650 Lithium-Ion Cell"
+    },
+    "bms_board": {
+      "name": "Battery Management System (BMS)",
+      "shortName": "BMS",
+      "definition": "A protection board that monitors every series cell for over-charge, over-discharge, over-current, and short circuit.",
+      "role": "Keeps a multi-cell lithium pack balanced and safe, cutting off the load before damage or fire.",
+      "scenario": "Your 4S lithium pack has one cell sitting 0.2 V below the others, and nothing stops the motors from dragging it into deep discharge.",
+      "spotItBy": "Thin rectangular board with rows of MOSFETs, balance-tap pads labelled B−, B1, B2…, B+, and P+/P− output pads.",
+      "gotcha": "Check the continuous current rating: a 10 A board trips or burns on a 30 A motor stall. Connect the balance taps in exact order.",
+      "ttsText": "Battery Management System"
+    },
+    "toggle_switch": {
+      "name": "Toggle Switch",
+      "shortName": "Toggle Switch",
+      "definition": "A lever-actuated switch that latches in its on or off position until flipped again.",
+      "role": "Main power kill and mode selection on robots, with state that is obvious at a glance.",
+      "scenario": "Competition rules demand an obvious latching lever on the chassis that cuts main battery power when flipped down.",
+      "spotItBy": "Metal bat-shaped lever on a threaded bushing with a hex nut, and solder lugs underneath.",
+      "gotcha": "AC ratings do not apply to DC: a 15 A 250 VAC part may handle far less DC, and motor inrush can weld its contacts.",
+      "ttsText": "Toggle Switch"
+    },
+    "microcontroller_board": {
+      "name": "Microcontroller Dev Board",
+      "shortName": "MCU Board",
+      "definition": "A development board carrying a single-chip computer with flash, RAM, GPIO, ADC, and PWM, plus USB programming and headers.",
+      "role": "Real-time I/O brain: reads sensors, generates motor PWM, and runs control loops with deterministic timing.",
+      "scenario": "You need deterministic 1 kHz PWM and encoder interrupts for the drive motors, from firmware that boots instantly with no operating system.",
+      "spotItBy": "Blue or teal board (Arduino Uno or Nano style) with a USB port, one main chip, header rows, and a reset button.",
+      "gotcha": "Many boards are 3.3 V and their pins are not 5 V tolerant. A GPIO sources only ~10–40 mA, so never drive a motor from one directly.",
+      "ttsText": "Microcontroller Dev Board"
+    },
+    "microprocessor_sbc": {
+      "name": "Single-Board Computer (SBC)",
+      "shortName": "SBC",
+      "definition": "A complete computer on one board, with a multi-core application processor, RAM, USB, networking, and HDMI, running a full operating system.",
+      "role": "High-level robot brain: runs Linux, ROS 2, computer vision, and SLAM while a microcontroller handles real-time I/O.",
+      "scenario": "Your rover must run ROS 2 navigation and OpenCV on camera frames, far too heavy for a bare-metal chip with kilobytes of RAM.",
+      "spotItBy": "Credit-card board (Raspberry Pi style) with a 40-pin GPIO header, a USB-A stack, an Ethernet jack, micro-HDMI, and a microSD slot.",
+      "gotcha": "GPIO is 3.3 V only; 5 V on a pin kills it. Undersized supplies cause throttling and crashes, and yanking power can corrupt the SD card.",
+      "ttsText": "Single-Board Computer"
+    },
+    "ic_dip": {
+      "name": "DIP Integrated Circuit",
+      "shortName": "DIP IC",
+      "definition": "A chip in a rectangular through-hole package with two parallel rows of pins on 0.1-inch pitch.",
+      "role": "Breadboard-friendly logic, timers, and drivers that are easy to prototype with and to replace from a socket.",
+      "scenario": "You are prototyping a 555 timer on a solderless board and want a chip that plugs straight into the holes, straddling the center gap.",
+      "spotItBy": "Black rectangular body with two rows of legs, a half-moon notch or dot marking pin 1, and a part number on top.",
+      "gotcha": "Inserted backwards it can cook on power-up. Pin 1 is next to the notch, and pins count counter-clockwise viewed from the top.",
+      "ttsText": "DIP Integrated Circuit"
+    },
+    "ic_qfp": {
+      "name": "QFP Integrated Circuit",
+      "shortName": "QFP IC",
+      "definition": "A square surface-mount chip package with fine-pitch gull-wing leads along all four sides.",
+      "role": "Houses high pin-count microcontrollers and FPGAs that need 32 to 200+ I/O lines in a small area.",
+      "scenario": "Your flight controller's 64-pin STM32 needs a surface-mount package you can still inspect and rework with a drag-soldering iron.",
+      "spotItBy": "Flat square black chip with dozens of fine metal legs on every edge and a small dot for pin 1.",
+      "gotcha": "At 0.5 mm pitch, leads bridge easily. Use plenty of flux and solder wick, and inspect under magnification for shorts.",
+      "ttsText": "QFP Integrated Circuit"
+    },
+    "flash_eeprom": {
+      "name": "SPI Flash / EEPROM Chip",
+      "shortName": "Flash Memory",
+      "definition": "A small non-volatile memory chip that keeps stored data without power, accessed over SPI or I²C.",
+      "role": "Stores firmware, calibration constants, maps, logs, and settings between power cycles.",
+      "scenario": "Your robot must remember its IMU calibration offsets and wheel odometry constants after the battery is unplugged.",
+      "spotItBy": "8-pin SOIC chip marked like \"W25Q128\" or \"24LC256\", usually near the processor.",
+      "gotcha": "Cells wear out after ~10k–100k erase cycles. Never rewrite the same address in a fast loop; buffer writes and use wear leveling.",
+      "ttsText": "SPI Flash / EEPROM Chip"
+    },
+    "motor_driver": {
+      "name": "DC Motor Driver (H-Bridge)",
+      "shortName": "Motor Driver",
+      "definition": "A board of H-bridge transistors that lets low-current logic signals set the speed and direction of high-current DC motors.",
+      "role": "Translates PWM and direction pins into bidirectional motor power, with braking and often current limiting.",
+      "scenario": "Your 3.3 V controller must spin two 12 V gear motors forward and backward at variable speed, at 2 A each.",
+      "spotItBy": "Red L298N module with a big finned heatsink and screw terminals, or a small board carrying a TB6612 or DRV8833 chip.",
+      "gotcha": "An L298N drops 2–4 V as heat. Check stall current against the peak rating, and share ground between logic and motor supply.",
+      "ttsText": "DC Motor Driver"
+    },
+    "stepper_driver": {
+      "name": "Stepper Motor Driver",
+      "shortName": "Stepper Driver",
+      "definition": "A current-chopping controller that energizes a bipolar motor's two coils in sequence, turning STEP/DIR pulses into precise microsteps.",
+      "role": "Positions 3D-printer axes, camera sliders, and CNC joints with open-loop precision.",
+      "scenario": "Your camera slider uses a NEMA 17 and you want 1/16 microstepping commanded by just two pins: STEP and DIR.",
+      "spotItBy": "Tiny purple, green, or red carrier (A4988, DRV8825, TMC2209) with a stick-on heatsink and a current-limit trim pot.",
+      "gotcha": "Never unplug the motor while powered; the inductive kick destroys the chip. Set the current limit with the pot before running.",
+      "ttsText": "Stepper Motor Driver"
+    },
+    "wifi_ble_module": {
+      "name": "Wi-Fi/Bluetooth Module (ESP32)",
+      "shortName": "Wi-Fi Module",
+      "definition": "A shielded radio module integrating a 2.4 GHz wireless SoC, flash, and an antenna for wireless networking.",
+      "role": "Adds wireless telemetry, remote control, and over-the-air firmware updates.",
+      "scenario": "You want to stream battery voltage and IMU data to a phone dashboard and push firmware updates without a cable.",
+      "spotItBy": "Metal shield can, often with an FCC mark, on a small board ending in a zig-zag copper trace antenna.",
+      "gotcha": "Transmit bursts pull 300–500 mA peaks, so weak 3.3 V supplies cause brownout resets. Keep copper and metal away from the antenna.",
+      "ttsText": "Wi-Fi/Bluetooth Module"
+    },
+    "can_transceiver": {
+      "name": "CAN Bus Transceiver",
+      "shortName": "CAN Transceiver",
+      "definition": "A chip that converts a controller's logic-level TX/RX into the differential CAN-H/CAN-L pair and back.",
+      "role": "Robust, noise-immune networking between motor controllers, the BMS, and sensors across a robot.",
+      "scenario": "Six motor controllers spread along a 2 m robot arm need a noise-resistant two-wire differential network with built-in arbitration.",
+      "spotItBy": "8-pin SOIC labelled \"SN65HVD230\", \"TJA1050\", or \"MCP2551\", near a 120 Ω resistor and a CANH/CANL terminal.",
+      "gotcha": "The bus needs exactly two 120 Ω terminators, one at each end. Match the supply: a TJA1050 needs 5 V, an SN65HVD230 runs on 3.3 V.",
+      "ttsText": "CAN Bus Transceiver"
+    },
+    "logic_level_shifter": {
+      "name": "Logic Level Shifter",
+      "shortName": "Level Shifter",
+      "definition": "A small bidirectional translator that safely converts signals between 3.3 V and 5 V logic domains.",
+      "role": "Lets 3.3 V processors talk to 5 V sensors, LED strips, and peripherals without frying pins.",
+      "scenario": "Your Raspberry Pi's 3.3 V I²C bus must reach a 5 V-only sensor without that sensor's pull-ups pushing 5 V into the Pi.",
+      "spotItBy": "Tiny board with HV, LV, and GND pads and four channels of SOT-23 MOSFETs (BSS138) with resistors.",
+      "gotcha": "BSS138-style boards are slow (a few hundred kHz). Fast SPI or WS2812 data needs a dedicated buffer like the 74AHCT125.",
+      "ttsText": "Logic Level Shifter"
+    },
+    "oled_display": {
+      "name": "OLED Display Module",
+      "shortName": "OLED",
+      "definition": "A self-emissive pixel screen, typically a 0.96-inch 128×64 monochrome panel, driven over I²C or SPI.",
+      "role": "Shows IP address, battery voltage, and debug states right on the robot.",
+      "scenario": "You want a tiny high-contrast screen on the rover showing battery voltage and IP address, using only two I²C wires.",
+      "spotItBy": "Black glass panel on a small blue or black board with four pins labelled GND, VCC, SCL, SDA.",
+      "gotcha": "Static images burn in over time. The I²C address (0x3C vs 0x3D) is set by a resistor jumper on the back.",
+      "ttsText": "OLED Display Module"
+    },
+    "adc_module": {
+      "name": "External ADC Module",
+      "shortName": "ADC Module",
+      "definition": "A breakout that measures analog voltages at high resolution and reports digital readings over I²C or SPI.",
+      "role": "Adds precise 16- or 24-bit analog channels when the MCU's built-in converter is noisy or missing.",
+      "scenario": "Your Raspberry Pi has no analog inputs, but you must read four potentiometers and a battery voltage divider precisely.",
+      "spotItBy": "Small breakout with an \"ADS1115\" or \"HX711\" chip and pins labelled A0–A3, SCL, SDA, ADDR.",
+      "gotcha": "Never exceed the input range (often VDD + 0.3 V); scale with a divider. Reference and ground noise set real accuracy, not bit depth.",
+      "ttsText": "External ADC Module"
+    },
+    "usb_c_port": {
+      "name": "USB-C Port",
+      "shortName": "USB-C",
+      "definition": "A reversible 24-pin receptacle carrying power, data, and negotiated high-current charging over a single cable.",
+      "role": "Programming, power input, and debug connection on modern controller boards.",
+      "scenario": "Your new board should accept the reversible cable from a modern laptop charger for both 5 V power and firmware flashing.",
+      "spotItBy": "Small oval metal-shelled receptacle at the board edge, symmetric so the plug fits either way up.",
+      "gotcha": "Without 5.1 kΩ pull-downs on CC1 and CC2, a compliant charger supplies no power at all.",
+      "ttsText": "USB-C Port"
+    },
+    "barrel_jack": {
+      "name": "DC Barrel Jack",
+      "shortName": "Barrel Jack",
+      "definition": "A cylindrical power socket with a center pin and outer sleeve that accepts round DC adapter plugs.",
+      "role": "Simple, rugged wall-adapter power input for bench robots and dev boards.",
+      "scenario": "Your bench prototype should run from a standard 12 V wall-wart adapter with a round 5.5 × 2.1 mm plug.",
+      "spotItBy": "Black plastic block with a round opening and center pin, three solder legs, at the board edge.",
+      "gotcha": "Center-positive is common but not universal; check the polarity symbol. 2.1 mm and 2.5 mm pins look almost identical.",
+      "ttsText": "DC Barrel Jack"
+    },
+    "jst_connector": {
+      "name": "JST Connector",
+      "shortName": "JST",
+      "definition": "A small polarized wire-to-board plug and header family with fine pitch (1.0–2.5 mm) and a friction lock.",
+      "role": "Compact, keyed connections for sensors, balance leads, and small batteries.",
+      "scenario": "You need a tiny keyed latching plug for a 1S battery and I²C sensors on a drone where 0.1-inch headers are too bulky.",
+      "spotItBy": "Small white or beige housing with thin crimped wires, in PH (2.0 mm), XH (2.5 mm), or SH (1.0 mm) sizes.",
+      "gotcha": "JST is a brand, not a size: PH and XH look alike but will not mate. Wire colors are not standardized, so verify polarity before plugging in a battery.",
+      "ttsText": "JST Connector"
+    },
+    "xt60_connector": {
+      "name": "XT60 Connector",
+      "shortName": "XT60",
+      "definition": "A polarized high-current yellow nylon connector with gold-plated bullet contacts rated around 60 A.",
+      "role": "The main battery-to-robot power connection that handles high motor currents safely.",
+      "scenario": "Your 3S pack's main leads must carry 40 A bursts through a polarized solder-on plug that cannot be inserted backwards.",
+      "spotItBy": "Yellow D-shaped nylon housing (one flat side, one angled) with two gold bullets, soldered to thick silicone wire.",
+      "gotcha": "Put the female (shrouded) side on the battery so live contacts are covered. A cold solder joint heats up and melts the housing.",
+      "ttsText": "XT60 Connector"
+    },
+    "dupont_wire": {
+      "name": "Dupont Jumper Wire",
+      "shortName": "Jumper Wire",
+      "definition": "A flexible prototyping wire with crimped 0.1-inch pin or socket ends for quick, solder-free connections.",
+      "role": "Fast wiring between dev boards, breadboards, and sensor breakouts.",
+      "scenario": "You need to connect an I²C sensor breakout to a microcontroller on the bench in two minutes, without soldering.",
+      "spotItBy": "Rainbow strip of thin wires ending in black rectangular plastic male or female housings.",
+      "gotcha": "Crimps loosen and cause intermittent faults. They are thin (26–28 AWG), so never run motor current through them.",
+      "ttsText": "Dupont Jumper Wire"
+    },
+    "pin_header": {
+      "name": "Pin Header",
+      "shortName": "Pin Header",
+      "definition": "A row of square metal posts on 0.1-inch (2.54 mm) pitch held in a plastic strip for board-to-board or wire connections.",
+      "role": "Standard breakout pins for programming, sensors, and stacking shields.",
+      "scenario": "Your sensor breakout arrived bare; you need to solder on a strip of 2.54 mm pitch posts so it plugs into a breadboard.",
+      "spotItBy": "Black plastic strip holding a row of gold or tin square posts, snapped to length.",
+      "gotcha": "Solder them square by pushing them into a breadboard first. Overheat them and the plastic softens and the posts shift.",
+      "ttsText": "Pin Header"
+    },
+    "ribbon_cable": {
+      "name": "IDC Ribbon Cable",
+      "shortName": "Ribbon Cable",
+      "definition": "A flat multi-conductor cable of parallel wires terminated in insulation-displacement connectors.",
+      "role": "Neat multi-signal links for display buses, JTAG/SWD debug, and GPIO extensions.",
+      "scenario": "You need to carry all 40 GPIO lines from a Raspberry Pi to a breakout on the chassis as one flat, keyed assembly.",
+      "spotItBy": "Flat grey cable of many parallel conductors with a red stripe on wire 1 and black IDC connectors at each end.",
+      "gotcha": "The red stripe marks pin 1; flipping an unkeyed connector can short power to ground. The thin conductors carry little current.",
+      "ttsText": "IDC Ribbon Cable"
+    },
+    "screw_terminal": {
+      "name": "Screw Terminal Block",
+      "shortName": "Screw Terminal",
+      "definition": "A board-mount clamp block that secures stripped wires under a tightened screw, with no crimping or soldering.",
+      "role": "Field-wiring point for motor, power, and sensor leads that may need rewiring.",
+      "scenario": "Your motor driver needs a connection point that clamps 14 AWG motor wires with a small flathead, no crimp tools.",
+      "spotItBy": "Green or blue plastic block with 2–3 rectangular wire openings and screw heads on top, 5.0 or 3.5 mm pitch.",
+      "gotcha": "Never clamp solder-tinned wire; the solder cold-flows and loosens. Use ferrules and re-check tightness after vibration.",
+      "ttsText": "Screw Terminal Block"
+    },
+    "breadboard": {
+      "name": "Solderless Breadboard",
+      "shortName": "Breadboard",
+      "definition": "A reusable plastic prototyping block of spring-clip holes on 0.1-inch pitch, connected in short rows and long power rails.",
+      "role": "Fast, solder-free circuit prototyping before committing to perfboard or a PCB.",
+      "scenario": "You want to try three different sensor wiring schemes this afternoon without ever picking up a soldering iron.",
+      "spotItBy": "White plastic block full of holes with a groove down the middle and red/blue lined rails along the edges.",
+      "gotcha": "Power rails on long boards are often split halfway. Clips have high contact resistance, so no high current or fast signals.",
+      "ttsText": "Solderless Breadboard"
+    },
+    "perfboard": {
+      "name": "Perfboard (Protoboard)",
+      "shortName": "Perfboard",
+      "definition": "A rigid board drilled with a grid of holes and copper pads on 0.1-inch pitch for permanently soldering prototype circuits.",
+      "role": "Bridges prototyping and a custom PCB: a sturdy soldered build that survives a robot's vibration.",
+      "scenario": "Your proven solderless prototype keeps losing connections as the rover bounces, and you need a soldered version tonight without ordering a PCB.",
+      "spotItBy": "Brown phenolic or green fiberglass board with a dense grid of holes and copper pads or strips on one side.",
+      "gotcha": "Plan the layout first. Solder bridges between neighbouring pads are easy to make and hard to spot.",
+      "ttsText": "Perfboard"
+    },
+    "solder_wire": {
+      "name": "Rosin-Core Solder Wire",
+      "shortName": "Solder",
+      "definition": "A thin metal-alloy wire with a flux core that melts to form electrical and mechanical joints between leads and pads.",
+      "role": "Makes every permanent connection on boards, connectors, and battery leads.",
+      "scenario": "Your XT60 plug needs a permanent, low-resistance joint to 12 AWG silicone wire, made with a hot iron.",
+      "spotItBy": "Spool of thin silver wire labelled with an alloy like \"Sn63/Pb37\" or \"SAC305\" and a diameter like 0.8 mm.",
+      "gotcha": "Heat the pad and lead, then feed the wire; melting it on the iron tip makes dull, grainy cold joints. Wash hands after leaded alloys.",
+      "ttsText": "Rosin-Core Solder Wire"
+    },
+    "heat_shrink": {
+      "name": "Heat-Shrink Tubing",
+      "shortName": "Heat Shrink",
+      "definition": "A polymer sleeve that contracts around a joint when heated, insulating and strain-relieving it.",
+      "role": "Insulates solder joints on battery leads, motor wires, and splices so they cannot short to the chassis.",
+      "scenario": "You just spliced a motor lead and need to insulate the joint cleanly and permanently instead of wrapping it in tape.",
+      "spotItBy": "Colored plastic tubes (black, red, clear) in assorted diameters that shrink about 2:1 under a heat gun.",
+      "gotcha": "Slide it onto the wire BEFORE soldering, and keep it away from the hot joint until positioned or it shrinks early.",
+      "ttsText": "Heat-Shrink Tubing"
+    },
+    "ultrasonic_sensor": {
+      "name": "Ultrasonic Distance Sensor",
+      "shortName": "Ultrasonic Sensor",
+      "definition": "A sonar module that times the echo of a 40 kHz sound pulse to measure distance to obstacles.",
+      "role": "Cheap obstacle detection and wall-following for rovers, from about 2 cm to 4 m.",
+      "scenario": "Your rover must stop before glass doors that infrared sensors see straight through, using echo timing of a sound pulse.",
+      "spotItBy": "Two silver mesh cylinders like eyes on a blue board (the HC-SR04), with VCC, Trig, Echo, and GND pins.",
+      "gotcha": "The HC-SR04 Echo pin outputs 5 V; divide it down for 3.3 V boards. Soft or angled surfaces absorb or deflect the pulse.",
+      "ttsText": "Ultrasonic Distance Sensor"
+    },
+    "lidar": {
+      "name": "2D LiDAR Scanner",
+      "shortName": "LiDAR",
+      "definition": "A spinning laser rangefinder that sweeps 360° and returns thousands of distance points per second.",
+      "role": "Builds 2D maps for SLAM and navigation; the core sensor of autonomous indoor robots.",
+      "scenario": "Your autonomous rover must map a warehouse aisle and localize itself with ROS 2 SLAM Toolbox.",
+      "spotItBy": "Round puck-shaped head spinning on a motorized base (RPLIDAR or LD06 style) with a dark optical window.",
+      "gotcha": "Glass, mirrors, and matte black surfaces return poor points. Mount it level and unobstructed, and give its motor clean power.",
+      "ttsText": "2D LiDAR Scanner"
+    },
+    "imu_sensor": {
+      "name": "Inertial Measurement Unit (IMU)",
+      "shortName": "IMU",
+      "definition": "A chip combining accelerometers and gyroscopes, sometimes a magnetometer, that measures acceleration and rotation rate.",
+      "role": "Balancing, heading estimation, tilt detection, and sensor fusion for odometry.",
+      "scenario": "Your self-balancing robot must know its pitch angle and rotation rate 500 times a second to stay upright.",
+      "spotItBy": "Small breakout with a tiny square chip (MPU6050, BNO055, ICM-20948) and X/Y/Z axis arrows on the silkscreen.",
+      "gotcha": "Gyros drift and accelerometers are noisy under vibration. Fuse them (complementary or Kalman filter) and soft-mount the board.",
+      "ttsText": "Inertial Measurement Unit"
+    },
+    "rotary_encoder": {
+      "name": "Quadrature Motor Encoder",
+      "shortName": "Encoder",
+      "definition": "A shaft sensor that outputs two phase-shifted pulse trains (A and B), giving position, speed, and direction.",
+      "role": "Wheel odometry and closed-loop speed control for the drive motors.",
+      "scenario": "Your rover's dead reckoning drifts because you do not know how far each wheel actually turned; you need A/B pulses from each motor shaft.",
+      "spotItBy": "Small magnetic disc or slotted wheel on the motor's rear shaft, with a sensor board and 4–6 wires (VCC, GND, A, B).",
+      "gotcha": "Polling misses pulses at speed; use interrupts or a hardware timer in encoder mode. Swapped A/B wires reverse the count sign.",
+      "ttsText": "Quadrature Motor Encoder"
+    },
+    "hall_sensor": {
+      "name": "Hall-Effect Sensor",
+      "shortName": "Hall Sensor",
+      "definition": "A semiconductor that produces a voltage, or flips a digital output, when a magnetic field is present.",
+      "role": "Contactless homing, wheel-rotation counting, and BLDC rotor position sensing.",
+      "scenario": "You need a contactless, wear-free home position on a rotating turret by detecting a small magnet glued to its base.",
+      "spotItBy": "Tiny three-legged black package like a flattened TO-92 with a bevelled face, e.g. \"A3144\" or \"SS49E\".",
+      "gotcha": "Many digital types are open-drain and need a pull-up. Latching and unipolar types respond to only one magnet pole.",
+      "ttsText": "Hall-Effect Sensor"
+    },
+    "limit_switch": {
+      "name": "Limit Switch (Microswitch)",
+      "shortName": "Limit Switch",
+      "definition": "A lever-actuated snap-action switch that clicks when a moving part physically reaches the end of its travel.",
+      "role": "Homing and hard end-stops for CNC axes, arms, and grippers.",
+      "scenario": "Your arm's linear axis must find a reliable zero position at power-up and never crash into the end of the frame.",
+      "spotItBy": "Small black or red rectangular body with a metal lever arm, sometimes with a roller, and three terminals: COM, NO, NC.",
+      "gotcha": "Wire end-stops normally closed so a broken wire reads as \"triggered\" (fail-safe), and debounce the contacts.",
+      "ttsText": "Limit Switch"
+    },
+    "ir_sensor": {
+      "name": "IR Reflective Sensor",
+      "shortName": "IR Sensor",
+      "definition": "A module pairing an infrared emitter with a photodetector to detect nearby surfaces, or dark and light lines, by reflected light.",
+      "role": "Line following, cliff detection, and short-range obstacle detection.",
+      "scenario": "Your line-following robot must tell black electrical tape from a white floor at 5 mm distance.",
+      "spotItBy": "Small board with a clear and a dark lens side by side (e.g. TCRT5000), a blue trim pot, and an LM393 comparator chip.",
+      "gotcha": "Sunlight floods it with infrared, and matte black reads as \"nothing there\". Tune the threshold pot under real lighting.",
+      "ttsText": "IR Reflective Sensor"
+    },
+    "photoresistor": {
+      "name": "Photoresistor (LDR)",
+      "shortName": "Photoresistor",
+      "definition": "A light-dependent resistance whose value drops sharply as light falls on its zig-zag cadmium-sulfide track.",
+      "role": "Simple ambient-light sensing, light-seeking robots, and day/night switching.",
+      "scenario": "Your solar rover should steer toward the brightest window using two cheap analog light sensors in voltage dividers.",
+      "spotItBy": "Small disc with a red-orange squiggly track under a clear coating, on two leads.",
+      "gotcha": "Slow (tens of ms) and very nonlinear, so not for precise lux readings. It contains cadmium, which RoHS restricts.",
+      "ttsText": "Photoresistor"
+    },
+    "thermistor": {
+      "name": "NTC Thermistor",
+      "shortName": "Thermistor",
+      "definition": "A temperature-sensitive resistance whose value falls predictably as temperature rises.",
+      "role": "Monitors motor, battery, and 3D-printer hotend temperatures.",
+      "scenario": "Your 3D-printer hotend needs a tiny, cheap temperature probe read through a voltage divider and the Beta equation.",
+      "spotItBy": "Tiny glass bead or black epoxy drop on two thin leads, often marked \"10K\", or sealed in a metal probe.",
+      "gotcha": "Highly nonlinear; use the Beta or Steinhart–Hart equation. A disconnected one reads as extreme cold, so detect faults.",
+      "ttsText": "NTC Thermistor"
+    },
+    "load_cell": {
+      "name": "Load Cell (Strain Gauge)",
+      "shortName": "Load Cell",
+      "definition": "A metal beam with bonded strain gauges in a Wheatstone bridge that outputs millivolts proportional to applied force.",
+      "role": "Measures weight, grip force, and thrust on robots and test stands.",
+      "scenario": "You need to measure your drone motor's thrust in grams on a test stand, read through an HX711 amplifier.",
+      "spotItBy": "Aluminum bar with a double-hole cutout in the middle, four colored wires (red, black, green, white), and a force arrow.",
+      "gotcha": "Output is only millivolts, so it needs a 24-bit ADC. Mount it so force passes through as designed, or readings go nonlinear and creep.",
+      "ttsText": "Load Cell"
+    },
+    "camera_module": {
+      "name": "Camera Module",
+      "shortName": "Camera Module",
+      "definition": "A small image-sensor board with a lens that streams video frames over MIPI CSI-2 or USB to a processor.",
+      "role": "Vision: object detection, AprilTag localization, line tracking, and remote driving.",
+      "scenario": "Your rover must recognize AprilTags on a docking station and estimate its pose relative to them.",
+      "spotItBy": "Small green board with a round lens barrel and a flat ribbon cable running to the CSI port.",
+      "gotcha": "The flex cable only works with its contacts facing the right way. Rolling shutters smear fast motion.",
+      "ttsText": "Camera Module"
+    },
+    "gps_module": {
+      "name": "GNSS (GPS) Receiver Module",
+      "shortName": "GPS",
+      "definition": "A satellite navigation receiver that computes latitude, longitude, altitude, and time from orbiting satellite signals.",
+      "role": "Outdoor global positioning for waypoint navigation of field robots and drones.",
+      "scenario": "Your outdoor lawn robot must drive to a list of latitude/longitude waypoints across a field.",
+      "spotItBy": "Module with a square tan ceramic patch antenna, a u-blox chip (NEO-6M, NEO-M8N), and a small backup battery.",
+      "gotcha": "Needs open sky, so no fix indoors. A cold start can take minutes, and accuracy is meters unless you add RTK.",
+      "ttsText": "GNSS Receiver Module"
+    },
+    "tof_sensor": {
+      "name": "Time-of-Flight Laser Sensor",
+      "shortName": "ToF Sensor",
+      "definition": "A tiny laser rangefinder chip that measures distance from the round-trip time of infrared photons.",
+      "role": "Compact, precise short-range distance for drop detection, gestures, and obstacles up to ~4 m.",
+      "scenario": "Your micro-mouse needs millimeter-accurate wall distances from a fingernail-sized chip with a narrow beam that ignores surface color.",
+      "spotItBy": "Tiny breakout with a black chip (VL53L0X, VL53L1X) showing two small optical windows, plus I²C pins.",
+      "gotcha": "Every unit boots at I²C address 0x29; hold others in reset with XSHUT and reassign one at a time. Cover glass needs crosstalk calibration.",
+      "ttsText": "Time-of-Flight Laser Sensor"
+    },
+    "current_sensor": {
+      "name": "Current Sensor Module",
+      "shortName": "Current Sensor",
+      "definition": "A sensor that measures the amps flowing through a conductor using a shunt resistance or the Hall effect.",
+      "role": "Battery monitoring, motor stall detection, and power budgeting.",
+      "scenario": "You want to detect the gripper motor stalling against an object by watching its amp draw spike.",
+      "spotItBy": "Small breakout with an ACS712 or INA219/INA226 chip and either a thick shunt resistor or chunky screw terminals in the load path.",
+      "gotcha": "The ACS712 idles at mid-supply (2.5 V = 0 A), so calibrate zero. Hall types drift with temperature and nearby magnets.",
+      "ttsText": "Current Sensor Module"
+    },
+    "servo_motor": {
+      "name": "Hobby Servo Motor",
+      "shortName": "Servo",
+      "definition": "A geared motor with built-in position feedback that turns to an angle commanded by a 1–2 ms pulse repeated at 50 Hz.",
+      "role": "Steering, pan-tilt heads, grippers, and robot-arm joints with simple angle control.",
+      "scenario": "Your rover's steering linkage must hold a commanded angle like 30° from a single PWM pin.",
+      "spotItBy": "Small black or blue rectangular case with mounting ears, a splined output shaft with a horn, and a 3-wire brown-red-orange lead.",
+      "gotcha": "Never power it from the controller's 5 V pin: 1–2 A stall currents brown out the board. Give it a dedicated BEC.",
+      "ttsText": "Hobby Servo Motor"
+    },
+    "bldc_motor": {
+      "name": "Brushless DC Motor",
+      "shortName": "BLDC Motor",
+      "definition": "A three-phase motor with permanent magnets on the rotor and electronically commutated stator windings.",
+      "role": "High-power, high-efficiency propulsion for drones, fast rovers, and robot joints.",
+      "scenario": "Your racing drone needs a light, efficient 2300 KV outrunner with three phase wires to spin its propellers.",
+      "spotItBy": "Bell-shaped outer can with copper windings visible through the gaps, three thick wires, and a KV rating label.",
+      "gotcha": "It cannot run straight off DC; it needs an ESC. Swap any two of the three phase wires to reverse direction.",
+      "ttsText": "Brushless DC Motor"
+    },
+    "dc_gear_motor": {
+      "name": "Brushed DC Gear Motor",
+      "shortName": "Gear Motor",
+      "definition": "A brushed DC motor coupled to a reduction gearbox that trades speed for higher torque.",
+      "role": "Simple, strong drive wheels for rovers and slow mechanisms.",
+      "scenario": "Your 2 kg rover's wheels need about 150 RPM with high torque from a simple two-wire 12 V motor.",
+      "spotItBy": "Cylindrical metal motor can on a gearbox (round metal, or yellow plastic \"TT\" style) with a D-shaped output shaft.",
+      "gotcha": "Stall current can be 5–10× running current; size drivers and fuses for stall. Solder a 100 nF cap across the terminals for EMI.",
+      "ttsText": "Brushed DC Gear Motor"
+    },
+    "stepper_motor": {
+      "name": "Stepper Motor (NEMA 17)",
+      "shortName": "Stepper Motor",
+      "definition": "A brushless motor that rotates in precise fixed angular increments, typically 1.8° or 200 per revolution.",
+      "role": "Open-loop precise positioning for 3D printers, CNC machines, and camera sliders.",
+      "scenario": "Your camera slider needs repeatable positioning to a fraction of a millimeter without any position feedback sensor.",
+      "spotItBy": "Square black-and-silver body (42 × 42 mm for NEMA 17) with four mounting holes and a 4-wire connector.",
+      "gotcha": "Too much load or acceleration skips steps silently; the controller never knows. It draws holding current and runs warm even when still.",
+      "ttsText": "Stepper Motor"
+    },
+    "esc": {
+      "name": "Electronic Speed Controller (ESC)",
+      "shortName": "ESC",
+      "definition": "A power controller that drives a brushless motor's three phases in sequence, setting speed from a PWM or digital throttle signal.",
+      "role": "Turns throttle commands into BLDC commutation for drones and fast rovers.",
+      "scenario": "Your flight controller outputs a 1–2 ms throttle pulse, but the three-phase brushless motor needs high-current commutation.",
+      "spotItBy": "Shrink-wrapped rectangular board: three motor wires on one end, thick battery leads plus a thin signal/BEC lead on the other.",
+      "gotcha": "Calibrate the throttle range first and remove propellers while testing. Most need an arming sequence before they spin.",
+      "ttsText": "Electronic Speed Controller"
+    },
+    "linear_actuator": {
+      "name": "Electric Linear Actuator",
+      "shortName": "Linear Actuator",
+      "definition": "A motor-driven leadscrew in a tube that extends and retracts a rod in a straight line with high force.",
+      "role": "Lifting, tilting, and pushing: opening hatches, raising arms, and aiming panels.",
+      "scenario": "Your rover's solar panel must tilt by pushing a rod out 100 mm with 500 N of force and hold position with power off.",
+      "spotItBy": "Long aluminum tube with a motor housing on its side, a sliding rod ending in a clevis hole, and two wires.",
+      "gotcha": "Internal limit switches stop it at the ends, but a mid-stroke jam draws full stall current. Reverse polarity to retract.",
+      "ttsText": "Electric Linear Actuator"
+    },
+    "solenoid": {
+      "name": "Push-Pull Solenoid",
+      "shortName": "Solenoid",
+      "definition": "An electromagnet coil that pulls a steel plunger through a short straight stroke when energized.",
+      "role": "Latches, kickers, door locks, and valves with fast on/off motion.",
+      "scenario": "Your robot's ball-kicker needs a sudden 10 mm plunger strike, fired from a MOSFET for 50 ms.",
+      "spotItBy": "Metal frame around a copper coil with a sliding steel plunger and a return spring.",
+      "gotcha": "The coil kicks back a large voltage at turn-off; always fit a flyback diode. Continuous duty overheats short-stroke coils.",
+      "ttsText": "Push-Pull Solenoid"
+    },
+    "relay_module": {
+      "name": "Relay Module",
+      "shortName": "Relay",
+      "definition": "An electromagnetically actuated switch that lets a low-voltage signal open or close a separate high-power circuit.",
+      "role": "Switches pumps, lights, and mains loads from a microcontroller with galvanic isolation.",
+      "scenario": "Your garden robot must switch a 230 VAC water pump on and off through a fully isolated mechanical contact.",
+      "spotItBy": "Blue cube printed \"SRD-05VDC-SL-C\" on a board with COM/NO/NC screw terminals, an indicator light, and an input header.",
+      "gotcha": "Many modules are active-LOW, so they click on at boot. The coil needs more current than a GPIO gives, plus a flyback diode.",
+      "ttsText": "Relay Module"
+    },
+    "cooling_fan": {
+      "name": "Brushless Cooling Fan",
+      "shortName": "Fan",
+      "definition": "A small brushless DC motor spinning a bladed impeller to push air across hot components.",
+      "role": "Keeps SBCs, motor drivers, and battery bays from thermal throttling.",
+      "scenario": "Your enclosed Raspberry Pi hits 85 °C and throttles during SLAM, so you need forced airflow through the case.",
+      "spotItBy": "Square plastic frame (30–120 mm) around a bladed hub, four corner holes, a 2–4 wire lead, and an airflow arrow on the side.",
+      "gotcha": "Check the arrow molded on the frame for flow direction. Switch 2-wire types through a transistor, never straight from a GPIO.",
+      "ttsText": "Brushless Cooling Fan"
+    },
+    "piezo_buzzer": {
+      "name": "Piezo Buzzer",
+      "shortName": "Buzzer",
+      "definition": "A thin ceramic disc that flexes when driven by voltage to produce beeps and tones.",
+      "role": "Audible alerts: low battery, error codes, and startup chirps.",
+      "scenario": "You want the rover to sound a warning, audible across the room, when the battery drops below 3.4 V per cell.",
+      "spotItBy": "Round black cylinder with a small hole on top and a \"+\" marking, or an exposed brass disc.",
+      "gotcha": "Active types beep on plain DC; passive ones need a PWM tone. Mix them up and you get silence or a faint click.",
+      "ttsText": "Piezo Buzzer"
+    },
+    "vibration_motor": {
+      "name": "Vibration Motor (ERM)",
+      "shortName": "Vibration Motor",
+      "definition": "A tiny motor spinning an off-center weight to create haptic shaking you can feel.",
+      "role": "Haptic feedback in controllers and wearables.",
+      "scenario": "Your handheld teleop controller should rumble in the operator's hands when the robot bumps an obstacle.",
+      "spotItBy": "Coin-shaped disc with adhesive backing and two thin wires, or a tiny cylinder with a half-moon weight on its shaft.",
+      "gotcha": "Even tiny ones draw 60–100 mA and generate back-EMF; drive through a transistor with a diode, never from a pin directly.",
+      "ttsText": "Vibration Motor"
+    },
+    "pneumatic_pump": {
+      "name": "Mini Diaphragm Air Pump",
+      "shortName": "Air Pump",
+      "definition": "A small motor-driven diaphragm unit that generates air pressure or vacuum.",
+      "role": "Powers suction-cup grippers, soft robotic actuators, and inflatable mechanisms.",
+      "scenario": "Your pick-and-place arm uses a suction cup and needs a compact vacuum source to grab cardboard boxes.",
+      "spotItBy": "Small cylindrical motor with a round pump head and two nipple barbs for tubing.",
+      "gotcha": "Add a solenoid valve to release vacuum quickly. Its brushed motor needs a flyback diode and noise filtering.",
+      "ttsText": "Mini Diaphragm Air Pump"
+    },
+    "mecanum_wheel": {
+      "name": "Mecanum Wheel",
+      "shortName": "Mecanum Wheel",
+      "definition": "A wheel ringed with free-spinning rollers set at 45°, letting a four-wheel chassis drive sideways and diagonally.",
+      "role": "Omnidirectional motion for warehouse and competition robots without any steering mechanism.",
+      "scenario": "Your warehouse robot must strafe sideways into a tight shelf bay without turning its body.",
+      "spotItBy": "Hub with angled barrel-shaped rollers around its rim, sold in left-hand and right-hand versions.",
+      "gotcha": "Mount left and right versions in an X pattern or strafing fails. Rollers slip on rough floors and ruin wheel odometry.",
+      "ttsText": "Mecanum Wheel"
+    },
+    "timing_belt_pulley": {
+      "name": "GT2 Timing Belt & Pulley",
+      "shortName": "Timing Belt",
+      "definition": "A toothed rubber belt that meshes with a toothed pulley to transmit rotation without slipping.",
+      "role": "Precise linear motion for printer axes and drive transmission between shafts.",
+      "scenario": "Your 3D printer's X axis needs a low-backlash, non-slipping drive from the motor across 300 mm of travel.",
+      "spotItBy": "Black rubber belt with fine 2 mm teeth and small aluminum toothed pulleys with grub screws.",
+      "gotcha": "Tension it right: too loose skips teeth, too tight wears bearings. Seat the grub screw on the shaft flat.",
+      "ttsText": "GT2 Timing Belt & Pulley"
+    },
+    "spur_gear": {
+      "name": "Spur Gear",
+      "shortName": "Gear",
+      "definition": "A toothed wheel with straight teeth parallel to its axis that meshes with another to transmit torque and change speed.",
+      "role": "Speed reduction and torque multiplication in drivetrains and joints.",
+      "scenario": "Your arm joint needs a 5:1 torque increase from two toothed wheels meshing on parallel shafts.",
+      "spotItBy": "Disc with straight, evenly spaced teeth around the rim and a center bore, in metal or plastic.",
+      "gotcha": "Meshing pairs must share the same module (tooth size) and pressure angle. Set a little backlash or they bind.",
+      "ttsText": "Spur Gear"
+    },
+    "ball_bearing": {
+      "name": "Ball Bearing",
+      "shortName": "Bearing",
+      "definition": "Two hardened steel rings separated by rolling balls, letting a shaft spin with very low friction while carrying load.",
+      "role": "Supports wheel axles, joints, and pulleys so motors are not fighting friction.",
+      "scenario": "Your wheel axle wobbles and squeals in a plain 3D-printed hole; you need a precise, low-friction rotating support.",
+      "spotItBy": "Shiny steel ring with an inner ring, rubber (2RS) or metal (ZZ) shields, and a size code like \"608ZZ\".",
+      "gotcha": "Press only on the ring you are seating; force through the balls dents the races. Radial types dislike heavy axial load.",
+      "ttsText": "Ball Bearing"
+    },
+    "aluminum_extrusion": {
+      "name": "Aluminum T-Slot Extrusion",
+      "shortName": "Extrusion",
+      "definition": "A lightweight aluminum profile with T-shaped channels along its length that accept nuts for modular framing.",
+      "role": "Rigid, reconfigurable robot chassis and frames.",
+      "scenario": "You need a stiff rover frame you can extend or reshape later with only a hex key and T-nuts.",
+      "spotItBy": "Silver square bar (2020 = 20 × 20 mm) with a slot on every face and a center bore at the cut end.",
+      "gotcha": "Drop-in nuts must go in before you close the frame (or use post-insert nuts). The center bore must be tapped for end bolts.",
+      "ttsText": "Aluminum T-Slot Extrusion"
+    },
+    "standoff_spacer": {
+      "name": "Hex Standoff",
+      "shortName": "Standoff",
+      "definition": "A threaded hex spacer that holds a board at a fixed height above a chassis or another board.",
+      "role": "Mounts and stacks PCBs safely above a metal chassis without shorting their underside.",
+      "scenario": "Your controller's solder joints keep shorting against the aluminum chassis plate; you need to lift the board 10 mm on its four corner holes.",
+      "spotItBy": "Small brass or nylon hex rods, usually M3, threaded female-female or male-female.",
+      "gotcha": "Metal ones tie mounting holes to the chassis; fine if intended, disastrous if a hole connects to a power net. Use nylon when unsure.",
+      "ttsText": "Hex Standoff"
+    },
+    "shaft_coupler": {
+      "name": "Flexible Shaft Coupler",
+      "shortName": "Coupler",
+      "definition": "A sleeve that joins two shafts end to end, often with a helical cut to absorb small misalignments.",
+      "role": "Connects motor shafts to leadscrews and encoders.",
+      "scenario": "Your Z-axis motor's 5 mm shaft must drive an 8 mm leadscrew while tolerating slight misalignment between them.",
+      "spotItBy": "Aluminum cylinder with a spiral slot cut around it, two different bores, and set screws at both ends.",
+      "gotcha": "Set screws must land on the shaft flat with threadlocker. Rigid versions push misalignment straight into the bearings.",
+      "ttsText": "Flexible Shaft Coupler"
+    },
+    "heatsink": {
+      "name": "Finned Heatsink",
+      "shortName": "Heatsink",
+      "definition": "A finned block of aluminum or copper that conducts heat away from a component and spreads it into the air.",
+      "role": "Keeps regulators, MOSFETs, and processors below their maximum junction temperature.",
+      "scenario": "Your linear regulator dissipates 3 W and hits thermal shutdown within seconds; its TO-220 tab needs a finned metal radiator bolted on.",
+      "spotItBy": "Black anodized or bare aluminum block with parallel fins and a flat mounting face.",
+      "gotcha": "Without paste or a pad, the air gap ruins performance. Many TO-220 tabs are electrically live (often the drain), so insulate.",
+      "ttsText": "Finned Heatsink"
+    },
+    "thermal_pad": {
+      "name": "Thermal Pad",
+      "shortName": "Thermal Pad",
+      "definition": "A soft, compressible sheet of heat-conducting silicone that fills the gap between a hot component and a cooling surface.",
+      "role": "Bridges uneven gaps between chips and heatsinks or the chassis while insulating electrically.",
+      "scenario": "Your motor driver chips sit 1 mm below the aluminum case lid; you need a squishy insulating layer to carry heat across that gap.",
+      "spotItBy": "Grey, blue, or pink soft rubbery sheet between clear protective films, cut to size.",
+      "gotcha": "Too thick and it becomes an insulator. Peel both protective films off, and compare W/m·K ratings; they vary wildly.",
+      "ttsText": "Thermal Pad"
+    },
+    "slip_ring": {
+      "name": "Slip Ring",
+      "shortName": "Slip Ring",
+      "definition": "A rotary electrical joint that passes power and signals from a stationary frame into a continuously spinning part.",
+      "role": "Lets turrets, LiDAR heads, and rotating joints spin forever without twisting their cables.",
+      "scenario": "Your rover's camera turret needs unlimited 360° rotation while still carrying 5 V and a USB signal through the joint.",
+      "spotItBy": "Cylindrical capsule with a mounting flange and two bundles of colored wires, one leaving the rotor and one the stator.",
+      "gotcha": "Brush contacts add resistance and noise, which hurts high-speed signals. Check the current rating of each circuit.",
+      "ttsText": "Slip Ring"
+    },
+    "linear_rail": {
+      "name": "Linear Guide Rail",
+      "shortName": "Linear Rail",
+      "definition": "A precision steel track with a recirculating-ball carriage that slides smoothly with almost no play.",
+      "role": "Smooth, rigid straight-line motion for gantries, arms, and CNC axes.",
+      "scenario": "Your gantry carriage wobbles on plastic V-wheels; you need a rigid, low-friction straight guide with near-zero play.",
+      "spotItBy": "Long steel bar with precision grooves and a block carriage riding on it, with mounting holes along its length (MGN12 style).",
+      "gotcha": "Never slide the carriage off the end; the balls fall out. Keep it lubricated and bolt it to a flat reference surface.",
+      "ttsText": "Linear Guide Rail"
+    },
+    "robot_gripper": {
+      "name": "Robot Gripper (End Effector)",
+      "shortName": "Gripper",
+      "definition": "An end-of-arm tool with fingers or jaws, actuated by a servo, motor, or air, that grasps and releases objects.",
+      "role": "The hand of a manipulator: picks, holds, and places objects.",
+      "scenario": "Your arm reaches a soda can perfectly but has no way to close around it and lift it.",
+      "spotItBy": "Two parallel or pivoting jaws on a bracket at the end of an arm, usually driven by a servo through gears or linkages.",
+      "gotcha": "Too much clamping force crushes objects and stalls the servo; add current sensing or compliance. Mind payload against arm torque.",
+      "ttsText": "Robot Gripper"
+    }
+  }
+}

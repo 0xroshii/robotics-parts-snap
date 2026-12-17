@@ -1,0 +1,9 @@
+{
+  "name": "Robotics Parts Snap — PCB & Robotics Hardware Lab",
+  "short_name": "Robotics Snap",
+  "description": "Interactive browser game for mastering 86 real-world PCB & robotics hardware components across English, Chinese, and Japanese.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1620",
+  "theme_color": "#0b1620"
+}

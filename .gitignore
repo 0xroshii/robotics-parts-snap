@@ -1,0 +1,19 @@
+# Local QA, scratch build scripts, and private orchestration prompts
+qa/
+dist/
+CONTRACT.md
+data/attribution.json
+scripts/__pycache__/
+scripts/run_opus.py
+scripts/astra_prompt.txt
+scripts/opus_prompt.txt
+scripts/opus_zh_prompt.txt
+scripts/opus_ja_prompt.txt
+scripts/fetch_hardware_photos.py
+scripts/fetch_pass2.py
+scripts/probe_pass3.py
+scripts/apply_pass3.py
+scripts/qa_browser.mjs
+*.pyc
+.DS_Store
+Thumbs.db

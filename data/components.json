@@ -1,0 +1,1783 @@
+{
+  "version": "1.0.0",
+  "imageSpec": {
+    "format": "webp",
+    "width": 384,
+    "height": 384,
+    "pathTemplate": "assets/photos/{id}.webp"
+  },
+  "levels": [
+    {
+      "id": "l1_passives",
+      "order": 1,
+      "board": "pcb",
+      "isBoss": false
+    },
+    {
+      "id": "l2_power",
+      "order": 2,
+      "board": "pcb",
+      "isBoss": false
+    },
+    {
+      "id": "l3_brains",
+      "order": 3,
+      "board": "pcb",
+      "isBoss": false
+    },
+    {
+      "id": "l4_connectors",
+      "order": 4,
+      "board": "pcb",
+      "isBoss": false
+    },
+    {
+      "id": "l5_sensors",
+      "order": 5,
+      "board": "rover",
+      "isBoss": false
+    },
+    {
+      "id": "l6_actuators",
+      "order": 6,
+      "board": "rover",
+      "isBoss": false
+    },
+    {
+      "id": "l7_mechanical",
+      "order": 7,
+      "board": "rover",
+      "isBoss": false
+    },
+    {
+      "id": "l8_boss",
+      "order": 8,
+      "board": "both",
+      "isBoss": true
+    }
+  ],
+  "components": [
+    {
+      "id": "resistor",
+      "level": "l1_passives",
+      "photo": "assets/photos/resistor.webp",
+      "board": "pcb",
+      "hotspotId": "resistor",
+      "symbol": "R",
+      "specs": [
+        "Passive",
+        "2-Pin Axial",
+        "Ohms (Ω)"
+      ],
+      "confusables": [
+        "smd_resistor",
+        "inductor",
+        "diode",
+        "fuse"
+      ],
+      "searchQuery": "through hole axial resistor color bands macro photo",
+      "wikiTitle": "Resistor"
+    },
+    {
+      "id": "smd_resistor",
+      "level": "l1_passives",
+      "photo": "assets/photos/smd_resistor.webp",
+      "board": "pcb",
+      "hotspotId": "smd_resistor",
+      "symbol": "R",
+      "specs": [
+        "Passive",
+        "SMD 0603/0805",
+        "Ohms (Ω)"
+      ],
+      "confusables": [
+        "resistor",
+        "ceramic_capacitor",
+        "fuse"
+      ],
+      "searchQuery": "smd chip resistor 0805 marking 103 macro on pcb",
+      "wikiTitle": "Surface-mount technology"
+    },
+    {
+      "id": "ceramic_capacitor",
+      "level": "l1_passives",
+      "photo": "assets/photos/ceramic_capacitor.webp",
+      "board": "pcb",
+      "hotspotId": "ceramic_capacitor",
+      "symbol": "C",
+      "specs": [
+        "Passive",
+        "Non-Polarized",
+        "Farads (nF)"
+      ],
+      "confusables": [
+        "electrolytic_capacitor",
+        "smd_resistor",
+        "crystal_oscillator"
+      ],
+      "searchQuery": "ceramic disc capacitor 104 and mlcc macro photo",
+      "wikiTitle": "Ceramic capacitor"
+    },
+    {
+      "id": "electrolytic_capacitor",
+      "level": "l1_passives",
+      "photo": "assets/photos/electrolytic_capacitor.webp",
+      "board": "pcb",
+      "hotspotId": "electrolytic_capacitor",
+      "symbol": "C",
+      "specs": [
+        "Passive",
+        "Polarized",
+        "Farads (µF)"
+      ],
+      "confusables": [
+        "ceramic_capacitor",
+        "inductor",
+        "battery_18650"
+      ],
+      "searchQuery": "radial aluminum electrolytic capacitor negative stripe close up",
+      "wikiTitle": "Aluminum electrolytic capacitor"
+    },
+    {
+      "id": "inductor",
+      "level": "l1_passives",
+      "photo": "assets/photos/inductor.webp",
+      "board": "pcb",
+      "hotspotId": "inductor",
+      "symbol": "L",
+      "specs": [
+        "Passive",
+        "Magnetic",
+        "Henries (µH)"
+      ],
+      "confusables": [
+        "resistor",
+        "electrolytic_capacitor",
+        "buck_converter"
+      ],
+      "searchQuery": "ferrite toroid power inductor copper winding close up",
+      "wikiTitle": "Inductor"
+    },
+    {
+      "id": "diode",
+      "level": "l1_passives",
+      "photo": "assets/photos/diode.webp",
+      "board": "pcb",
+      "hotspotId": "diode",
+      "symbol": "D",
+      "specs": [
+        "Semiconductor",
+        "Polarized",
+        "One-Way Current"
+      ],
+      "confusables": [
+        "resistor",
+        "led",
+        "bridge_rectifier",
+        "fuse"
+      ],
+      "searchQuery": "1N4007 rectifier diode cathode band macro",
+      "wikiTitle": "Diode"
+    },
+    {
+      "id": "led",
+      "level": "l1_passives",
+      "photo": "assets/photos/led.webp",
+      "board": "pcb",
+      "hotspotId": "led",
+      "symbol": "D",
+      "specs": [
+        "Semiconductor",
+        "Polarized",
+        "Light Output"
+      ],
+      "confusables": [
+        "diode",
+        "photoresistor",
+        "ir_sensor"
+      ],
+      "searchQuery": "5mm red LED two legs macro photo",
+      "wikiTitle": "Light-emitting diode"
+    },
+    {
+      "id": "potentiometer",
+      "level": "l1_passives",
+      "photo": "assets/photos/potentiometer.webp",
+      "board": "pcb",
+      "hotspotId": "potentiometer",
+      "symbol": "RV",
+      "specs": [
+        "Passive",
+        "3-Pin",
+        "Variable Ω"
+      ],
+      "confusables": [
+        "rotary_encoder",
+        "toggle_switch",
+        "tactile_switch"
+      ],
+      "searchQuery": "rotary potentiometer 10k knurled shaft three pins",
+      "wikiTitle": "Potentiometer"
+    },
+    {
+      "id": "crystal_oscillator",
+      "level": "l1_passives",
+      "photo": "assets/photos/crystal_oscillator.webp",
+      "board": "pcb",
+      "hotspotId": "crystal_oscillator",
+      "symbol": "Y",
+      "specs": [
+        "Timing",
+        "2-Pin HC-49",
+        "MHz"
+      ],
+      "confusables": [
+        "ceramic_capacitor",
+        "fuse",
+        "ic_dip"
+      ],
+      "searchQuery": "HC-49 quartz crystal 16MHz metal can close up",
+      "wikiTitle": "Crystal oscillator"
+    },
+    {
+      "id": "fuse",
+      "level": "l1_passives",
+      "photo": "assets/photos/fuse.webp",
+      "board": "pcb",
+      "hotspotId": "fuse",
+      "symbol": "F",
+      "specs": [
+        "Protection",
+        "2-Pin",
+        "Amps (A)"
+      ],
+      "confusables": [
+        "resistor",
+        "diode",
+        "crystal_oscillator"
+      ],
+      "searchQuery": "glass cartridge fuse and blade fuse close up",
+      "wikiTitle": "Fuse (electrical)"
+    },
+    {
+      "id": "tactile_switch",
+      "level": "l1_passives",
+      "photo": "assets/photos/tactile_switch.webp",
+      "board": "pcb",
+      "hotspotId": "tactile_switch",
+      "symbol": "SW",
+      "specs": [
+        "Input",
+        "Momentary",
+        "4-Pin 6×6 mm"
+      ],
+      "confusables": [
+        "dip_switch",
+        "limit_switch",
+        "toggle_switch"
+      ],
+      "searchQuery": "6x6mm tactile push button switch pcb close up",
+      "wikiTitle": "Push-button"
+    },
+    {
+      "id": "dip_switch",
+      "level": "l1_passives",
+      "photo": "assets/photos/dip_switch.webp",
+      "board": "pcb",
+      "hotspotId": "dip_switch",
+      "symbol": "SW",
+      "specs": [
+        "Input",
+        "Latching",
+        "Multi-Position"
+      ],
+      "confusables": [
+        "tactile_switch",
+        "ic_dip",
+        "pin_header"
+      ],
+      "searchQuery": "8 position DIP switch red slider close up",
+      "wikiTitle": "DIP switch"
+    },
+    {
+      "id": "mosfet",
+      "level": "l2_power",
+      "photo": "assets/photos/mosfet.webp",
+      "board": "pcb",
+      "hotspotId": "mosfet",
+      "symbol": "Q",
+      "specs": [
+        "Semiconductor",
+        "3-Pin TO-220",
+        "Voltage-Driven"
+      ],
+      "confusables": [
+        "bjt_transistor",
+        "voltage_regulator",
+        "op_amp"
+      ],
+      "searchQuery": "IRLZ44N MOSFET TO-220 package close up",
+      "wikiTitle": "Power MOSFET"
+    },
+    {
+      "id": "bjt_transistor",
+      "level": "l2_power",
+      "photo": "assets/photos/bjt_transistor.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "Q",
+      "specs": [
+        "Semiconductor",
+        "3-Pin TO-92",
+        "Current-Driven"
+      ],
+      "confusables": [
+        "mosfet",
+        "hall_sensor",
+        "voltage_regulator"
+      ],
+      "searchQuery": "2N2222 TO-92 NPN transistor macro photo",
+      "wikiTitle": "Bipolar junction transistor"
+    },
+    {
+      "id": "voltage_regulator",
+      "level": "l2_power",
+      "photo": "assets/photos/voltage_regulator.webp",
+      "board": "pcb",
+      "hotspotId": "voltage_regulator",
+      "symbol": "U",
+      "specs": [
+        "Power",
+        "3-Pin Linear",
+        "Fixed Vout"
+      ],
+      "confusables": [
+        "mosfet",
+        "buck_converter",
+        "bjt_transistor"
+      ],
+      "searchQuery": "LM7805 voltage regulator TO-220 close up",
+      "wikiTitle": "Linear regulator"
+    },
+    {
+      "id": "buck_converter",
+      "level": "l2_power",
+      "photo": "assets/photos/buck_converter.webp",
+      "board": "rover",
+      "hotspotId": "buck_converter",
+      "symbol": "U",
+      "specs": [
+        "Power",
+        "Step-Down",
+        "Switching"
+      ],
+      "confusables": [
+        "boost_converter",
+        "voltage_regulator",
+        "inductor"
+      ],
+      "searchQuery": "LM2596 buck converter module blue board inductor",
+      "wikiTitle": "Buck converter"
+    },
+    {
+      "id": "boost_converter",
+      "level": "l2_power",
+      "photo": "assets/photos/boost_converter.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Power",
+        "Step-Up",
+        "Switching"
+      ],
+      "confusables": [
+        "buck_converter",
+        "voltage_regulator",
+        "bms_board"
+      ],
+      "searchQuery": "MT3608 boost converter module close up",
+      "wikiTitle": "Boost converter"
+    },
+    {
+      "id": "bridge_rectifier",
+      "level": "l2_power",
+      "photo": "assets/photos/bridge_rectifier.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "D",
+      "specs": [
+        "Semiconductor",
+        "4-Pin",
+        "AC → DC"
+      ],
+      "confusables": [
+        "diode",
+        "ic_dip",
+        "voltage_regulator"
+      ],
+      "searchQuery": "KBP307 bridge rectifier four pin component",
+      "wikiTitle": "Diode bridge"
+    },
+    {
+      "id": "op_amp",
+      "level": "l2_power",
+      "photo": "assets/photos/op_amp.webp",
+      "board": "pcb",
+      "hotspotId": "op_amp",
+      "symbol": "U",
+      "specs": [
+        "Analog IC",
+        "8-Pin",
+        "Gain"
+      ],
+      "confusables": [
+        "ic_dip",
+        "optocoupler",
+        "adc_module"
+      ],
+      "searchQuery": "LM358 op amp DIP-8 chip close up",
+      "wikiTitle": "Operational amplifier"
+    },
+    {
+      "id": "optocoupler",
+      "level": "l2_power",
+      "photo": "assets/photos/optocoupler.webp",
+      "board": "pcb",
+      "hotspotId": "optocoupler",
+      "symbol": "U",
+      "specs": [
+        "Isolation",
+        "4-Pin DIP",
+        "Light Link"
+      ],
+      "confusables": [
+        "ic_dip",
+        "op_amp",
+        "relay_module"
+      ],
+      "searchQuery": "PC817 optocoupler DIP-4 chip macro",
+      "wikiTitle": "Opto-isolator"
+    },
+    {
+      "id": "lipo_battery",
+      "level": "l2_power",
+      "photo": "assets/photos/lipo_battery.webp",
+      "board": "rover",
+      "hotspotId": "lipo_battery",
+      "symbol": "BT",
+      "specs": [
+        "Power Source",
+        "3.7 V/Cell",
+        "High C-Rate"
+      ],
+      "confusables": [
+        "battery_18650",
+        "bms_board",
+        "xt60_connector"
+      ],
+      "searchQuery": "3S LiPo battery pack 2200mAh balance lead",
+      "wikiTitle": "Lithium polymer battery"
+    },
+    {
+      "id": "battery_18650",
+      "level": "l2_power",
+      "photo": "assets/photos/battery_18650.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "BT",
+      "specs": [
+        "Power Source",
+        "Cylindrical",
+        "3.6 V Li-ion"
+      ],
+      "confusables": [
+        "lipo_battery",
+        "electrolytic_capacitor",
+        "bms_board"
+      ],
+      "searchQuery": "18650 lithium ion cell close up",
+      "wikiTitle": "18650 battery"
+    },
+    {
+      "id": "bms_board",
+      "level": "l2_power",
+      "photo": "assets/photos/bms_board.webp",
+      "board": "rover",
+      "hotspotId": "bms_board",
+      "symbol": "U",
+      "specs": [
+        "Protection",
+        "Multi-Cell",
+        "Balancing"
+      ],
+      "confusables": [
+        "lipo_battery",
+        "buck_converter",
+        "current_sensor"
+      ],
+      "searchQuery": "4S BMS protection board lithium balance pads",
+      "wikiTitle": "Battery management system"
+    },
+    {
+      "id": "toggle_switch",
+      "level": "l2_power",
+      "photo": "assets/photos/toggle_switch.webp",
+      "board": "rover",
+      "hotspotId": "toggle_switch",
+      "symbol": "SW",
+      "specs": [
+        "Input",
+        "Latching",
+        "Panel Mount"
+      ],
+      "confusables": [
+        "tactile_switch",
+        "limit_switch",
+        "dip_switch"
+      ],
+      "searchQuery": "metal toggle switch threaded bushing panel mount",
+      "wikiTitle": "Toggle switch"
+    },
+    {
+      "id": "microcontroller_board",
+      "level": "l3_brains",
+      "photo": "assets/photos/microcontroller_board.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Compute",
+        "Real-Time",
+        "GPIO/PWM"
+      ],
+      "confusables": [
+        "microprocessor_sbc",
+        "wifi_ble_module",
+        "ic_qfp"
+      ],
+      "searchQuery": "Arduino Uno microcontroller board close up",
+      "wikiTitle": "Arduino Uno"
+    },
+    {
+      "id": "microprocessor_sbc",
+      "level": "l3_brains",
+      "photo": "assets/photos/microprocessor_sbc.webp",
+      "board": "rover",
+      "hotspotId": "microprocessor_sbc",
+      "symbol": "U",
+      "specs": [
+        "Compute",
+        "Linux",
+        "40-Pin GPIO"
+      ],
+      "confusables": [
+        "microcontroller_board",
+        "camera_module",
+        "ic_qfp"
+      ],
+      "searchQuery": "Raspberry Pi 4 single board computer top view",
+      "wikiTitle": "Raspberry Pi"
+    },
+    {
+      "id": "ic_dip",
+      "level": "l3_brains",
+      "photo": "assets/photos/ic_dip.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "IC Package",
+        "Through-Hole",
+        "2.54 mm Pitch"
+      ],
+      "confusables": [
+        "ic_qfp",
+        "op_amp",
+        "optocoupler"
+      ],
+      "searchQuery": "NE555 DIP-8 integrated circuit chip close up",
+      "wikiTitle": "Dual in-line package"
+    },
+    {
+      "id": "ic_qfp",
+      "level": "l3_brains",
+      "photo": "assets/photos/ic_qfp.webp",
+      "board": "pcb",
+      "hotspotId": "ic_qfp",
+      "symbol": "U",
+      "specs": [
+        "IC Package",
+        "SMD",
+        "Fine Pitch"
+      ],
+      "confusables": [
+        "ic_dip",
+        "flash_eeprom",
+        "microcontroller_board"
+      ],
+      "searchQuery": "STM32 LQFP-64 microcontroller chip macro",
+      "wikiTitle": "Quad flat package"
+    },
+    {
+      "id": "flash_eeprom",
+      "level": "l3_brains",
+      "photo": "assets/photos/flash_eeprom.webp",
+      "board": "pcb",
+      "hotspotId": "flash_eeprom",
+      "symbol": "U",
+      "specs": [
+        "Memory",
+        "SOIC-8",
+        "Non-Volatile"
+      ],
+      "confusables": [
+        "ic_qfp",
+        "op_amp",
+        "can_transceiver"
+      ],
+      "searchQuery": "W25Q SPI flash memory SOIC-8 chip close up",
+      "wikiTitle": "EEPROM"
+    },
+    {
+      "id": "motor_driver",
+      "level": "l3_brains",
+      "photo": "assets/photos/motor_driver.webp",
+      "board": "rover",
+      "hotspotId": "motor_driver",
+      "symbol": "U",
+      "specs": [
+        "Driver",
+        "H-Bridge",
+        "Bidirectional"
+      ],
+      "confusables": [
+        "stepper_driver",
+        "esc",
+        "relay_module"
+      ],
+      "searchQuery": "L298N motor driver module red heatsink",
+      "wikiTitle": "Motor controller"
+    },
+    {
+      "id": "stepper_driver",
+      "level": "l3_brains",
+      "photo": "assets/photos/stepper_driver.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Driver",
+        "STEP/DIR",
+        "Microstepping"
+      ],
+      "confusables": [
+        "motor_driver",
+        "logic_level_shifter",
+        "esc"
+      ],
+      "searchQuery": "A4988 stepper motor driver module heatsink",
+      "wikiTitle": "Stepper motor"
+    },
+    {
+      "id": "wifi_ble_module",
+      "level": "l3_brains",
+      "photo": "assets/photos/wifi_ble_module.webp",
+      "board": "pcb",
+      "hotspotId": "wifi_ble_module",
+      "symbol": "U",
+      "specs": [
+        "Wireless",
+        "2.4 GHz",
+        "SoC"
+      ],
+      "confusables": [
+        "gps_module",
+        "microcontroller_board",
+        "camera_module"
+      ],
+      "searchQuery": "ESP32-WROOM module metal shield pcb antenna",
+      "wikiTitle": "ESP32"
+    },
+    {
+      "id": "can_transceiver",
+      "level": "l3_brains",
+      "photo": "assets/photos/can_transceiver.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Interface",
+        "Differential",
+        "CAN-H/CAN-L"
+      ],
+      "confusables": [
+        "flash_eeprom",
+        "logic_level_shifter",
+        "op_amp"
+      ],
+      "searchQuery": "SN65HVD230 CAN transceiver module board",
+      "wikiTitle": "CAN bus"
+    },
+    {
+      "id": "logic_level_shifter",
+      "level": "l3_brains",
+      "photo": "assets/photos/logic_level_shifter.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Interface",
+        "3.3 V ↔ 5 V",
+        "Bidirectional"
+      ],
+      "confusables": [
+        "adc_module",
+        "stepper_driver",
+        "can_transceiver"
+      ],
+      "searchQuery": "4 channel logic level converter BSS138 module",
+      "wikiTitle": "Level shifter"
+    },
+    {
+      "id": "oled_display",
+      "level": "l3_brains",
+      "photo": "assets/photos/oled_display.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "DS",
+      "specs": [
+        "Display",
+        "I²C/SPI",
+        "128×64"
+      ],
+      "confusables": [
+        "camera_module",
+        "adc_module",
+        "microcontroller_board"
+      ],
+      "searchQuery": "0.96 inch OLED display module SSD1306 I2C",
+      "wikiTitle": "OLED"
+    },
+    {
+      "id": "adc_module",
+      "level": "l3_brains",
+      "photo": "assets/photos/adc_module.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Analog Input",
+        "16-Bit",
+        "I²C"
+      ],
+      "confusables": [
+        "logic_level_shifter",
+        "current_sensor",
+        "op_amp"
+      ],
+      "searchQuery": "ADS1115 ADC breakout board close up",
+      "wikiTitle": "Analog-to-digital converter"
+    },
+    {
+      "id": "usb_c_port",
+      "level": "l4_connectors",
+      "photo": "assets/photos/usb_c_port.webp",
+      "board": "pcb",
+      "hotspotId": "usb_c_port",
+      "symbol": "J",
+      "specs": [
+        "Connector",
+        "Reversible",
+        "Power + Data"
+      ],
+      "confusables": [
+        "barrel_jack",
+        "jst_connector",
+        "pin_header"
+      ],
+      "searchQuery": "USB-C receptacle soldered on pcb edge close up",
+      "wikiTitle": "USB-C"
+    },
+    {
+      "id": "barrel_jack",
+      "level": "l4_connectors",
+      "photo": "assets/photos/barrel_jack.webp",
+      "board": "pcb",
+      "hotspotId": "barrel_jack",
+      "symbol": "J",
+      "specs": [
+        "Connector",
+        "DC Power",
+        "5.5 × 2.1 mm"
+      ],
+      "confusables": [
+        "usb_c_port",
+        "xt60_connector",
+        "screw_terminal"
+      ],
+      "searchQuery": "DC barrel jack 5.5mm pcb mount connector",
+      "wikiTitle": "DC connector"
+    },
+    {
+      "id": "jst_connector",
+      "level": "l4_connectors",
+      "photo": "assets/photos/jst_connector.webp",
+      "board": "pcb",
+      "hotspotId": "jst_connector",
+      "symbol": "J",
+      "specs": [
+        "Connector",
+        "Keyed",
+        "2.0/2.5 mm Pitch"
+      ],
+      "confusables": [
+        "pin_header",
+        "dupont_wire",
+        "xt60_connector"
+      ],
+      "searchQuery": "JST PH 2 pin connector housing wires close up",
+      "wikiTitle": "JST connector"
+    },
+    {
+      "id": "xt60_connector",
+      "level": "l4_connectors",
+      "photo": "assets/photos/xt60_connector.webp",
+      "board": "rover",
+      "hotspotId": "xt60_connector",
+      "symbol": "J",
+      "specs": [
+        "Connector",
+        "High Current",
+        "60 A"
+      ],
+      "confusables": [
+        "jst_connector",
+        "barrel_jack",
+        "screw_terminal"
+      ],
+      "searchQuery": "XT60 connector yellow male female pair",
+      "wikiTitle": "XT60"
+    },
+    {
+      "id": "dupont_wire",
+      "level": "l4_connectors",
+      "photo": "assets/photos/dupont_wire.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "W",
+      "specs": [
+        "Wiring",
+        "2.54 mm",
+        "Solderless"
+      ],
+      "confusables": [
+        "ribbon_cable",
+        "pin_header",
+        "jst_connector"
+      ],
+      "searchQuery": "dupont jumper wires male female rainbow",
+      "wikiTitle": "Jump wire"
+    },
+    {
+      "id": "pin_header",
+      "level": "l4_connectors",
+      "photo": "assets/photos/pin_header.webp",
+      "board": "pcb",
+      "hotspotId": "pin_header",
+      "symbol": "J",
+      "specs": [
+        "Connector",
+        "2.54 mm Pitch",
+        "Breakaway"
+      ],
+      "confusables": [
+        "dupont_wire",
+        "jst_connector",
+        "ribbon_cable"
+      ],
+      "searchQuery": "2.54mm male pin header strip close up",
+      "wikiTitle": "Pin header"
+    },
+    {
+      "id": "ribbon_cable",
+      "level": "l4_connectors",
+      "photo": "assets/photos/ribbon_cable.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "W",
+      "specs": [
+        "Wiring",
+        "Multi-Conductor",
+        "IDC"
+      ],
+      "confusables": [
+        "dupont_wire",
+        "pin_header",
+        "slip_ring"
+      ],
+      "searchQuery": "grey IDC ribbon cable red stripe connector",
+      "wikiTitle": "Ribbon cable"
+    },
+    {
+      "id": "screw_terminal",
+      "level": "l4_connectors",
+      "photo": "assets/photos/screw_terminal.webp",
+      "board": "pcb",
+      "hotspotId": "screw_terminal",
+      "symbol": "J",
+      "specs": [
+        "Connector",
+        "Clamp",
+        "5.0 mm Pitch"
+      ],
+      "confusables": [
+        "jst_connector",
+        "barrel_jack",
+        "xt60_connector"
+      ],
+      "searchQuery": "green pcb screw terminal block 2 pin close up",
+      "wikiTitle": "Screw terminal"
+    },
+    {
+      "id": "breadboard",
+      "level": "l4_connectors",
+      "photo": "assets/photos/breadboard.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Prototyping",
+        "Solderless",
+        "Spring Clips"
+      ],
+      "confusables": [
+        "perfboard",
+        "pin_header",
+        "dupont_wire"
+      ],
+      "searchQuery": "solderless breadboard 830 points white",
+      "wikiTitle": "Breadboard"
+    },
+    {
+      "id": "perfboard",
+      "level": "l4_connectors",
+      "photo": "assets/photos/perfboard.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Prototyping",
+        "Soldered",
+        "0.1 in Grid"
+      ],
+      "confusables": [
+        "breadboard",
+        "pin_header",
+        "solder_wire"
+      ],
+      "searchQuery": "perfboard prototype pcb copper pads close up",
+      "wikiTitle": "Perfboard"
+    },
+    {
+      "id": "solder_wire",
+      "level": "l4_connectors",
+      "photo": "assets/photos/solder_wire.webp",
+      "board": "pcb",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Assembly",
+        "Flux Core",
+        "Sn/Pb or SAC"
+      ],
+      "confusables": [
+        "heat_shrink",
+        "dupont_wire",
+        "thermal_pad"
+      ],
+      "searchQuery": "rosin core solder wire spool close up",
+      "wikiTitle": "Solder"
+    },
+    {
+      "id": "heat_shrink",
+      "level": "l4_connectors",
+      "photo": "assets/photos/heat_shrink.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Insulation",
+        "2:1 Shrink",
+        "Strain Relief"
+      ],
+      "confusables": [
+        "solder_wire",
+        "dupont_wire",
+        "ribbon_cable"
+      ],
+      "searchQuery": "heat shrink tubing assorted colors close up",
+      "wikiTitle": "Heat-shrink tubing"
+    },
+    {
+      "id": "ultrasonic_sensor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/ultrasonic_sensor.webp",
+      "board": "rover",
+      "hotspotId": "ultrasonic_sensor",
+      "symbol": "U",
+      "specs": [
+        "Distance",
+        "40 kHz Sonar",
+        "2–400 cm"
+      ],
+      "confusables": [
+        "tof_sensor",
+        "lidar",
+        "ir_sensor"
+      ],
+      "searchQuery": "HC-SR04 ultrasonic sensor module close up",
+      "wikiTitle": "Ultrasonic transducer"
+    },
+    {
+      "id": "lidar",
+      "level": "l5_sensors",
+      "photo": "assets/photos/lidar.webp",
+      "board": "rover",
+      "hotspotId": "lidar",
+      "symbol": "U",
+      "specs": [
+        "Distance",
+        "360° Scan",
+        "SLAM"
+      ],
+      "confusables": [
+        "tof_sensor",
+        "ultrasonic_sensor",
+        "camera_module"
+      ],
+      "searchQuery": "RPLIDAR A1 360 degree laser scanner robot",
+      "wikiTitle": "Lidar"
+    },
+    {
+      "id": "imu_sensor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/imu_sensor.webp",
+      "board": "rover",
+      "hotspotId": "imu_sensor",
+      "symbol": "U",
+      "specs": [
+        "Motion",
+        "6/9-DoF",
+        "I²C/SPI"
+      ],
+      "confusables": [
+        "gps_module",
+        "hall_sensor",
+        "rotary_encoder"
+      ],
+      "searchQuery": "MPU6050 IMU accelerometer gyroscope breakout board",
+      "wikiTitle": "Inertial measurement unit"
+    },
+    {
+      "id": "rotary_encoder",
+      "level": "l5_sensors",
+      "photo": "assets/photos/rotary_encoder.webp",
+      "board": "rover",
+      "hotspotId": "rotary_encoder",
+      "symbol": "U",
+      "specs": [
+        "Motion",
+        "Quadrature A/B",
+        "Pulses/Rev"
+      ],
+      "confusables": [
+        "potentiometer",
+        "hall_sensor",
+        "imu_sensor"
+      ],
+      "searchQuery": "DC motor magnetic quadrature encoder disc close up",
+      "wikiTitle": "Rotary encoder"
+    },
+    {
+      "id": "hall_sensor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/hall_sensor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Magnetic",
+        "3-Pin",
+        "Contactless"
+      ],
+      "confusables": [
+        "bjt_transistor",
+        "rotary_encoder",
+        "current_sensor"
+      ],
+      "searchQuery": "A3144 hall effect sensor TO-92 close up",
+      "wikiTitle": "Hall effect sensor"
+    },
+    {
+      "id": "limit_switch",
+      "level": "l5_sensors",
+      "photo": "assets/photos/limit_switch.webp",
+      "board": "rover",
+      "hotspotId": "limit_switch",
+      "symbol": "SW",
+      "specs": [
+        "Contact",
+        "NO/NC",
+        "Lever"
+      ],
+      "confusables": [
+        "tactile_switch",
+        "toggle_switch",
+        "hall_sensor"
+      ],
+      "searchQuery": "micro limit switch lever roller endstop close up",
+      "wikiTitle": "Limit switch"
+    },
+    {
+      "id": "ir_sensor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/ir_sensor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Optical",
+        "Reflective",
+        "Line/Edge"
+      ],
+      "confusables": [
+        "tof_sensor",
+        "photoresistor",
+        "ultrasonic_sensor"
+      ],
+      "searchQuery": "TCRT5000 infrared line tracking sensor module",
+      "wikiTitle": "Proximity sensor"
+    },
+    {
+      "id": "photoresistor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/photoresistor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "R",
+      "specs": [
+        "Optical",
+        "2-Pin",
+        "Light → Ω"
+      ],
+      "confusables": [
+        "thermistor",
+        "ir_sensor",
+        "led"
+      ],
+      "searchQuery": "LDR photoresistor CdS cell macro photo",
+      "wikiTitle": "Photoresistor"
+    },
+    {
+      "id": "thermistor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/thermistor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "RT",
+      "specs": [
+        "Thermal",
+        "2-Pin",
+        "NTC 10 kΩ"
+      ],
+      "confusables": [
+        "photoresistor",
+        "ceramic_capacitor",
+        "diode"
+      ],
+      "searchQuery": "NTC thermistor 10k glass bead epoxy close up",
+      "wikiTitle": "Thermistor"
+    },
+    {
+      "id": "load_cell",
+      "level": "l5_sensors",
+      "photo": "assets/photos/load_cell.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Force",
+        "Wheatstone Bridge",
+        "mV/V"
+      ],
+      "confusables": [
+        "current_sensor",
+        "adc_module",
+        "aluminum_extrusion"
+      ],
+      "searchQuery": "aluminum bar load cell strain gauge four wires",
+      "wikiTitle": "Load cell"
+    },
+    {
+      "id": "camera_module",
+      "level": "l5_sensors",
+      "photo": "assets/photos/camera_module.webp",
+      "board": "rover",
+      "hotspotId": "camera_module",
+      "symbol": "U",
+      "specs": [
+        "Vision",
+        "MIPI CSI-2",
+        "Lens"
+      ],
+      "confusables": [
+        "tof_sensor",
+        "lidar",
+        "oled_display"
+      ],
+      "searchQuery": "Raspberry Pi camera module ribbon cable lens close up",
+      "wikiTitle": "Camera module"
+    },
+    {
+      "id": "gps_module",
+      "level": "l5_sensors",
+      "photo": "assets/photos/gps_module.webp",
+      "board": "rover",
+      "hotspotId": "gps_module",
+      "symbol": "U",
+      "specs": [
+        "Positioning",
+        "GNSS",
+        "UART"
+      ],
+      "confusables": [
+        "wifi_ble_module",
+        "imu_sensor",
+        "camera_module"
+      ],
+      "searchQuery": "NEO-6M GPS module ceramic patch antenna",
+      "wikiTitle": "Satellite navigation device"
+    },
+    {
+      "id": "tof_sensor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/tof_sensor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Distance",
+        "Laser 940 nm",
+        "I²C"
+      ],
+      "confusables": [
+        "ultrasonic_sensor",
+        "ir_sensor",
+        "lidar"
+      ],
+      "searchQuery": "VL53L0X time of flight sensor breakout close up",
+      "wikiTitle": "Time-of-flight camera"
+    },
+    {
+      "id": "current_sensor",
+      "level": "l5_sensors",
+      "photo": "assets/photos/current_sensor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "U",
+      "specs": [
+        "Power",
+        "Shunt/Hall",
+        "Amps (A)"
+      ],
+      "confusables": [
+        "hall_sensor",
+        "adc_module",
+        "bms_board"
+      ],
+      "searchQuery": "INA219 ACS712 current sensor module close up",
+      "wikiTitle": "Current sensor"
+    },
+    {
+      "id": "servo_motor",
+      "level": "l6_actuators",
+      "photo": "assets/photos/servo_motor.webp",
+      "board": "rover",
+      "hotspotId": "servo_motor",
+      "symbol": "M",
+      "specs": [
+        "Actuator",
+        "Angle Control",
+        "3-Wire PWM"
+      ],
+      "confusables": [
+        "dc_gear_motor",
+        "stepper_motor",
+        "linear_actuator"
+      ],
+      "searchQuery": "MG996R hobby servo motor with horn",
+      "wikiTitle": "Servo (radio control)"
+    },
+    {
+      "id": "bldc_motor",
+      "level": "l6_actuators",
+      "photo": "assets/photos/bldc_motor.webp",
+      "board": "rover",
+      "hotspotId": "bldc_motor",
+      "symbol": "M",
+      "specs": [
+        "Actuator",
+        "3-Phase",
+        "KV Rating"
+      ],
+      "confusables": [
+        "dc_gear_motor",
+        "stepper_motor",
+        "cooling_fan"
+      ],
+      "searchQuery": "brushless outrunner motor drone 2306 close up",
+      "wikiTitle": "Brushless DC electric motor"
+    },
+    {
+      "id": "dc_gear_motor",
+      "level": "l6_actuators",
+      "photo": "assets/photos/dc_gear_motor.webp",
+      "board": "rover",
+      "hotspotId": "dc_gear_motor",
+      "symbol": "M",
+      "specs": [
+        "Actuator",
+        "Brushed DC",
+        "High Torque"
+      ],
+      "confusables": [
+        "servo_motor",
+        "bldc_motor",
+        "vibration_motor"
+      ],
+      "searchQuery": "12V DC metal gear motor with gearbox",
+      "wikiTitle": "Brushed DC electric motor"
+    },
+    {
+      "id": "stepper_motor",
+      "level": "l6_actuators",
+      "photo": "assets/photos/stepper_motor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "M",
+      "specs": [
+        "Actuator",
+        "1.8°/Step",
+        "Open-Loop"
+      ],
+      "confusables": [
+        "servo_motor",
+        "bldc_motor",
+        "dc_gear_motor"
+      ],
+      "searchQuery": "NEMA 17 stepper motor close up",
+      "wikiTitle": "Stepper motor"
+    },
+    {
+      "id": "esc",
+      "level": "l6_actuators",
+      "photo": "assets/photos/esc.webp",
+      "board": "rover",
+      "hotspotId": "esc",
+      "symbol": "U",
+      "specs": [
+        "Driver",
+        "3-Phase",
+        "Throttle PWM"
+      ],
+      "confusables": [
+        "motor_driver",
+        "bms_board",
+        "stepper_driver"
+      ],
+      "searchQuery": "brushless ESC electronic speed controller 30A",
+      "wikiTitle": "Electronic speed control"
+    },
+    {
+      "id": "linear_actuator",
+      "level": "l6_actuators",
+      "photo": "assets/photos/linear_actuator.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "M",
+      "specs": [
+        "Actuator",
+        "Leadscrew",
+        "Push/Pull Force"
+      ],
+      "confusables": [
+        "solenoid",
+        "linear_rail",
+        "servo_motor"
+      ],
+      "searchQuery": "12V electric linear actuator rod extended",
+      "wikiTitle": "Linear actuator"
+    },
+    {
+      "id": "solenoid",
+      "level": "l6_actuators",
+      "photo": "assets/photos/solenoid.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "L",
+      "specs": [
+        "Actuator",
+        "Electromagnet",
+        "Short Stroke"
+      ],
+      "confusables": [
+        "relay_module",
+        "linear_actuator",
+        "inductor"
+      ],
+      "searchQuery": "push pull solenoid 12V plunger frame close up",
+      "wikiTitle": "Solenoid"
+    },
+    {
+      "id": "relay_module",
+      "level": "l6_actuators",
+      "photo": "assets/photos/relay_module.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "K",
+      "specs": [
+        "Switching",
+        "Isolated",
+        "COM/NO/NC"
+      ],
+      "confusables": [
+        "solenoid",
+        "optocoupler",
+        "motor_driver"
+      ],
+      "searchQuery": "5V relay module SRD-05VDC blue relay board",
+      "wikiTitle": "Relay"
+    },
+    {
+      "id": "cooling_fan",
+      "level": "l6_actuators",
+      "photo": "assets/photos/cooling_fan.webp",
+      "board": "rover",
+      "hotspotId": "cooling_fan",
+      "symbol": "M",
+      "specs": [
+        "Thermal",
+        "Brushless DC",
+        "Airflow (CFM)"
+      ],
+      "confusables": [
+        "bldc_motor",
+        "heatsink",
+        "vibration_motor"
+      ],
+      "searchQuery": "40mm 5V brushless cooling fan close up",
+      "wikiTitle": "Computer fan"
+    },
+    {
+      "id": "piezo_buzzer",
+      "level": "l6_actuators",
+      "photo": "assets/photos/piezo_buzzer.webp",
+      "board": "rover",
+      "hotspotId": "piezo_buzzer",
+      "symbol": "BZ",
+      "specs": [
+        "Audio",
+        "Polarized",
+        "kHz Tone"
+      ],
+      "confusables": [
+        "vibration_motor",
+        "electrolytic_capacitor",
+        "ultrasonic_sensor"
+      ],
+      "searchQuery": "piezo buzzer 12mm black round pcb mount",
+      "wikiTitle": "Buzzer"
+    },
+    {
+      "id": "vibration_motor",
+      "level": "l6_actuators",
+      "photo": "assets/photos/vibration_motor.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "M",
+      "specs": [
+        "Haptic",
+        "ERM",
+        "Eccentric Mass"
+      ],
+      "confusables": [
+        "dc_gear_motor",
+        "piezo_buzzer",
+        "cooling_fan"
+      ],
+      "searchQuery": "coin vibration motor and eccentric mass motor close up",
+      "wikiTitle": "Vibrating alert"
+    },
+    {
+      "id": "pneumatic_pump",
+      "level": "l6_actuators",
+      "photo": "assets/photos/pneumatic_pump.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "M",
+      "specs": [
+        "Pneumatic",
+        "Diaphragm",
+        "Vacuum/Pressure"
+      ],
+      "confusables": [
+        "dc_gear_motor",
+        "solenoid",
+        "linear_actuator"
+      ],
+      "searchQuery": "mini 12V diaphragm air vacuum pump close up",
+      "wikiTitle": "Diaphragm pump"
+    },
+    {
+      "id": "mecanum_wheel",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/mecanum_wheel.webp",
+      "board": "rover",
+      "hotspotId": "mecanum_wheel",
+      "symbol": "MECH",
+      "specs": [
+        "Drivetrain",
+        "45° Rollers",
+        "Omnidirectional"
+      ],
+      "confusables": [
+        "spur_gear",
+        "timing_belt_pulley",
+        "ball_bearing"
+      ],
+      "searchQuery": "mecanum wheel 45 degree rollers robot close up",
+      "wikiTitle": "Mecanum wheel"
+    },
+    {
+      "id": "timing_belt_pulley",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/timing_belt_pulley.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Transmission",
+        "GT2 2 mm",
+        "No-Slip"
+      ],
+      "confusables": [
+        "spur_gear",
+        "shaft_coupler",
+        "linear_rail"
+      ],
+      "searchQuery": "GT2 timing belt and 20 tooth pulley close up",
+      "wikiTitle": "Toothed belt"
+    },
+    {
+      "id": "spur_gear",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/spur_gear.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Transmission",
+        "Straight Teeth",
+        "Module/Ratio"
+      ],
+      "confusables": [
+        "timing_belt_pulley",
+        "mecanum_wheel",
+        "ball_bearing"
+      ],
+      "searchQuery": "metal spur gears meshing close up",
+      "wikiTitle": "Gear"
+    },
+    {
+      "id": "ball_bearing",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/ball_bearing.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Rotation",
+        "Rolling Element",
+        "608ZZ"
+      ],
+      "confusables": [
+        "shaft_coupler",
+        "spur_gear",
+        "slip_ring"
+      ],
+      "searchQuery": "608ZZ ball bearing shielded close up",
+      "wikiTitle": "Ball bearing"
+    },
+    {
+      "id": "aluminum_extrusion",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/aluminum_extrusion.webp",
+      "board": "rover",
+      "hotspotId": "aluminum_extrusion",
+      "symbol": "MECH",
+      "specs": [
+        "Structure",
+        "2020 T-Slot",
+        "Modular"
+      ],
+      "confusables": [
+        "linear_rail",
+        "standoff_spacer",
+        "heatsink"
+      ],
+      "searchQuery": "2020 aluminum t-slot extrusion profile end view",
+      "wikiTitle": "Extrusion"
+    },
+    {
+      "id": "standoff_spacer",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/standoff_spacer.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Mounting",
+        "M3 Thread",
+        "Hex"
+      ],
+      "confusables": [
+        "shaft_coupler",
+        "aluminum_extrusion",
+        "pin_header"
+      ],
+      "searchQuery": "M3 brass hex standoffs spacers close up",
+      "wikiTitle": "Standoff (fastener)"
+    },
+    {
+      "id": "shaft_coupler",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/shaft_coupler.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Transmission",
+        "5 mm → 8 mm",
+        "Flexible"
+      ],
+      "confusables": [
+        "standoff_spacer",
+        "ball_bearing",
+        "timing_belt_pulley"
+      ],
+      "searchQuery": "5mm to 8mm flexible shaft coupler aluminum",
+      "wikiTitle": "Coupling"
+    },
+    {
+      "id": "heatsink",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/heatsink.webp",
+      "board": "rover",
+      "hotspotId": "heatsink",
+      "symbol": "MECH",
+      "specs": [
+        "Thermal",
+        "Finned Aluminum",
+        "°C/W"
+      ],
+      "confusables": [
+        "thermal_pad",
+        "aluminum_extrusion",
+        "cooling_fan"
+      ],
+      "searchQuery": "aluminum TO-220 heatsink fins close up",
+      "wikiTitle": "Heat sink"
+    },
+    {
+      "id": "thermal_pad",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/thermal_pad.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Thermal",
+        "Gap Filler",
+        "W/m·K"
+      ],
+      "confusables": [
+        "heatsink",
+        "heat_shrink",
+        "solder_wire"
+      ],
+      "searchQuery": "silicone thermal pad sheet gray close up",
+      "wikiTitle": "Thermal interface material"
+    },
+    {
+      "id": "slip_ring",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/slip_ring.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Rotation",
+        "Electrical Joint",
+        "Continuous 360°"
+      ],
+      "confusables": [
+        "shaft_coupler",
+        "ball_bearing",
+        "ribbon_cable"
+      ],
+      "searchQuery": "capsule slip ring 12 wire close up",
+      "wikiTitle": "Slip ring"
+    },
+    {
+      "id": "linear_rail",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/linear_rail.webp",
+      "board": "rover",
+      "hotspotId": null,
+      "symbol": "MECH",
+      "specs": [
+        "Motion",
+        "Ball Carriage",
+        "MGN12"
+      ],
+      "confusables": [
+        "aluminum_extrusion",
+        "linear_actuator",
+        "timing_belt_pulley"
+      ],
+      "searchQuery": "MGN12 linear guide rail carriage close up",
+      "wikiTitle": "Linear-motion bearing"
+    },
+    {
+      "id": "robot_gripper",
+      "level": "l7_mechanical",
+      "photo": "assets/photos/robot_gripper.webp",
+      "board": "rover",
+      "hotspotId": "robot_gripper",
+      "symbol": "MECH",
+      "specs": [
+        "End Effector",
+        "Parallel Jaw",
+        "Servo-Driven"
+      ],
+      "confusables": [
+        "servo_motor",
+        "linear_actuator",
+        "mecanum_wheel"
+      ],
+      "searchQuery": "robot arm parallel gripper servo claw close up",
+      "wikiTitle": "Robot end effector"
+    }
+  ]
+}

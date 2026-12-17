@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robotics Parts Snap — PCB &amp; Robotics Hardware Lab</title>
+  <meta name="description" content="Interactive browser game for mastering 86 real-world PCB and robotics components with real macro photography, interactive PCB &amp; Rover spotter boards, and English, Chinese, and Japanese packs.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    try {
+      if (localStorage.getItem('robotics-parts-snap-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles/workbench.css">
+</head>
+<body>
+  <noscript>Enable JavaScript to explore the hardware boards and play Robotics Parts Snap.</noscript>
+  <div id="app"></div>
+  <!-- __INLINE_DATA_INJECT__ -->
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
