@@ -547,6 +547,18 @@ describe('zh-CN and ja-JP full language packs', () => {
           assert.ok(typeof e[f] === 'string' && e[f].trim(), `${code}.${id}.${f} empty`);
           assert.equal(emojiRe.test(e[f]), false, `${code}.${id}.${f} contains emoji`);
         }
+        if (code === 'zh-CN') {
+          assert.ok(typeof e.pinyin === 'string' && e.pinyin.trim(), `zh-CN.${id}.pinyin empty`);
+        }
+      }
+      if (code === 'zh-CN') {
+        assert.equal(pack.supportsPinyin, true);
+        for (const lid of ALL_LEVELS) {
+          assert.ok(typeof pack.levels[lid].pinyin === 'string' && pack.levels[lid].pinyin.trim(), `zh-CN.${lid}.pinyin empty`);
+        }
+        const e = createEngine({ componentsData: components, pack, storage: memStore() });
+        assert.ok(e.getFieldGuide({ query: 'dianzu' }).some((c) => c.id === 'resistor'), 'Pinyin search should match resistor');
+        assert.ok(e.getFieldGuide({ query: 'duoji' }).some((c) => c.id === 'servo_motor'), 'Pinyin search should match servo_motor');
       }
     });
   }

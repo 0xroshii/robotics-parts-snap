@@ -117,6 +117,14 @@ nav [data-action="guide"] { color: var(--cyan); background: var(--teal); border-
 .lang-switch button { min-height: 34px; padding: 4px 9px; font-size: 12px; font-weight: 700; border: 1px solid transparent; border-radius: 7px; color: var(--muted); background: transparent; white-space: nowrap }
 .lang-switch button[aria-pressed="true"] { background: var(--button); color: var(--button-ink) }
 .lang-switch button:hover:not([aria-pressed="true"]) { color: var(--ink); border-color: var(--line) }
+.pinyin-toggle { min-height: 40px; padding: 5px 10px; font-size: 12px; font-weight: 700; border-radius: 9px; color: var(--muted); background: var(--well); border: 1px solid var(--line); white-space: nowrap }
+.pinyin-toggle[aria-pressed="true"] { color: var(--cyan); background: var(--teal); border-color: color-mix(in srgb,var(--cyan) 35%,transparent) }
+.pinyin { display: block; font: 500 12.5px/1.3 var(--mono); color: var(--cyan); letter-spacing: .01em; margin-top: 2px; overflow-wrap: anywhere }
+.prompt .pinyin { font-size: 14px; margin-top: 5px }
+.job-body .pinyin { font-size: 11.5px; opacity: .88 }
+.result-line .pinyin { font-size: 12.5px; font-weight: 500 }
+.catalog .pinyin, .review .pinyin { font-size: 11px }
+:root:not([data-pinyin="on"]) .pinyin { display: none }
 main { padding-block: clamp(18px,3.5vh,40px) 32px }
 .home { display: grid; grid-template-columns: minmax(0,1.23fr) minmax(415px,1fr); align-items: start; gap: clamp(20px,2.1vw,34px) }
 .explorer { overflow: hidden; position: sticky; top: 16px }
@@ -430,6 +438,7 @@ textarea { width: 100%; min-height: 38dvh; font: 14px/1.5 var(--mono); margin-bo
   nav button,nav .tool { width: 34px }
   .lang-switch { padding: 2px }
   .lang-switch button { width: auto; min-height: 32px; padding: 3px 6px; font-size: 11px }
+  .pinyin-toggle { width: auto; min-height: 34px; padding: 3px 7px; font-size: 11px }
   #inspector { grid-template-columns: 60px minmax(0,1fr) 34px; gap: 8px; padding: 10px }
   #inspector .specs { margin-left: -68px; margin-right: -40px; margin-top: 14px }
   #inspector>div { min-height: 60px }

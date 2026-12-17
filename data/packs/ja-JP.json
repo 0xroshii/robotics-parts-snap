@@ -84,7 +84,9 @@
     "roundDef": "定義",
     "roundPhoto": "写真識別",
     "roundScenario": "シナリオ",
-    "roundSpotter": "基板スポッター"
+    "roundSpotter": "基板スポッター",
+    "showPinyin": "ピンイン表示",
+    "pinyinShort": "拼音"
   },
   "levels": {
     "l1_passives": {

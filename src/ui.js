@@ -10,10 +10,10 @@ const themeKey = 'robotics-parts-snap-theme';
 const read = (key,fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
 const prefsKey = 'robotics-parts-snap-ui';
-const defaults = {cardCount:4, lang:'en-US', sfx:true, voice:true, slow:false};
+const defaults = {cardCount:4, lang:'en-US', showPinyin:true, sfx:true, voice:true, slow:false};
 let prefs = {...defaults};
 try { Object.assign(prefs,JSON.parse(read(prefsKey,'{}'))); } catch {}
-const savePrefs = () => save(prefsKey,JSON.stringify({cardCount:prefs.cardCount,lang:prefs.lang}));
+const savePrefs = () => save(prefsKey,JSON.stringify({cardCount:prefs.cardCount,lang:prefs.lang,showPinyin:prefs.showPinyin}));
 let engine, audio, pack, availableLangs, board, current, result, sessionLevel, summary;
 let mode = 'mixed', boardType = 'pcb', combo = 0, step = 0, zoom = 1, view;
 const LANG_META = {
@@ -62,6 +62,13 @@ const tool = (action,glyph,label) => `<button class="tool" data-action="${action
 const stars = count => `<span class="stars" role="img" aria-label="${count} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=count?'earned':''}">${icon('star')}</span>`).join('')}</span>`;
 const meter = (n,total) => `<progress value="${n}" max="${total||1}" aria-label="${n} of ${total}"></progress>`;
 const specs = c => `<span class="specs">${(c.specs||[]).map(s=>`<span>${escapeHTML(s)}</span>`).join('')}</span>`;
+const pinyinTag = text => text ? `<span class="pinyin">${escapeHTML(text)}</span>` : '';
+function syncPinyin() {
+  const active = Boolean(pack?.supportsPinyin && prefs.showPinyin);
+  document.documentElement.dataset.pinyin = active ? 'on' : 'off';
+  const btn = find('[data-action="pinyin"]');
+  if (btn) btn.setAttribute('aria-pressed', String(Boolean(prefs.showPinyin)));
+}
 function photo(c,alt='',lazy=false) {
   const src = c.photoSrc || c.photo;
   return `<span class="photo">${src ? `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" ${lazy?'loading="lazy"':''} decoding="async">` : schematic()}</span>`;
@@ -94,10 +101,14 @@ function shell() {
     const meta = LANG_META[code] || { short: code, label: code };
     return `<button type="button" data-lang="${escapeHTML(code)}" aria-pressed="${code===pack.lang}" title="${escapeHTML(meta.label)}" aria-label="${escapeHTML(meta.label)}">${escapeHTML(meta.short)}</button>`;
   }).join('');
+  const pinyinBtn = pack?.supportsPinyin
+    ? `<button type="button" class="pinyin-toggle" data-action="pinyin" aria-pressed="${Boolean(prefs.showPinyin)}" title="${escapeHTML(uiText('showPinyin','Show Pinyin'))}">${escapeHTML(uiText('pinyinShort','拼音'))}</button>`
+    : '';
   app.innerHTML = `<header><div class="bar">
     <h1><button class="brand" data-action="home"><span>${icon('logo')}</span>${escapeHTML(pack.ui.appTitle)}</button></h1>
     <div id="stats"></div><nav aria-label="Lab tools">
       <div class="lang-switch" role="group" aria-label="${escapeHTML(uiText('language','Language'))}">${langButtons}</div>
+      ${pinyinBtn}
       <button data-action="home" id="bench" aria-label="${escapeHTML(uiText('bench','Bench'))}">${icon('home')}<span>${escapeHTML(uiText('bench','Bench'))}</span></button>
       <button data-action="guide" aria-label="${escapeHTML(uiText('fieldGuide','Field Guide'))}">${icon('book')}<span>${escapeHTML(uiText('fieldGuide','Field Guide'))}</span></button>
       ${tool('theme','sun','Switch theme')}${tool('settings','settings',uiText('settings','Settings'))}
@@ -105,6 +116,7 @@ function shell() {
     <main tabindex="-1"></main>
     ${['guide','settings','partModal','obsidianModal'].map(id=>`<dialog id="${id}" aria-labelledby="${id}Title"></dialog>`).join('')}`;
   applyTheme(read(themeKey,'dark')==='light'?'light':'dark');
+  syncPinyin();
 }
 function screen(name,html) {
   board?.destroy();
@@ -157,7 +169,7 @@ function inspect(id) {
   const inspector = find('#inspector');
   if (inspector.dataset.id===id) return;
   inspector.dataset.id = id;
-  inspector.innerHTML = `${photo(c)}<div><h3>${escapeHTML(c.name)}</h3><p>${escapeHTML(c.role)}</p>${specs(c)}</div>
+  inspector.innerHTML = `${photo(c)}<div><h3>${escapeHTML(c.name)}</h3>${pinyinTag(c.pinyin)}<p>${escapeHTML(c.role)}</p>${specs(c)}</div>
     <button class="tool" data-part="${id}" aria-label="Open datasheet" title="Open datasheet">${icon('book')}</button>`;
 }
 function home() {
@@ -177,7 +189,7 @@ function home() {
       <div class="modes" role="group" aria-label="Round mode">${Object.entries(modes).map(([key,name])=>
         `<button data-mode="${key}" aria-label="${escapeHTML(name)}" aria-pressed="${mode===key}">${key==='mixed'?icon('sliders'):''}${escapeHTML(name).replace('-&gt;',icon('arrow'))}</button>`).join('')}</div>
       <div class="jobs">${levels.map(l=>`<button class="job ${l.isBoss?'boss':''}" data-level="${l.id}" title="${escapeHTML(l.blurb)}">
-        <span class="number">${padNumber(l.order)}</span><span class="job-body"><strong>${escapeHTML(l.title)}</strong>
+        <span class="number">${padNumber(l.order)}</span><span class="job-body"><strong>${escapeHTML(l.title)}</strong>${pinyinTag(l.pinyin)}
           <span class="progress">${meter(l.masteredCount,l.totalCount)}<small>${l.masteredCount} / ${l.totalCount}</small></span></span>
         ${stars(l.stars||0)}${icon('right')}</button>`).join('')}</div>
       <button class="export" data-action="export">${icon('copy')}${escapeHTML(ui.copyObsidian||'Copy Progress for Obsidian')}</button>
@@ -201,7 +213,7 @@ function question(q) {
   step++;
   const spot = q.type==='spotter', names = q.type==='photo_to_name';
   const choices = q.choices.map((c,i)=>`<button data-pick="${c.id}" class="choice ${names?'name-card':'photo-card'}">
-    <kbd>${i+1}</kbd>${names ? `<span><strong>${escapeHTML(c.name)}</strong><small>${escapeHTML(c.specs?.slice(0,2).join(' / ')||c.role)}</small></span>`
+    <kbd>${i+1}</kbd>${names ? `<span><strong>${escapeHTML(c.name)}</strong>${pinyinTag(c.pinyin)}<small>${escapeHTML(c.specs?.slice(0,2).join(' / ')||c.role)}</small></span>`
       : photo(c,`Hardware sample ${i+1}`)}<span class="mark"></span></button>`).join('');
   const answers = spot ? `<div class="spot panel">${canvas(q.board,true)}
       <select id="alternative" aria-label="${escapeHTML(uiText('selectHotspot','Select a part on the board…'))}"><option value="">${escapeHTML(uiText('selectHotspot','Select a part on the board…'))}</option>
@@ -214,7 +226,7 @@ function question(q) {
     <div class="round"><span class="micro">${escapeHTML(rNames[q.type])}</span><span>${padNumber(step)} / ${padNumber(q.total)}</span>
       ${meter(step,q.total)}<span class="combo">${icon('bolt')}${combo} ${escapeHTML(uiText('combo','combo'))}</span>
       ${tool('speak','speaker',uiText('speak','Speak')+' (Space)')}</div>
-    <div aria-live="polite"><h2>${escapeHTML(q.promptTitle)}</h2><p>${escapeHTML(q.promptBody)}</p></div>
+    <div aria-live="polite"><h2>${escapeHTML(q.promptTitle)}</h2><p>${escapeHTML(q.promptBody)}</p>${spot?pinyinTag(q.target?.pinyin):''}</div>
     </section>${answers}
     <section class="debrief" aria-live="polite"><p>${escapeHTML(spot?uiText('chooseHintSpot','Select a part on the board or use the list.'):(names?uiText('chooseHintName','Choose a name or press 1–{n}.',{n:q.choices.length}):uiText('chooseHintPhoto','Choose a photo or press 1–{n}.',{n:q.choices.length})))}</p></section>`);
   if (spot) mountBoard(q.board,true);
@@ -255,7 +267,7 @@ function answer(id) {
   const box = find('.debrief');
   box.classList.add('panel',r.correct?'good':'bad');
   box.innerHTML = `<div class="result-line"><strong>${icon(r.correct?'check':'close')}${escapeHTML(r.correct?uiText('correct','Correct'):uiText('missed','Missed'))}</strong>
-    <h3>${escapeHTML(c.name)}</h3>
+    <h3>${escapeHTML(c.name)}${pinyinTag(c.pinyin)}</h3>
     ${tool('speak','speaker',uiText('speak','Speak'))}
     <button class="primary" data-action="advance">${escapeHTML(step===current.total?uiText('finish','Finish Shift'):uiText('next','Next'))} <kbd>Enter</kbd>${icon('arrow')}</button></div>
     <div class="notes">${current.type==='photo_to_name'?'':photo(c)}<div>${specs(c)}
@@ -286,7 +298,7 @@ function finish(s) {
     ${s.nextLevelId?`<button data-action="next" class="primary">${escapeHTML(uiText('nextLevel','Next Level'))} ${icon('arrow')}</button>`:''}</div>
     </section>
     ${misses.length?`<section><h3>${escapeHTML(uiText('review','Parts to review'))}</h3><div class="review">${misses.map(c=>
-      `<button data-part="${c.id}">${photo(c)}<strong>${escapeHTML(c.name)}</strong><small>${escapeHTML(c.definition)}</small></button>`).join('')}</div></section>`:''}
+      `<button data-part="${c.id}">${photo(c)}<strong>${escapeHTML(c.name)}</strong>${pinyinTag(c.pinyin)}<small>${escapeHTML(c.definition)}</small></button>`).join('')}</div></section>`:''}
     <section class="panel takeaways"><h3>${escapeHTML(uiText('takeaways','Engineering takeaways'))}</h3><ul>${(s.takeaways||[]).map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul></section>`);
   if (s.stars) audio.sfx.levelWin();
   else audio.sfx.levelFail();
@@ -315,13 +327,13 @@ function updateGuide() {
   find('.catalog').innerHTML = items.map(c=>{
     const key = c.mastered ? 'Mastered' : c.mastery.seen ? 'Learning' : 'New';
     const label = c.mastered ? uiText('badgeMastered','Mastered') : c.mastery.seen ? uiText('badgeLearning','Learning') : uiText('badgeNew','New');
-    return `<button data-part="${c.id}">${photo(c,'',true)}<strong>${escapeHTML(c.name)}</strong><small class="${key}">${escapeHTML(label)}</small></button>`;
+    return `<button data-part="${c.id}">${photo(c,'',true)}<strong>${escapeHTML(c.name)}</strong>${pinyinTag(c.pinyin)}<small class="${key}">${escapeHTML(label)}</small></button>`;
   }).join('');
 }
 function datasheet(id) {
   const c = engine.getComponent(id);
   modal('partModal',c.name,`<div class="sheet">${photo(c,c.name)}
-    <div>${specs(c)}<p>${escapeHTML(c.definition)}</p>
+    <div>${pinyinTag(c.pinyin)}${specs(c)}<p>${escapeHTML(c.definition)}</p>
     <p class="symbol">${escapeHTML(uiText('schematicSymbol','Schematic symbol'))} <b>${escapeHTML(c.symbol||'N/A')}</b></p>
     <button data-action="pronounce" data-id="${id}">${icon('speaker')}${escapeHTML(uiText('speak','Speak'))}</button></div></div>
     <dl>${[[uiText('role','Role'),c.role],[uiText('modeScenario','Bench scenario'),c.scenario],[uiText('spotItBy','Spot it by'),c.spotItBy],[uiText('gotcha','Watch for'),c.gotcha]].map(([key,text])=>
@@ -340,6 +352,7 @@ function settings() {
     <label>${escapeHTML(uiText('theme','Theme'))}<select id="themeChoice">${option('dark',uiText('themeDark','Dark ESD Mat'),document.documentElement.dataset.theme)}
     ${option('light',uiText('themeLight','Light Drafting Bench'),document.documentElement.dataset.theme)}</select></label>
     ${toggle('sfx',uiText('sound','Sound Effects'))}${toggle('voice',uiText('voice','Spoken Voice'))}${toggle('slow',uiText('slowVoice','Slow Voice'))}
+    ${pack?.supportsPinyin?toggle('showPinyin',uiText('showPinyin','Show Pinyin')):''}
     <label>${escapeHTML(uiText('choicesPerRound','Choices per Round'))}<select data-pref="cardCount">${[4,6].map(n=>option(n,n,prefs.cardCount)).join('')}</select></label>
     <label>${escapeHTML(uiText('language','Language Pack'))}<select data-pref="lang">${availableLangs.map(code=>
       option(code,(LANG_META[code]?.label)||(code===pack.lang?pack.name:code),pack.lang)).join('')}</select></label>
@@ -411,6 +424,7 @@ const actions = {
   home, guide:openGuide, settings, export:exportProgress, copy:copyProgress, speak:()=>replay(), advance,
   next:()=>start(summary.nextLevelId), retry:()=>start(sessionLevel),
   theme:()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'),
+  pinyin:()=>{prefs.showPinyin=!prefs.showPinyin;savePrefs();syncPinyin();audio.sfx.click();},
   close:b=>b.closest('dialog').close(),
   in:()=>setZoom(zoom+.5), out:()=>setZoom(zoom-.5), fit:()=>setZoom(1),
   pronounce:b=>{
@@ -455,6 +469,7 @@ app.addEventListener('change',e=>{
   if (key==='lang') return changeLanguage(el);
   prefs[key] = el.type==='checkbox'?el.checked:Number(el.value);
   savePrefs();
+  if (key==='showPinyin') { syncPinyin(); return; }
   audioOptions();
   if (!prefs.voice) audio.stopSpeech();
   voiceStatus();

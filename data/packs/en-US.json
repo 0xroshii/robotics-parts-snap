@@ -84,7 +84,9 @@
     "roundDef": "Definition",
     "roundPhoto": "Photo ID",
     "roundScenario": "Scenario",
-    "roundSpotter": "Board Spotter"
+    "roundSpotter": "Board Spotter",
+    "showPinyin": "Show Pinyin",
+    "pinyinShort": "Pinyin"
   },
   "levels": {
     "l1_passives": {

@@ -102,6 +102,7 @@ export function mergePack(basePack, langPack, requestedLang = basePack?.lang) {
     lang: over?.lang ?? base.lang,
     name: over?.name ?? base.name,
     ttsLang: over?.ttsLang ?? over?.lang ?? base.ttsLang,
+    supportsPinyin: !!(over?.supportsPinyin ?? base?.supportsPinyin),
     requestedLang: requestedLang ?? base.lang,
     fallbackLang: base.lang,
     ui: { ...base.ui, ...pickDefined(over?.ui) },
@@ -258,6 +259,7 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
       spotItBy: e.spotItBy ?? '',
       gotcha: e.gotcha ?? '',
       ttsText: e.ttsText ?? e.name ?? id,
+      pinyin: e.pinyin ?? '',
       mastery: { ...m },
       mastered: isMastered(m),
     };
@@ -266,7 +268,7 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
   function levelInfo(id) {
     const l = levelById.get(id);
     const t = pack.levels?.[id] ?? {};
-    return { title: t.title ?? id, blurb: t.blurb ?? '', takeaways: t.takeaways ?? [], ...l };
+    return { title: t.title ?? id, pinyin: t.pinyin ?? '', blurb: t.blurb ?? '', takeaways: t.takeaways ?? [], ...l };
   }
 
   function getProgress() {
@@ -300,12 +302,18 @@ export function createEngine({ componentsData, pack, storage, rng = Math.random,
   }
 
   function getFieldGuide({ levelId = 'all', query = '' } = {}) {
-    const q = String(query).trim().toLowerCase();
+    const strip = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = strip(query).trim();
+    const qCompact = q.replace(/\s+/g, '');
     const scope = levelId === 'all' || levelById.get(levelId)?.isBoss ? null : levelId;
     return comps
       .filter((c) => !scope || c.level === scope)
       .map((c) => getComponent(c.id))
-      .filter((c) => !q || [c.id, c.name, c.shortName, c.definition, c.symbol, ...c.specs].join(' ').toLowerCase().includes(q))
+      .filter((c) => {
+        if (!q) return true;
+        const hay = strip([c.id, c.name, c.shortName, c.pinyin, c.definition, c.symbol, ...c.specs].join(' '));
+        return hay.includes(q) || (qCompact && hay.replace(/\s+/g, '').includes(qCompact));
+      })
       .sort((a, b) => levelOrder(a.level) - levelOrder(b.level));
   }
 
